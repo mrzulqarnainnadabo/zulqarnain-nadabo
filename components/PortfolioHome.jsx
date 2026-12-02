@@ -47,6 +47,7 @@ export default function PortfolioHome() {
         <div className="portfolio-container nav-inner">
           <a className="portfolio-wordmark" href="#top" aria-label="Zulqarnain Nadabo home">ZN<span> / </span></a>
           <nav aria-label="Main navigation">
+            <a href="/atlas">Living Atlas</a>
             <a href="#work">Selected work</a>
             <a href="#approach">Approach</a>
             <a href="#about">About</a>
@@ -55,6 +56,7 @@ export default function PortfolioHome() {
           <details className="portfolio-mobile-menu">
             <summary>Menu <span aria-hidden="true">+</span></summary>
             <div className="portfolio-mobile-panel">
+              <a href="/atlas">Living Atlas</a>
               <a href="/#work">Selected work</a>
               <a href="/#approach">Approach</a>
               <a href="/#about">About</a>
@@ -68,12 +70,13 @@ export default function PortfolioHome() {
         <section className="portfolio-hero">
           <div className="portfolio-container hero-layout">
             <div className="hero-text">
-              <p className="eyebrow">SYSTEMS ARCHITECTURE · STRATEGY · TECHNICAL BUILD</p>
-              <p className="hero-person">Zulqarnain Yusuf Nadabo <span>— Nigeria</span></p>
-              <h1>I design and build systems for <em>complex, real-world problems.</em></h1>
-              <p className="hero-summary">I work across institutional design, spatial research and digital products—turning difficult challenges into clear structures, useful tools and accountable workflows.</p>
+              <p className="eyebrow">GEOGRAPHY · SPATIAL INTELLIGENCE · SYSTEMS ARCHITECTURE</p>
+              <p className="hero-person">Zulqarnain Yusuf Nadabo <span>— Working internationally</span></p>
+              <h1>I understand place and build systems for <em>complex, real-world problems.</em></h1>
+              <p className="hero-summary">My work connects geographical intelligence, institutional architecture, research and digital systems—turning complex questions into clear structures, useful tools and accountable workflows.</p>
               <div className="hero-actions">
-                <a className="primary-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+                <a className="primary-link" href="/atlas">Explore the Living Atlas <span aria-hidden="true">↗</span></a>
+                <a className="secondary-link" href="#work">Inspect selected work <span aria-hidden="true">↓</span></a>
                 <a className="secondary-link" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
               </div>
             </div>
@@ -93,10 +96,12 @@ export default function PortfolioHome() {
           </div>
           <div className="portfolio-container hero-bottomline">
             <span>INSTITUTIONAL SYSTEMS</span><i />
-            <span>SPATIAL INTELLIGENCE</span><i />
+            <span>GEOGRAPHICAL INTELLIGENCE</span><i />
             <span>DIGITAL PRODUCTS</span>
           </div>
         </section>
+
+        <section className="atlas-invitation portfolio-container"><div><p className="eyebrow">THE LIVING ATLAS</p><h2>Explore the world<br/><em>through evidence.</em></h2></div><p>A global geographic interface for exploring place, scale, satellite imagery and terrain—with data sources and limitations made visible.</p><a className="text-link" href="/atlas">Enter the Living Atlas ↗</a></section>
 
         <section className="work-section portfolio-container" id="work">
           <div className="section-heading">
@@ -146,9 +151,10 @@ export default function PortfolioHome() {
 
         <section className="contact-section" id="contact">
           <div className="portfolio-container contact-layout">
-            <div><p className="eyebrow">CONTACT</p><h2>Have a complex problem<br/>worth making clearer?</h2><p>For institutional design, research, digital systems and practical collaboration.</p></div>
+            <div><p className="eyebrow">CONTACT</p><h2>Have a complex problem<br/>worth making clearer?</h2><p>For international research collaboration, geospatial work, institutional architecture and digital systems.</p></div>
             <div className="contact-links">
-              <a href="mailto:iseycglobal@gmail.com">iseycglobal@gmail.com <span>↗</span></a>
+              <a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Professional enquiries · LinkedIn <span>↗</span></a>
+              <a href="mailto:iseycglobal@gmail.com">ISEYC institutional correspondence · iseycglobal@gmail.com <span>↗</span></a>
               <a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
               <a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
               <a href="https://x.com/nain_nadabo" target="_blank" rel="noreferrer">X / @nain_nadabo <span>↗</span></a>
@@ -160,7 +166,7 @@ export default function PortfolioHome() {
       <footer className="portfolio-footer">
         <div className="portfolio-container footer-inner">
           <a className="portfolio-wordmark" href="#top">ZN<span> / </span></a>
-          <p>Zulqarnain Yusuf Nadabo <span>·</span> Systems Architect &amp; Technical Builder</p>
+          <p>Zulqarnain Yusuf Nadabo <span>·</span> Geographer, Systems Architect &amp; Technical Builder</p>
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
