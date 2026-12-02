@@ -119,6 +119,7 @@ export default function AtlasExplorer({ compact = false }) {
     let disposed = false;
     let map;
     let resizeObserver;
+    let resizeHandler;
     async function initialise() {
       try {
         await Promise.all([
@@ -144,7 +145,8 @@ export default function AtlasExplorer({ compact = false }) {
           resizeObserver = new ResizeObserver(() => map?.resize());
           resizeObserver.observe(mapNode.current);
         } else {
-          window.addEventListener("resize", map.resize);
+          resizeHandler = () => map?.resize();
+          window.addEventListener("resize", resizeHandler);
         }
         map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
         map.addControl(new window.maplibregl.ScaleControl({ maxWidth: 130, unit: "metric" }), "bottom-left");
@@ -220,7 +222,7 @@ export default function AtlasExplorer({ compact = false }) {
     return () => {
       disposed = true;
       resizeObserver?.disconnect();
-      if (!resizeObserver && map) window.removeEventListener("resize", map.resize);
+      if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       map?.remove();
       mapRef.current = null;
     };
