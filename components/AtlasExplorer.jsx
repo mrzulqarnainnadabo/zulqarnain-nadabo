@@ -292,7 +292,7 @@ export default function AtlasExplorer() {
           </div>
 
           <div className="atlas-map-frame">
-            <div ref={mapNode} className="atlas-map-canvas" aria-label="Interactive world map. Use the map controls, geographic location selector and display options." />
+            <div ref={mapNode} className="atlas-map-canvas" role="region" aria-label="Interactive world map. Use the map controls, geographic location selector and display options." />
             {error && <div className="atlas-map-error" role="alert">{error}</div>}
             <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "GLOBE PROJECTION" : "MERCATOR PROJECTION"}</span></div>
           </div>
