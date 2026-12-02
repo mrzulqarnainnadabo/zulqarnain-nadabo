@@ -5,7 +5,7 @@ import "./atlas.css";
 
 const MAPLIBRE_JS = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.min.js";
 const MAPLIBRE_CSS = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.min.css";
-const BASE_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const CARTO_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors © CARTO" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 20 }] };
 const FALLBACK_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 19 }] };
 const EOX_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg";
 const NASA_LAYER = "MODIS_Terra_CorrectedReflectance_TrueColor";
@@ -13,6 +13,9 @@ const NASA_TILE = (date) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/
 
 const places = [
   { id: "world", label: "World", coordinates: [0, 18], zoom: 1.35 },
+  { id: "west-africa", label: "West Africa", coordinates: [-2, 10], zoom: 3.1 },
+  { id: "nigeria", label: "Nigeria", coordinates: [8.6753, 9.082], zoom: 4.1 },
+  { id: "kaduna", label: "Kaduna", coordinates: [7.4383, 10.5105], zoom: 8.2 },
   { id: "africa", label: "Africa", coordinates: [20, 2], zoom: 3.1 },
   { id: "new-york", label: "New York", coordinates: [-74.006, 40.7128], zoom: 9.2 },
   { id: "london", label: "London", coordinates: [-0.1276, 51.5072], zoom: 9.2 },
@@ -64,13 +67,13 @@ export default function AtlasExplorer({ compact = false }) {
   const AtlasRoot = compact ? "div" : "main";
   const mapNode = useRef(null);
   const mapRef = useRef(null);
-  const [selected, setSelected] = useState("world");
+  const [selected, setSelected] = useState("nigeria");
   const [projection, setProjection] = useState("globe");
   const [imagery, setImagery] = useState("streets");
   const [terrain, setTerrain] = useState(false);
   const [observationDate, setObservationDate] = useState(defaultObservationDate);
-  const [center, setCenter] = useState([0, 18]);
-  const [zoom, setZoom] = useState(1.35);
+  const [center, setCenter] = useState([8.6753, 9.082]);
+  const [zoom, setZoom] = useState(2.25);
   const [status, setStatus] = useState("Preparing map");
   const [error, setError] = useState("");
   const [locationStatus, setLocationStatus] = useState("");
@@ -104,13 +107,13 @@ export default function AtlasExplorer({ compact = false }) {
       href: "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
     };
     return {
-      title: "OpenFreeMap Liberty",
+      title: "OpenStreetMap · CARTO light",
       date: "Continuously maintained source data; no single acquisition date",
-      resolution: "Vector tiles; display scale varies with zoom",
+      resolution: "Raster tiles; display scale varies with zoom",
       crs: "EPSG:3857 · Web Mercator tile grid",
       coverage: "Worldwide; OpenStreetMap feature coverage varies by place",
-      provider: "OpenFreeMap style using OpenStreetMap contributors",
-      licence: "OpenStreetMap data: ODbL 1.0",
+      provider: "CARTO raster basemap using OpenStreetMap data",
+      licence: "OpenStreetMap data: ODbL 1.0 · CARTO basemap terms apply",
       note: "A general-purpose reference basemap, not a cadastral survey or authoritative boundary dataset.",
       href: "https://www.openstreetmap.org/copyright",
     };
@@ -122,10 +125,11 @@ export default function AtlasExplorer({ compact = false }) {
     let resizeObserver;
     let resizeHandler;
     let styleLoaded = false;
-    let fallbackAttempted = true;
+    let fallbackAttempted = false;
     let baseTilesLoaded = false;
     let tileTimeout;
     let styleTimeout;
+    let mapEventsAttached = false;
     async function initialise() {
       try {
         await Promise.all([
@@ -136,9 +140,9 @@ export default function AtlasExplorer({ compact = false }) {
 
         map = new window.maplibregl.Map({
           container: mapNode.current,
-          style: FALLBACK_STYLE,
-          center: [0, 18],
-          zoom: 1.35,
+          style: CARTO_STYLE,
+          center: [8.6753, 9.082],
+          zoom: 2.25,
           minZoom: 1,
           maxZoom: 18,
           pitch: 0,
@@ -157,16 +161,48 @@ export default function AtlasExplorer({ compact = false }) {
         map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
         map.addControl(new window.maplibregl.ScaleControl({ maxWidth: 130, unit: "metric" }), "bottom-left");
 
-        styleTimeout = window.setTimeout(() => {
-          if (!disposed && !styleLoaded && !fallbackAttempted) {
-            fallbackAttempted = true;
-            setStatus("Primary map style unavailable · switching to open raster map");
-            try { map.setStyle(FALLBACK_STYLE); } catch (_) {
-              setError("Neither the primary map style nor the fallback map could be loaded. Check the network connection and retry.");
-              setStatus("Map services unavailable");
-            }
+        const requestFallback = () => {
+          if (disposed || fallbackAttempted || baseTilesLoaded) return;
+          fallbackAttempted = true;
+          if (tileTimeout) { window.clearTimeout(tileTimeout); tileTimeout = undefined; }
+          setError("");
+          setStatus("Switching map tile provider · preserving your view");
+          try {
+            const current = map.getCenter();
+            const currentZoom = map.getZoom();
+            map.setStyle(FALLBACK_STYLE);
+            map.once("style.load", () => {
+              if (disposed) return;
+              map.jumpTo({ center: [current.lng, current.lat], zoom: currentZoom });
+              tileTimeout = window.setTimeout(() => {
+                if (!disposed && !baseTilesLoaded) {
+                  setStatus("Map tiles unavailable");
+                  setError("The map view is ready, but neither open tile service returned geographic tiles. Check your connection and retry. The map controls and place search remain available.");
+                }
+              }, 10000);
+            });
+          } catch (_) {
+            setStatus("Map tiles unavailable");
+            setError("The map could not connect to either open basemap provider. Check your connection and retry.");
           }
-        }, 12000);
+        };
+        tileTimeout = window.setTimeout(requestFallback, 9000);
+
+        map.on("sourcedata", (event) => {
+          if (disposed || event.sourceId !== "osm" || event.sourceDataType !== "content") return;
+          baseTilesLoaded = true;
+          if (tileTimeout) { window.clearTimeout(tileTimeout); tileTimeout = undefined; }
+          setError("");
+          setStatus(fallbackAttempted ? "OpenStreetMap tiles loaded · map ready" : "CARTO map tiles loaded · map ready");
+        });
+        map.on("error", (event) => {
+          if (disposed) return;
+          if (event?.sourceId === "osm") {
+            setStatus("Map tile request failed · checking another provider");
+          } else if (styleLoaded) {
+            setStatus("Map active · an optional imagery or terrain layer may be unavailable");
+          }
+        });
 
         map.on("style.load", () => {
           if (disposed) return;
@@ -205,28 +241,18 @@ export default function AtlasExplorer({ compact = false }) {
           map.addLayer({ id: "atlas-sentinel-layer", type: "raster", source: "atlas-sentinel", layout: { visibility: "none" }, paint: { "raster-opacity": 1 } }, beforeId);
           map.addLayer({ id: "atlas-nasa-layer", type: "raster", source: "atlas-nasa", layout: { visibility: "none" }, paint: { "raster-opacity": 1 } }, beforeId);
 
-          map.on("moveend", () => {
-            const current = map.getCenter();
-            setCenter([current.lng, current.lat]);
-            setZoom(map.getZoom());
-          });
-          map.on("sourcedata", (event) => {
-            if (disposed || event.sourceId !== "osm" || event.sourceDataType !== "content") return;
-            baseTilesLoaded = true;
-            if (tileTimeout) { window.clearTimeout(tileTimeout); tileTimeout = undefined; }
-            setError("");
-            setStatus("OpenStreetMap tiles loaded · map ready");
-          });
-          tileTimeout = window.setTimeout(() => {
-            if (!disposed && !baseTilesLoaded) {
-              setStatus("Base map tiles are not responding");
-              setError("The map engine is running, but the base map tiles have not arrived. This may be a network or tile-provider connection issue. Retry the map or try another connection.");
-            }
-          }, 10000);
+          if (!mapEventsAttached) {
+            mapEventsAttached = true;
+            map.on("moveend", () => {
+              const current = map.getCenter();
+              setCenter([current.lng, current.lat]);
+              setZoom(map.getZoom());
+            });
+          }
           map.once("idle", () => {
             if (!disposed && !baseTilesLoaded) setStatus("Map engine ready · waiting for base map tiles");
           });
-          setStatus("Open raster basemap initialised · requesting geographic tiles");
+          setStatus(fallbackAttempted ? "OpenStreetMap fallback · requesting map tiles" : "CARTO reference map · requesting geographic tiles");
           } catch (initialisationError) {
             if (!disposed) {
               setError("The map engine loaded, but its layers could not be initialised. Try reloading the map.");
@@ -237,7 +263,7 @@ export default function AtlasExplorer({ compact = false }) {
         map.on("error", (event) => {
           if (disposed) return;
           if (styleLoaded) {
-            if (event?.sourceId === "osm") setStatus("Base map tile request failed · retrying");
+            if (event?.sourceId === "osm") setStatus("Map tile request failed · checking another provider");
             else setStatus("Map active · an optional imagery or terrain layer may be unavailable");
           } else if (fallbackAttempted && event?.error) {
             setStatus("Fallback map is connecting · waiting for map tiles");
@@ -383,7 +409,7 @@ export default function AtlasExplorer({ compact = false }) {
           <div className="atlas-map-frame">
             <div ref={mapNode} className="atlas-map-canvas" role="region" aria-label="Interactive world map. Use the map controls, geographic location selector and display options." />
             {error && <div className="atlas-map-error" role="alert"><div><p>{error}</p><button type="button" onClick={() => { setError(""); setStatus("Retrying map connection"); setMapAttempt((attempt) => attempt + 1); }}>Retry map ↻</button></div></div>}
-            <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "GLOBE PROJECTION" : "MERCATOR PROJECTION"}</span></div>
+            <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "3D GLOBE" : "2D MAP"}</span><small>DRAG TO MOVE · PINCH TO ZOOM · CHOOSE A REGION BELOW</small></div>
           </div>
 
           <div className="atlas-search-row">
@@ -421,7 +447,7 @@ export default function AtlasExplorer({ compact = false }) {
             <button type="button" className="atlas-location-button" onClick={locateMe}>Use my location</button>
           </div>
           <div className="atlas-observation-row">
-            {imagery === "nasa" ? <label htmlFor="atlas-observation-date">NASA observation date <input id="atlas-observation-date" type="date" value={observationDate} max={new Date(Date.now() - 86400000).toISOString().slice(0, 10)} onChange={(event) => setObservationDate(event.target.value)} /></label> : <span>{imagery === "sentinel" ? "Historical satellite mosaic · 2016" : "Reference basemap · vector features"}</span>}
+            {imagery === "nasa" ? <label htmlFor="atlas-observation-date">NASA observation date <input id="atlas-observation-date" type="date" value={observationDate} max={new Date(Date.now() - 86400000).toISOString().slice(0, 10)} onChange={(event) => setObservationDate(event.target.value)} /></label> : <span>{imagery === "sentinel" ? "Historical satellite mosaic · 2016" : "Reference basemap · OpenStreetMap / CARTO"}</span>}
             <span className="atlas-coordinate-foot">{coordinatesLabel(center)}</span>
             <a href={earthUrl} target="_blank" rel="noreferrer">Continue in Google Earth ↗</a>
           </div>
