@@ -1,6 +1,10 @@
 # Personal platform design system
 
-## Direction selected: the cartographic research journal
+## Direction selected: an interactive geographic publication
+
+The homepage embeds the actual Living Atlas explorer. Visitors can navigate curated places, search a place through OpenStreetMap Nominatim, switch globe/flat projection, compare reference cartography with dated satellite layers, inspect coordinates and optionally request their own location. The dedicated `/atlas` route retains the full provenance register and research principles. Place search is request-on-submit only (no autocomplete), to avoid unnecessary geocoding traffic.
+
+The homepage should feel cinematic through scale, composition and purposeful camera movement—not through a fake globe or decorative animation. The map remains a functional geographic instrument.
 
 The platform uses a restrained editorial language with a working map as the primary visual proof. The identity is built from geography and systems—not from generic SaaS components, agency-style service cards or decorative technology imagery.
 
@@ -49,7 +53,7 @@ No gradients, blur panels or repeated rounded cards are required for the core ex
 
 - Geographic movement uses MapLibre camera transitions when a visitor selects a curated place.
 - Motion is functional: changing projection, navigating to a location or toggling terrain.
-- No autoplaying globe, scroll hijacking, cursor-following effects or decorative continuous motion.
+- No autoplaying globe, scroll hijacking, cursor-following effects or decorative continuous motion. Camera movement is user-initiated; the embedded map is a real MapLibre instance rather than a static map motif.
 - CSS transitions remain short and subtle.
 - `prefers-reduced-motion: reduce` disables CSS animation and transition effects; map navigation uses non-essential transitions.
 
@@ -61,6 +65,8 @@ No gradients, blur panels or repeated rounded cards are required for the core ex
 - Navigation retains an accessible compact menu on mobile.
 
 ## Accessibility and privacy
+
+- Place search is submitted deliberately and reports its OpenStreetMap Nominatim source; it does not send keystrokes as autocomplete requests.
 
 - Semantic landmarks and labelled navigation.
 - Visible keyboard focus.
