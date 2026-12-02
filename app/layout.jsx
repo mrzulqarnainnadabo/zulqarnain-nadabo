@@ -17,8 +17,8 @@ const sans = Hanken_Grotesk({
 });
 
 const url = 'https://zulqarnain-nadabo.vercel.app';
-const title = 'Zulqarnain Nadabo | Systems Architect';
-const description = 'Systems architect working across research, spatial intelligence, institutional design and digital systems. Explore selected projects and ways of thinking.';
+const title = 'Zulqarnain Nadabo | Geographer & Systems Architect';
+const description = 'Geographer and systems architect working across spatial research, geospatial intelligence, institutional design and digital systems. Explore selected work, research and the Living Atlas.';
 const personId = `${url}/#person`;
 
 const structuredData = {
@@ -29,8 +29,8 @@ const structuredData = {
       '@id': personId,
       name: 'Zulqarnain Yusuf Nadabo',
       url: url,
-      jobTitle: 'Systems Architect',
-      description: 'Systems architect working across research, spatial intelligence, institutional design and digital technology.',
+      jobTitle: 'Geographer and Systems Architect',
+      description: 'Geographer and systems architect working across spatial research, geospatial intelligence, institutional design and digital technology.',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NG',
@@ -41,10 +41,13 @@ const structuredData = {
         'https://x.com/nain_nadabo',
       ],
       knowsAbout: [
+        'Geography',
+        'Geographical research',
+        'Spatial intelligence',
+        'Geospatial evidence',
         'Institutional architecture',
         'Systems architecture',
         'Institutional design',
-        'Spatial intelligence',
         'Sustainability studies',
         'Digital systems',
       ],
@@ -88,7 +91,7 @@ export const metadata = {
     title,
     description,
     siteName: 'Zulqarnain Yusuf Nadabo',
-    images: [{ url: '/og.svg', width: 1200, height: 630, alt: 'Zulqarnain Yusuf Nadabo, Systems Architect' }],
+    images: [{ url: '/og.svg', width: 1200, height: 630, alt: 'Zulqarnain Yusuf Nadabo, Geographer and Systems Architect' }],
   },
   twitter: {
     card: 'summary_large_image',
