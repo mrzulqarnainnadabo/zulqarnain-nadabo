@@ -122,7 +122,9 @@ export default function AtlasExplorer({ compact = false }) {
     let resizeObserver;
     let resizeHandler;
     let styleLoaded = false;
-    let fallbackAttempted = false;
+    let fallbackAttempted = true;
+    let baseTilesLoaded = false;
+    let tileTimeout;
     let styleTimeout;
     async function initialise() {
       try {
@@ -134,7 +136,7 @@ export default function AtlasExplorer({ compact = false }) {
 
         map = new window.maplibregl.Map({
           container: mapNode.current,
-          style: BASE_STYLE,
+          style: FALLBACK_STYLE,
           center: [0, 18],
           zoom: 1.35,
           minZoom: 1,
@@ -208,10 +210,23 @@ export default function AtlasExplorer({ compact = false }) {
             setCenter([current.lng, current.lat]);
             setZoom(map.getZoom());
           });
-          map.once("idle", () => {
-            if (!disposed) { setError(""); setStatus(fallbackAttempted ? "Open raster map ready" : "Global map ready"); }
+          map.on("sourcedata", (event) => {
+            if (disposed || event.sourceId !== "osm" || event.sourceDataType !== "content") return;
+            baseTilesLoaded = true;
+            if (tileTimeout) { window.clearTimeout(tileTimeout); tileTimeout = undefined; }
+            setError("");
+            setStatus("OpenStreetMap tiles loaded · map ready");
           });
-          setStatus(fallbackAttempted ? "Fallback map style loaded · loading map tiles" : "Map style loaded · loading geographic tiles");
+          tileTimeout = window.setTimeout(() => {
+            if (!disposed && !baseTilesLoaded) {
+              setStatus("Base map tiles are not responding");
+              setError("The map engine is running, but the base map tiles have not arrived. This may be a network or tile-provider connection issue. Retry the map or try another connection.");
+            }
+          }, 10000);
+          map.once("idle", () => {
+            if (!disposed && !baseTilesLoaded) setStatus("Map engine ready · waiting for base map tiles");
+          });
+          setStatus("Open raster basemap initialised · requesting geographic tiles");
           } catch (initialisationError) {
             if (!disposed) {
               setError("The map engine loaded, but its layers could not be initialised. Try reloading the map.");
@@ -222,7 +237,8 @@ export default function AtlasExplorer({ compact = false }) {
         map.on("error", (event) => {
           if (disposed) return;
           if (styleLoaded) {
-            setStatus("Map active · one or more map tiles or optional layers may be unavailable");
+            if (event?.sourceId === "osm") setStatus("Base map tile request failed · retrying");
+            else setStatus("Map active · an optional imagery or terrain layer may be unavailable");
           } else if (fallbackAttempted && event?.error) {
             setStatus("Fallback map is connecting · waiting for map tiles");
           }
@@ -238,6 +254,7 @@ export default function AtlasExplorer({ compact = false }) {
     return () => {
       disposed = true;
       if (styleTimeout) window.clearTimeout(styleTimeout);
+      if (tileTimeout) window.clearTimeout(tileTimeout);
       resizeObserver?.disconnect();
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       map?.remove();
