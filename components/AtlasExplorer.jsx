@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./atlas.css";
 
-const MAPLIBRE_JS = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js";
-const MAPLIBRE_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css";
+const MAPLIBRE_JS = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js";
+const MAPLIBRE_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css";
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/liberty";
-const EOX_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/{z}/{y}/{x}.jpg";
+const EOX_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg";
 const NASA_LAYER = "MODIS_Terra_CorrectedReflectance_TrueColor";
 const NASA_TILE = (date) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${NASA_LAYER}/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
 
@@ -134,7 +134,7 @@ export default function AtlasExplorer() {
         map.on("load", () => {
           if (disposed) return;
           try { map.setProjection({ type: "globe" }); } catch (_) {}
-          try { map.setFog({}); } catch (_) {}
+          try { map.setSky({ 'sky-color': '#10212b', 'horizon-color': '#274655', 'atmosphere-blend': 0.9 }); } catch (_) {}
 
           map.addSource("atlas-sentinel", {
             type: "raster",
@@ -164,7 +164,7 @@ export default function AtlasExplorer() {
           map.addLayer({ id: "atlas-sentinel-layer", type: "raster", source: "atlas-sentinel", layout: { visibility: "none" }, paint: { "raster-opacity": 1 } }, beforeId);
           map.addLayer({ id: "atlas-nasa-layer", type: "raster", source: "atlas-nasa", layout: { visibility: "none" }, paint: { "raster-opacity": 1 } }, beforeId);
 
-          map.on("move", () => {
+          map.on("moveend", () => {
             const current = map.getCenter();
             setCenter([current.lng, current.lat]);
             setZoom(map.getZoom());
@@ -192,7 +192,7 @@ export default function AtlasExplorer() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
-    try { map.setProjection({ type: projection === "globe" ? "globe" : "mercator" }); } catch (_) {}
+    try { map.setProjection({ type: projection === "globe" ? "globe" : "mercator" }); if (projection === "flat") map.setSky(undefined); else map.setSky({ "sky-color": "#10212b", "horizon-color": "#274655", "atmosphere-blend": 0.9 }); } catch (_) {}
   }, [projection, status]);
 
   useEffect(() => {
