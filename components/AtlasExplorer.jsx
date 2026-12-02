@@ -120,6 +120,7 @@ export default function AtlasExplorer({ compact = false }) {
     let map;
     let resizeObserver;
     let resizeHandler;
+    let styleLoaded = false;
     async function initialise() {
       try {
         await Promise.all([
@@ -153,8 +154,9 @@ export default function AtlasExplorer({ compact = false }) {
 
         map.on("load", () => {
           if (disposed) return;
+          styleLoaded = true;
           try {
-          map.resize();
+            map.resize();
           try { map.setProjection({ type: "globe" }); } catch (_) {}
           try { map.setSky({ 'sky-color': '#10212b', 'horizon-color': '#274655', 'atmosphere-blend': 0.9 }); } catch (_) {}
 
@@ -204,7 +206,7 @@ export default function AtlasExplorer({ compact = false }) {
         });
         map.on("error", () => {
           if (disposed) return;
-          if (!map.loaded()) {
+          if (!styleLoaded) {
             setError("The map could not reach its mapping services. Check your connection, then try again.");
             setStatus("Map connection problem");
           } else {
