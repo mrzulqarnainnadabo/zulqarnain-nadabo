@@ -229,3 +229,32 @@
  .research-row h3 { font-size:1.2rem; }
  .research-row p { font-size:.82rem; }
 }
+
+
+/* International Atlas entry point */
+.atlas-invitation {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: clamp(1.5rem,4vw,4rem);
+  padding-top: clamp(3.5rem,7vw,6rem);
+  padding-bottom: clamp(3.5rem,7vw,6rem);
+  border-top: 1px solid var(--line);
+}
+.atlas-invitation .eyebrow { color: #8a6a31; }
+.atlas-invitation h2 {
+  margin: .9rem 0 0;
+  font-family: var(--serif),serif;
+  font-size: clamp(2.8rem,5.7vw,5rem);
+  font-weight: 300;
+  letter-spacing: -.06em;
+  line-height: .92;
+}
+.atlas-invitation h2 em { color: #9b7a3d; font-weight: 300; }
+.atlas-invitation > p { max-width: 39ch; margin: 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.7; }
+.atlas-invitation > a { display: inline-flex; white-space: nowrap; align-items: center; border-bottom: 1px solid var(--gold); padding-bottom: .6rem; color: var(--ink); font-size: .78rem; font-weight: 600; }
+@media (max-width: 760px) {
+  .atlas-invitation { grid-template-columns: 1fr; gap: 1.2rem; }
+  .atlas-invitation > p { max-width: 45ch; }
+  .atlas-invitation > a { justify-self: start; }
+}
