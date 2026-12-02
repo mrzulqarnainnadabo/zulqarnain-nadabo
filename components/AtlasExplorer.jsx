@@ -398,6 +398,6 @@ export default function AtlasExplorer({ compact = false }) {
         <span>PLACE · INSTITUTIONS · EVIDENCE · TECHNOLOGY</span>
         <a href="/#contact">Discuss international research collaboration ↗</a>
       </footer>}
-    </main>
+    </AtlasRoot>
   );
 }
