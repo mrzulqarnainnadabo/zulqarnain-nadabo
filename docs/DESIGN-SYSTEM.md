@@ -23,14 +23,15 @@ The homepage and Living Atlas use the same tokens from `app/portfolio.css`.
 | Token | Value | Use |
 |---|---|---|
 | Ink | `#17212B` | Primary text |
-| Midnight | `#111923` | Institutional / dark surfaces |
+| Midnight | `#111923` | Personal identity / dark surfaces |
 | Ivory | `#F4F0E8` | Main canvas |
 | Sand | `#E8E1D6` | Atlas stage and secondary surface |
 | Slate | `#69737B` | Supporting text |
-| Fine rule | `rgba(23,37,30,.17)` | Section and data separators |
+| Mineral slate | `#526A7B` | Secondary structural accent |
+| Fine rule | `rgba(23,33,43,.17)` | Section and data separators |
 | Muted copper | `#B87952` | Emphasis, metadata accents and focus details |
 
-The palette avoids institutional green. Midnight ink anchors the experience; warm ivory protects reading comfort; slate supports metadata; muted copper is reserved for focus, active states and small points of emphasis. No gradients, blur panels or repeated rounded cards are required for the core experience.
+The palette is a strict personal editorial system: midnight ink anchors navigation and dark surfaces; warm ivory is the reading canvas; mineral slate-blue provides geographic/technical structure; muted copper is reserved for emphasis and focus. Green is not an approved brand colour and must not be introduced in future UI. No gradients, blur panels or repeated rounded cards are required for the core experience.
 
 ## Typography
 
