@@ -1,24 +1,8 @@
 import './globals.css';
-import { Newsreader, Hanken_Grotesk } from 'next/font/google';
-
-const serif = Newsreader({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
-  display: 'swap',
-  adjustFontFallback: false,
-});
-const sans = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
+import './portfolio.css';
 const url = 'https://zulqarnain-nadabo.vercel.app';
-const title = 'Zulqarnain Nadabo | Systems Architect';
-const description = 'Systems architect working across research, spatial intelligence, institutional design and digital systems. Explore selected projects and ways of thinking.';
+const title = 'Zulqarnain Yusuf Nadabo | Geographer, Systems Architect & Researcher';
+const description = 'Geographer, systems architect, researcher and technical builder working across geographical intelligence, institutional architecture, evidence-led research and digital systems. Available for international collaboration.';
 const personId = `${url}/#person`;
 
 const structuredData = {
@@ -29,8 +13,8 @@ const structuredData = {
       '@id': personId,
       name: 'Zulqarnain Yusuf Nadabo',
       url: url,
-      jobTitle: 'Systems Architect',
-      description: 'Systems architect working across research, spatial intelligence, institutional design and digital technology.',
+      jobTitle: 'Geographer, Systems Architect and Technical Builder',
+      description: 'Geographer, systems architect, researcher and technical builder working across place, institutions, evidence and technology.',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NG',
@@ -45,7 +29,11 @@ const structuredData = {
         'Systems architecture',
         'Institutional design',
         'Spatial intelligence',
+        'Geospatial research',
+        'Geographic information systems',
         'Sustainability studies',
+        'Artificial intelligence evaluation',
+        'Research methodology',
         'Digital systems',
       ],
       affiliation: [
@@ -118,7 +106,7 @@ const themeScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
