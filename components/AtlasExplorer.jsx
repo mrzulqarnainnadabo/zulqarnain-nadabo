@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./atlas.css";
 
-const MAPLIBRE_JS = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js";
-const MAPLIBRE_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css";
+const MAPLIBRE_JS = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.min.js";
+const MAPLIBRE_CSS = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.min.css";
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const FALLBACK_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 19 }] };
 const EOX_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg";
 const NASA_LAYER = "MODIS_Terra_CorrectedReflectance_TrueColor";
 const NASA_TILE = (date) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${NASA_LAYER}/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
@@ -121,6 +122,8 @@ export default function AtlasExplorer({ compact = false }) {
     let resizeObserver;
     let resizeHandler;
     let styleLoaded = false;
+    let fallbackAttempted = false;
+    let styleTimeout;
     async function initialise() {
       try {
         await Promise.all([
@@ -152,9 +155,21 @@ export default function AtlasExplorer({ compact = false }) {
         map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
         map.addControl(new window.maplibregl.ScaleControl({ maxWidth: 130, unit: "metric" }), "bottom-left");
 
-        map.on("load", () => {
+        styleTimeout = window.setTimeout(() => {
+          if (!disposed && !styleLoaded && !fallbackAttempted) {
+            fallbackAttempted = true;
+            setStatus("Primary map style unavailable · switching to open raster map");
+            try { map.setStyle(FALLBACK_STYLE); } catch (_) {
+              setError("Neither the primary map style nor the fallback map could be loaded. Check the network connection and retry.");
+              setStatus("Map services unavailable");
+            }
+          }
+        }, 12000);
+
+        map.on("style.load", () => {
           if (disposed) return;
           styleLoaded = true;
+          if (styleTimeout) { window.clearTimeout(styleTimeout); styleTimeout = undefined; }
           try {
             map.resize();
           try { map.setProjection({ type: "globe" }); } catch (_) {}
@@ -194,9 +209,9 @@ export default function AtlasExplorer({ compact = false }) {
             setZoom(map.getZoom());
           });
           map.once("idle", () => {
-            if (!disposed) { setError(""); setStatus("Global map ready"); }
+            if (!disposed) { setError(""); setStatus(fallbackAttempted ? "Open raster map ready" : "Global map ready"); }
           });
-          setStatus("Map engine ready · loading geographic tiles");
+          setStatus(fallbackAttempted ? "Fallback map style loaded · loading map tiles" : "Map style loaded · loading geographic tiles");
           } catch (initialisationError) {
             if (!disposed) {
               setError("The map engine loaded, but its layers could not be initialised. Try reloading the map.");
@@ -204,13 +219,12 @@ export default function AtlasExplorer({ compact = false }) {
             }
           }
         });
-        map.on("error", () => {
+        map.on("error", (event) => {
           if (disposed) return;
-          if (!styleLoaded) {
-            setError("The map could not reach its mapping services. Check your connection, then try again.");
-            setStatus("Map connection problem");
-          } else {
-            setStatus("Map ready · a tile or optional data layer may be unavailable");
+          if (styleLoaded) {
+            setStatus("Map active · one or more map tiles or optional layers may be unavailable");
+          } else if (fallbackAttempted && event?.error) {
+            setStatus("Fallback map is connecting · waiting for map tiles");
           }
         });
       } catch (_) {
@@ -223,6 +237,7 @@ export default function AtlasExplorer({ compact = false }) {
     initialise();
     return () => {
       disposed = true;
+      if (styleTimeout) window.clearTimeout(styleTimeout);
       resizeObserver?.disconnect();
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       map?.remove();
