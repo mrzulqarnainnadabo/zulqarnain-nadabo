@@ -63,6 +63,7 @@ npm run build
 
 ## Review and release
 
-- Review branch: `feat/international-professional-platform`.
-- Pull request: [#10 — International professional platform and global Living Atlas](https://github.com/mrzulqarnainnadabo/zulqarnain-nadabo/pull/10).
-- Production is not changed by this branch. Merge and production deployment require explicit approval after review.
+- The international professional platform and Living Atlas were merged to `main` in December 2026.
+- The Atlas uses MapLibre GL JS loaded on demand, OpenFreeMap / OpenStreetMap reference cartography, EOxCloudless historical imagery, NASA GIBS daily imagery and optional Mapterhorn terrain.
+- Map interaction is designed for direct single-finger touch navigation as well as mouse and keyboard use. A visible recovery action is provided if map services fail to initialise.
+- Deployment status and the active production URL are tracked in the hosting provider; successful compilation alone is not treated as proof of live map-tile availability or device-level usability.
