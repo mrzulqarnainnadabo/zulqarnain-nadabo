@@ -192,3 +192,11 @@
  .atlas-footer { padding-inline:18px; }
  .atlas-embedded .atlas-map-frame { height:74vw; min-height:260px; }
 }
+
+
+/* Map failure recovery: keep the recovery action legible over the map canvas. */
+.atlas-map-error > div { display:flex; flex-direction:column; align-items:center; gap:14px; max-width:420px; }
+.atlas-map-error p { margin:0; line-height:1.65; }
+.atlas-map-error button { min-height:42px; border:1px solid #17212B; padding:0 18px; background:#17212B; color:#F4F0E8; font:600 .76rem var(--font-sans),sans-serif; cursor:pointer; }
+.atlas-map-error button:focus-visible { outline:2px solid #B87952; outline-offset:4px; }
+.atlas-map-error button:hover { background:#526A7B; border-color:#526A7B; }

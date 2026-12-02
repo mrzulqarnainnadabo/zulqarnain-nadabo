@@ -48,7 +48,7 @@ function loadAsset(id, tag, href) {
       node.href = href;
       node.onload = () => { node.dataset.loaded = "true"; resolve(); };
     }
-    node.onerror = reject;
+    node.onerror = () => { node.remove(); reject(new Error(`Could not load ${href}`)); };
     document.head.appendChild(node);
   });
 }
@@ -76,6 +76,7 @@ export default function AtlasExplorer({ compact = false }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchStatus, setSearchStatus] = useState("");
   const [searching, setSearching] = useState(false);
+  const [mapAttempt, setMapAttempt] = useState(0);
 
   const place = useMemo(() => places.find((item) => item.id === selected) || places[0], [selected]);
   const sourceDetails = useMemo(() => {
@@ -117,6 +118,9 @@ export default function AtlasExplorer({ compact = false }) {
   useEffect(() => {
     let disposed = false;
     let map;
+    let resizeObserver;
+    let resizeHandler;
+    let styleLoaded = false;
     async function initialise() {
       try {
         await Promise.all([
@@ -134,15 +138,25 @@ export default function AtlasExplorer({ compact = false }) {
           maxZoom: 18,
           pitch: 0,
           attributionControl: true,
-          cooperativeGestures: true,
+          cooperativeGestures: false,
           renderWorldCopies: false,
         });
         mapRef.current = map;
+        if (typeof ResizeObserver !== "undefined") {
+          resizeObserver = new ResizeObserver(() => map?.resize());
+          resizeObserver.observe(mapNode.current);
+        } else {
+          resizeHandler = () => map?.resize();
+          window.addEventListener("resize", resizeHandler);
+        }
         map.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
         map.addControl(new window.maplibregl.ScaleControl({ maxWidth: 130, unit: "metric" }), "bottom-left");
 
         map.on("load", () => {
           if (disposed) return;
+          styleLoaded = true;
+          try {
+            map.resize();
           try { map.setProjection({ type: "globe" }); } catch (_) {}
           try { map.setSky({ 'sky-color': '#10212b', 'horizon-color': '#274655', 'atmosphere-blend': 0.9 }); } catch (_) {}
 
@@ -179,10 +193,25 @@ export default function AtlasExplorer({ compact = false }) {
             setCenter([current.lng, current.lat]);
             setZoom(map.getZoom());
           });
-          map.on("error", () => {
-            if (!disposed) setStatus("Map is ready · a data source may be unavailable");
+          map.once("idle", () => {
+            if (!disposed) { setError(""); setStatus("Global map ready"); }
           });
-          setStatus("Global map ready");
+          setStatus("Map engine ready · loading geographic tiles");
+          } catch (initialisationError) {
+            if (!disposed) {
+              setError("The map engine loaded, but its layers could not be initialised. Try reloading the map.");
+              setStatus("Map initialisation failed");
+            }
+          }
+        });
+        map.on("error", () => {
+          if (disposed) return;
+          if (!styleLoaded) {
+            setError("The map could not reach its mapping services. Check your connection, then try again.");
+            setStatus("Map connection problem");
+          } else {
+            setStatus("Map ready · a tile or optional data layer may be unavailable");
+          }
         });
       } catch (_) {
         if (!disposed) {
@@ -194,10 +223,12 @@ export default function AtlasExplorer({ compact = false }) {
     initialise();
     return () => {
       disposed = true;
+      resizeObserver?.disconnect();
+      if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       map?.remove();
       mapRef.current = null;
     };
-  }, []);
+  }, [mapAttempt]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -319,7 +350,7 @@ export default function AtlasExplorer({ compact = false }) {
 
           <div className="atlas-map-frame">
             <div ref={mapNode} className="atlas-map-canvas" role="region" aria-label="Interactive world map. Use the map controls, geographic location selector and display options." />
-            {error && <div className="atlas-map-error" role="alert">{error}</div>}
+            {error && <div className="atlas-map-error" role="alert"><div><p>{error}</p><button type="button" onClick={() => { setError(""); setStatus("Retrying map connection"); setMapAttempt((attempt) => attempt + 1); }}>Retry map ↻</button></div></div>}
             <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "GLOBE PROJECTION" : "MERCATOR PROJECTION"}</span></div>
           </div>
 
