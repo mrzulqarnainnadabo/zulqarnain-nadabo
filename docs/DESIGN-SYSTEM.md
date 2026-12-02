@@ -22,15 +22,15 @@ The homepage and Living Atlas use the same tokens from `app/portfolio.css`.
 
 | Token | Value | Use |
 |---|---|---|
-| Ink | `#17251e` | Primary text |
-| Forest | `#183b2b` | Institutional / dark surfaces |
-| Paper | `#f4f2eb` | Main canvas |
-| Secondary paper | `#e9e7dd` | Atlas stage and secondary surface |
-| Muted | `#626d64` | Supporting text |
+| Ink | `#17212B` | Primary text |
+| Midnight | `#111923` | Institutional / dark surfaces |
+| Ivory | `#F4F0E8` | Main canvas |
+| Sand | `#E8E1D6` | Atlas stage and secondary surface |
+| Slate | `#69737B` | Supporting text |
 | Fine rule | `rgba(23,37,30,.17)` | Section and data separators |
-| Restrained gold | `#b89658` | Emphasis, metadata accents and focus details |
+| Muted copper | `#B87952` | Emphasis, metadata accents and focus details |
 
-No gradients, blur panels or repeated rounded cards are required for the core experience.
+The palette avoids institutional green. Midnight ink anchors the experience; warm ivory protects reading comfort; slate supports metadata; muted copper is reserved for focus, active states and small points of emphasis. No gradients, blur panels or repeated rounded cards are required for the core experience.
 
 ## Typography
 
@@ -59,7 +59,7 @@ No gradients, blur panels or repeated rounded cards are required for the core ex
 
 ## Responsive behaviour
 
-- The homepage moves from two-column editorial layout to a single reading column at tablet/mobile widths.
+- Desktop uses a two-column editorial hero. Tablet uses a full-width map below the introduction and a three-column practice grid. Phone uses compact navigation, a single-column reading flow, touch-sized controls and a map height tuned to portrait screens.
 - The Atlas map remains a substantial interactive surface on small screens; its controls wrap rather than overflow.
 - Metadata shifts from two-column reading groups to a single column on narrow screens.
 - Navigation retains an accessible compact menu on mobile.
