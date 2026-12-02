@@ -77,8 +77,8 @@ export default function AtlasExplorer() {
   const sourceDetails = useMemo(() => {
     if (imagery === "sentinel") return {
       title: "EOxCloudless · Sentinel-2",
-      date: "2016 mosaic",
-      resolution: "10 m source imagery (nominal)",
+      date: "2016 vintage · contains modified 2016 & 2017 data",
+      resolution: "Sentinel-2 source mosaic; tile display scale varies with zoom",
       provider: "EOX IT Services GmbH · modified Copernicus Sentinel data",
       licence: "CC BY 4.0 for the 2016 vintage",
       note: "A historical cloudless mosaic, not a current observation. It is suitable for broad visual context, not a substitute for a dated scene or a validated analytical product.",
@@ -332,7 +332,7 @@ export default function AtlasExplorer() {
             <div><dt>PROVIDER</dt><dd>{sourceDetails.provider}</dd></div>
             <div><dt>LICENCE / TERMS</dt><dd>{sourceDetails.licence}</dd></div>
           </dl>
-          <p className="atlas-source-note">{sourceDetails.note} <a href={sourceDetails.href} target="_blank" rel="noreferrer">Source documentation ↗</a></p>
+          <p className="atlas-source-note">{sourceDetails.note} <a href={sourceDetails.href} target="_blank" rel="noreferrer">Source documentation ↗</a>{terrain && <span className="atlas-terrain-note">Terrain enabled: Mapterhorn aggregates open elevation sources. Approximately 30 m global coverage, with finer regional datasets where available; source dates and licences vary by contributing dataset. Tile grid: Web Mercator (EPSG:3857). <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Inspect source catalogue ↗</a></span>}</p>
         </div>
       </section>
 
