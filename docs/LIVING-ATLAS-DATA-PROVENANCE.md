@@ -47,7 +47,7 @@ The interface uses an editorial cartographic publication language: a restrained 
 
 ## Engineering
 
-- Map engine: MapLibre GL JS 5.6.1, loaded on demand from a public CDN.
+- Map engine: MapLibre GL JS 5.6.2, loaded on demand from a public CDN.
 - Base style: OpenFreeMap Liberty.
 - Globe and flat views use MapLibre projection changes.
 - Terrain is a separate raster-DEM source; imagery and basemap layers are independent.
