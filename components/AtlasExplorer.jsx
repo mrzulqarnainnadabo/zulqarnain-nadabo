@@ -73,7 +73,7 @@ export default function AtlasExplorer({ compact = false }) {
   const [terrain, setTerrain] = useState(false);
   const [observationDate, setObservationDate] = useState(defaultObservationDate);
   const [center, setCenter] = useState([8.6753, 9.082]);
-  const [zoom, setZoom] = useState(2.25);
+  const [zoom, setZoom] = useState(4.1);
   const [status, setStatus] = useState("Preparing map");
   const [error, setError] = useState("");
   const [locationStatus, setLocationStatus] = useState("");
@@ -142,7 +142,7 @@ export default function AtlasExplorer({ compact = false }) {
           container: mapNode.current,
           style: CARTO_STYLE,
           center: [8.6753, 9.082],
-          zoom: 2.25,
+          zoom: 4.1,
           minZoom: 1,
           maxZoom: 18,
           pitch: 0,
