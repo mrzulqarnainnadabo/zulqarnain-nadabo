@@ -1,8 +1,25 @@
-# Zulqarnain Yusuf Nadabo — Professional Portfolio
+# Zulqarnain Yusuf Nadabo — International Professional Platform
 
-A personal portfolio presenting work across systems architecture, research, spatial intelligence, institutional design and digital technology.
+A personal professional platform presenting work at the intersection of geography, spatial intelligence, institutional architecture, research and digital systems.
 
-Built with **Next.js 15** and Tailwind CSS. The visual direction is editorial and restrained: deep forest green, warm cream, charcoal and restrained gold.
+This is not an ISEYC or Hubil corporate website. It presents selected public work and the user's own contribution while keeping private institutional workspaces, internal records and restricted operational data outside the public site.
+
+## Experience
+
+- **Homepage** — professional positioning, selected case studies, methodology, background and international collaboration pathways.
+- **The Living Atlas** — `/atlas`; global MapLibre GL JS experience with globe and flat projections, reference mapping, historical Sentinel-2 imagery, date-selectable NASA MODIS imagery, optional elevation terrain, curated international places, coordinates, scale and Google Earth handoff.
+- **Case studies** — `/work/[slug]`; dedicated pages for ISEYC institutional architecture, civic intelligence, Hubil FirstLine, MMB Class, Living Atlas and SIGMA-GEO.
+- **Research and evaluation** — research concepts and prototypes are labelled by their actual maturity. SIGMA-GEO is currently a public research scaffold; its public repository does not yet contain an executable benchmark, synthetic test dataset, deterministic grading implementation or test suite.
+
+## Technology
+
+- Next.js 15 App Router, React 18 and Tailwind CSS.
+- MapLibre GL JS 5.6.2 is loaded on demand from a public CDN.
+- OpenFreeMap Liberty / OpenStreetMap for reference cartography.
+- EOxCloudless 2016 Sentinel-2 mosaic under CC BY 4.0 with required attribution.
+- NASA GIBS Terra MODIS corrected-reflectance imagery with selectable date.
+- Mapterhorn open elevation tiles for optional 3D terrain.
+- No paid map API, map API key, authentication, database or new backend is required.
 
 ## Run locally
 
@@ -12,28 +29,40 @@ npm run dev
 npm run build
 ```
 
-## Structure
+## Important files
 
-- `lib/content.js` — public-facing copy, project records, links and stages.
-- `components/CaseStudies.jsx` — selected work with explicit project stages and evidence limits.
-- `components/ImpactProfile.jsx` — working approach and areas of practice.
-- `components/EvidenceField.jsx` — original spatial visual in the opening section.
-- `components/MotionSystem.jsx` — restrained scroll reveals and progress indicator with reduced-motion support.
-- `app/layout.jsx` — metadata, canonical URL and structured profile data.
-- `app/robots.js` and `app/sitemap.js` — search discovery.
-- `public/og.svg` — social preview image.
-- `docs/CLAIMS-TO-VERIFY.md` — editorial checklist for claims that need documentary confirmation.
+- `components/PortfolioHome.jsx` — public homepage experience.
+- `lib/portfolio-work.js` — public case-study content, roles, stages and limitations.
+- `app/work/[slug]/page.jsx` — case-study route and metadata.
+- `components/AtlasExplorer.jsx` — interactive global map and layer controls.
+- `components/atlas.css` — Atlas-specific composition, inheriting shared design tokens.
+- `app/portfolio.css` — shared colour, typography and layout tokens.
+- `app/atlas/page.jsx` — Living Atlas route and metadata.
+- `app/layout.jsx` — site metadata and structured profile data.
+- `app/sitemap.js` — public route discovery.
+- `docs/DESIGN-SYSTEM.md` — design direction, tokens, responsive rules, motion and accessibility principles.
+- `docs/LIVING-ATLAS-DATA-PROVENANCE.md` — geographic source register, licences, CRS, limitations and architecture decision.
+- `docs/CLAIMS-TO-VERIFY.md` — editorial control for qualifications, titles and claims requiring documentary evidence.
 
-## Editorial safeguards
+## Geographic integrity
 
-- Do not invent metrics, clients, partnerships, qualifications or outcomes.
-- Distinguish personal work from organisational work.
-- Distinguish pilots, research prototypes, implementations and operational products.
-- Do not describe community submissions as representative public opinion.
-- Do not describe publication as independent verification.
-- Confirm permission before naming private commercial engagements.
-- Keep the authoritative ISEYC Digital Operations Centre repository private.
+- A basemap is not a cadastral survey or authoritative administrative boundary.
+- A satellite mosaic is not a current observation or ground truth.
+- Terrain coverage, source date, resolution and licence vary by contributing dataset.
+- No population estimate, settlement boundary, infrastructure inventory or research finding is fabricated.
+- Future research layers are not shown until the dataset, geographic scope, method, licence and limitations can be documented.
+- Visitor geolocation is optional and only requested after an explicit click. The website does not save visitor coordinates.
 
-## Review and deployment
+## Institutional and professional boundaries
 
-Work is prepared on `feat/systems-architect-positioning`. A GitHub Actions workflow builds and uploads a short-lived review artifact only; it does not publish a website or deploy to Vercel. Production deployment requires separate explicit approval after review.
+- ISEYC is represented as a case study, with its four official departments and public institutional architecture.
+- Private IDCC operations, staff records, credentials and restricted workspace details are not published.
+- Hubil FirstLine is described from its public repository. Notion writes depend on deployment configuration and have not been independently verified here.
+- SIGMA-GEO is presented as a research scaffold, not as a validated scientific benchmark.
+- No client outcomes, revenue, impact metrics, qualifications or partnerships are invented.
+
+## Review and release
+
+- Review branch: `feat/international-professional-platform`.
+- Pull request: [#10 — International professional platform and global Living Atlas](https://github.com/mrzulqarnainnadabo/zulqarnain-nadabo/pull/10).
+- Production is not changed by this branch. Merge and production deployment require explicit approval after review.
