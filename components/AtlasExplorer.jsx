@@ -147,7 +147,7 @@ export default function AtlasExplorer() {
             tiles: [EOX_TILES],
             tileSize: 256,
             maxzoom: 14,
-            attribution: 'EOxCloudless by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017) · CC BY 4.0',
+            attribution: 'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017) · CC BY 4.0',
           });
           map.addSource("atlas-nasa", {
             type: "raster",
