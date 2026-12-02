@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { work } from "@/lib/portfolio-work";
+import AtlasExplorer from "@/components/AtlasExplorer";
 
 function WorldMapGraphic() {
   return (
@@ -135,15 +136,13 @@ export default function PortfolioHome() {
               <h1>I map complexity.<br /><em>I build solutions.</em></h1>
               <p className="vh-hero-line">Across places, people, institutions and technology.</p>
               <div className="vh-hero-bottom">
-                <p>Strategic thinking. Practical systems. Real-world problem-solving.</p>
-                <div><a className="vh-primary" href="#work">See what I build <span>↗</span></a><a className="vh-secondary" href="#connect">Work with me</a></div>
+                <p>I work across geography, institutions, business and technology — turning complex questions into clearer structures, practical tools and better decisions.</p>
+                <div><a className="vh-primary" href="#work">Explore selected work <span>↗</span></a><a className="vh-secondary" href="#connect">Explore the world</a></div>
               </div>
             </div>
-            <div className="vh-hero-map">
-              <div className="vh-map-top"><span>THE WORLD IS CONNECTED</span><span>01 / 05</span></div>
-              <WorldMapGraphic />
-              <div className="vh-map-bottom"><div><b>THE LIVING ATLAS</b><span>Geography · spatial intelligence · exploration</span></div><a href="/atlas" aria-label="Explore the Living Atlas">↗</a></div>
-              <small className="vh-map-disclaimer">Illustrative global motif · open the Atlas for geographic data and source details.</small>
+            <div className="vh-hero-map vh-hero-live-map">
+              <div className="vh-map-top"><span>THE LIVING ATLAS / LIVE EXPLORER</span><a href="/atlas">OPEN FULL ATLAS ↗</a></div>
+              <AtlasExplorer compact />
             </div>
           </div>
           <div className="vh-hero-index"><span>GEOGRAPHY</span><i /><span>INSTITUTIONAL ARCHITECTURE</span><i /><span>BUSINESS CONSULTING</span><i /><span>DIGITAL SYSTEMS</span><i /><span>RESEARCH</span></div>
@@ -161,7 +160,7 @@ export default function PortfolioHome() {
         </section>
 
         <section className="vh-work" id="work">
-          <div className="vh-work-heading"><div><span>SELECTED WORK / EVIDENCE</span><h2>What my work<br /><em>looks like.</em></h2></div><p>Not just what I say I can do. A visual record of the systems, frameworks and research I have worked on.</p></div>
+          <div className="vh-work-heading"><div><span>SELECTED WORK / EVIDENCE</span><h2>What my work<br /><em>looks like.</em></h2></div><p>Not just what I say I can do. A selection of systems, institutional frameworks and research questions — with the role, stage and limits made clear.</p></div>
           <div className="vh-project-grid">{featured.map((item, index) => <ProjectShowcase key={item.slug} item={item} index={index} />)}</div>
           <div className="vh-more-work"><a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">More work and source code on GitHub <span>↗</span></a></div>
         </section>
@@ -183,7 +182,7 @@ export default function PortfolioHome() {
 
         <section className="vh-connect" id="connect">
           <div className="vh-connect-map"><WorldMapGraphic /><span>GLOBAL BY OUTLOOK</span></div>
-          <div className="vh-connect-copy"><span>OPEN TO THE WORLD</span><h2>Let's make<br /><em>useful things happen.</em></h2><p>Available for international partnerships, sponsorship, remote opportunities, research and consulting.</p><div className="vh-opportunities"><span>PARTNERSHIPS</span><span>SPONSORSHIP</span><span>REMOTE WORK</span><span>RESEARCH</span><span>CONSULTING</span></div><div className="vh-contact-links"><a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">Explore GitHub ↗</a><a href="mailto:mrzularnainnadabo@gmail.com">Send a professional enquiry ↗</a></div></div>
+          <div className="vh-connect-copy"><span>OPEN TO THE WORLD</span><h2>Let's build<br /><em>something that matters.</em></h2><p>I welcome thoughtful international collaboration across research, spatial intelligence, institutional development, digital systems and business problem-solving.</p><div className="vh-opportunities"><span>PARTNERSHIPS</span><span>SPONSORSHIP</span><span>REMOTE WORK</span><span>RESEARCH</span><span>CONSULTING</span></div><div className="vh-contact-links"><a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">Explore GitHub ↗</a><a href="mailto:mrzularnainnadabo@gmail.com">Send a professional enquiry ↗</a></div></div>
         </section>
       </main>
 
