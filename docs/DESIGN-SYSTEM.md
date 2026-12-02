@@ -73,11 +73,11 @@ No gradients, blur panels or repeated rounded cards are required for the core ex
 
 ## Reference interpretation
 
-- Watched Earth informed the emphasis on place, time, imagery and uncertainty. The Atlas does not reproduce satellite-pass tracking or surveillance features.
+- Watched Earth (https://www.watched.earth/) could not be retrieved by the research browser in this session. Its place/time/imagery/evidence/uncertainty themes were taken from the project brief; the Atlas does not reproduce satellite-pass tracking or surveillance features.
 - Awwwards and Godly are treated as craft references, not layout templates. Their more cinematic examples were not adopted where they would reduce evidence readability.
-- 60FPS and Scrolltide informed the principle that motion should explain state changes, not decorate every scroll.
-- Refero and ThinkUI informed the study of typography, spacing and interface patterns; the selected system remains custom to this professional identity.
-- Three.js and Shadertoy are deferred because MapLibre already provides the required geographic projection, raster/vector layers and terrain interaction in one coordinate-aware engine.
+- 60FPS was inspected as a library of concrete interaction details (including map, permission, pan, scrub and transition patterns); it informed restrained, state-based motion. Scrolltide's live site was not retrievable in this session, so no specific template or scroll effect was adopted.
+- Refero's accessible search results informed the study of editorial type hierarchy, small metadata labels and open layouts; the full gallery was not readable in this session. ThinkUI was not retrievable, so no component or pattern was copied from it.
+- Three.js was reviewed as a specialist 3D scene renderer; Shadertoy was not retrievable in this session. Both are deferred because MapLibre already provides the required geographic projection, raster/vector layers and terrain interaction in one coordinate-aware engine. No shader art or decorative WebGL layer was added.
 
 ## Implementation note
 
