@@ -364,7 +364,7 @@ export default function AtlasExplorer({ compact = false }) {
           {locationStatus && <p className="atlas-location-status" role="status">{locationStatus}</p>}
         </div>
 
-        <div className="atlas-source-strip" id="provenance">
+        {!compact && <div className="atlas-source-strip" id="provenance">
           <div><p className="atlas-eyebrow">ACTIVE LAYER / PROVENANCE</p><h3>{sourceDetails.title}</h3></div>
           <dl>
             <div><dt>DATE / VINTAGE</dt><dd>{sourceDetails.date}</dd></div>
