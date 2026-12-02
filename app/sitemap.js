@@ -9,5 +9,10 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    {
+      url: `${siteUrl}/atlas`,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
   ];
 }
