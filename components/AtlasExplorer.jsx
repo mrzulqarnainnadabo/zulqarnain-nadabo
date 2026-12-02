@@ -210,7 +210,8 @@ export default function AtlasExplorer({ compact = false }) {
           });
           map.once("idle", () => {
             if (!disposed) { setError(""); setStatus(fallbackAttempted ? "Open raster map ready" : "Global map ready"); }
-          });          setStatus(fallbackAttempted ? "Fallback map style loaded · loading map tiles" : "Map style loaded · loading geographic tiles");
+          });
+          setStatus(fallbackAttempted ? "Fallback map style loaded · loading map tiles" : "Map style loaded · loading geographic tiles");
           } catch (initialisationError) {
             if (!disposed) {
               setError("The map engine loaded, but its layers could not be initialised. Try reloading the map.");
