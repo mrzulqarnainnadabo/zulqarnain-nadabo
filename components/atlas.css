@@ -120,3 +120,5 @@
 @media (prefers-reduced-motion:reduce) {
   .living-atlas *, .living-atlas *::before, .living-atlas *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
+
+.atlas-terrain-note { display:block; margin-top:10px; padding-top:10px; border-top:1px solid var(--atlas-line); color:#536357; }
