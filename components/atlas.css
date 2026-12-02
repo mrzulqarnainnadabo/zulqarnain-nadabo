@@ -120,3 +120,33 @@
 }
 
 .atlas-terrain-note { display:block; margin-top:10px; padding-top:10px; border-top:1px solid var(--atlas-line); color:#536357; }
+
+
+/* Embedded Atlas: the homepage map is the real explorer, not an illustration. */
+.atlas-embedded { min-height:0; background:transparent; }
+.atlas-embedded .atlas-explorer-section { padding:0; background:transparent; }
+.atlas-embedded .atlas-section-heading { margin:0 0 14px; }
+.atlas-embedded .atlas-section-heading h2 { margin:7px 0 0; font-size:clamp(1.7rem,3vw,2.55rem); }
+.atlas-embedded .atlas-console { box-shadow:none; }
+.atlas-embedded .atlas-console-top { padding:10px 13px; }
+.atlas-embedded .atlas-map-frame { height:clamp(290px,34vw,470px); min-height:290px; }
+.atlas-embedded .atlas-map-stamp { top:10px; left:10px; }
+.atlas-embedded .atlas-search-row { padding:12px 14px 0; }
+.atlas-search-row { max-width:1320px; margin:auto; }
+.atlas-place-search { display:grid; grid-template-columns:auto minmax(120px,1fr) auto; align-items:center; gap:10px; }
+.atlas-place-search label { color:#778176; font: .58rem ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; }
+.atlas-place-search input { min-width:0; min-height:40px; border:1px solid var(--atlas-line); border-radius:0; padding:0 11px; background:transparent; color:var(--atlas-ink); font:.78rem var(--font-sans),sans-serif; }
+.atlas-place-search button { min-height:40px; border:1px solid var(--p-forest); padding:0 13px; background:var(--p-forest); color:var(--p-paper); font-size:.72rem; cursor:pointer; }
+.atlas-place-search button:disabled { opacity:.55; cursor:wait; }
+.atlas-search-status { margin:7px 0 0; color:var(--atlas-muted); font-size:.68rem; line-height:1.5; }
+.atlas-embedded .atlas-controls { padding:12px 14px; gap:10px 14px; }
+.atlas-embedded .atlas-control-group { min-width:125px; }
+.atlas-embedded .atlas-control-group select,.atlas-embedded .atlas-segmented button,.atlas-embedded .atlas-location-button { min-height:36px; }
+@media(max-width:700px) {
+ .atlas-embedded .atlas-map-frame { height:72vw; min-height:300px; }
+ .atlas-place-search { grid-template-columns:1fr auto; }
+ .atlas-place-search label { grid-column:1/-1; }
+ .atlas-place-search input { width:100%; }
+ .atlas-embedded .atlas-controls { align-items:stretch; }
+ .atlas-embedded .atlas-control-group { flex:1 1 44%; }
+}
