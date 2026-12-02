@@ -151,7 +151,7 @@ export default function PortfolioHome() {
 
         <section className="contact-section" id="contact">
           <div className="portfolio-container contact-layout">
-            <div><p className="eyebrow">CONTACT</p><h2>Have a complex problem<br/>worth making clearer?</h2><p>For international research collaboration, geospatial work, institutional architecture and digital systems.</p></div>
+            <div><p className="eyebrow">CONTACT</p><h2>Have a complex problem<br/>worth making clearer?</h2><p>For international research collaboration, geospatial work, institutional architecture and digital systems.</p><ul className="collaboration-pathways"><li>Research &amp; academic collaboration</li><li>Geospatial intelligence &amp; spatial research</li><li>Institutional architecture &amp; development</li><li>Enterprise systems &amp; digital transformation</li><li>Technical product collaboration</li><li>Speaking &amp; professional engagements</li></ul></div>
             <div className="contact-links">
               <a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Professional enquiries · LinkedIn <span>↗</span></a>
               <a href="mailto:iseycglobal@gmail.com">ISEYC institutional correspondence · iseycglobal@gmail.com <span>↗</span></a>
