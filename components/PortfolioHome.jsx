@@ -155,7 +155,7 @@ export default function PortfolioHome() {
             <div className="contact-links">
               <a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Professional enquiries · LinkedIn <span>↗</span></a>
               <a href="mailto:iseycglobal@gmail.com">ISEYC institutional correspondence · iseycglobal@gmail.com <span>↗</span></a>
-              <a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
+              
               <a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
               <a href="https://x.com/nain_nadabo" target="_blank" rel="noreferrer">X / @nain_nadabo <span>↗</span></a>
             </div>
