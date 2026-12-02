@@ -59,7 +59,7 @@ function coordinatesLabel([longitude, latitude]) {
   return `${lat} / ${lon}`;
 }
 
-export default function AtlasExplorer() {
+export default function AtlasExplorer({ compact = false }) {
   const mapNode = useRef(null);
   const mapRef = useRef(null);
   const [selected, setSelected] = useState("world");
@@ -72,6 +72,9 @@ export default function AtlasExplorer() {
   const [status, setStatus] = useState("Preparing map");
   const [error, setError] = useState("");
   const [locationStatus, setLocationStatus] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchStatus, setSearchStatus] = useState("");
+  const [searching, setSearching] = useState(false);
 
   const place = useMemo(() => places.find((item) => item.id === selected) || places[0], [selected]);
   const sourceDetails = useMemo(() => {
@@ -235,6 +238,28 @@ export default function AtlasExplorer() {
     mapRef.current?.flyTo({ center: next.coordinates, zoom: next.zoom, speed: 0.72, curve: 1.25, essential: false });
   }
 
+  async function searchPlace(event) {
+    event.preventDefault();
+    const query = searchQuery.trim();
+    if (!query || searching) return;
+    setSearching(true);
+    setSearchStatus("Searching OpenStreetMap place data…");
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`, { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("Place search is temporarily unavailable.");
+      const results = await response.json();
+      if (!results.length) { setSearchStatus("No matching place found. Try a more specific name."); return; }
+      const result = results[0];
+      const coordinates = [Number(result.lon), Number(result.lat)];
+      if (!coordinates.every(Number.isFinite)) throw new Error("The place result did not contain usable coordinates.");
+      setCenter(coordinates);
+      setSelected("world");
+      mapRef.current?.flyTo({ center: coordinates, zoom: 10, speed: 0.72, curve: 1.25, essential: false });
+      setSearchStatus(`Showing ${result.display_name}. Place search by OpenStreetMap / Nominatim.`);
+    } catch (err) { setSearchStatus(err.message || "Place search failed. Please try again."); }
+    finally { setSearching(false); }
+  }
+
   function locateMe() {
     if (!navigator.geolocation) {
       setLocationStatus("Location is not available in this browser.");
@@ -256,17 +281,17 @@ export default function AtlasExplorer() {
   const earthUrl = `https://earth.google.com/web/@${center[1]},${center[0]},1800a,0d,35y,0h,0t,0r`;
 
   return (
-    <main className="living-atlas" id="main">
-      <header className="atlas-header">
+    <main className={`living-atlas${compact ? " atlas-embedded" : ""}`} id={compact ? "atlas-preview" : "main"}>
+      {!compact && <header className="atlas-header">
         <a className="atlas-wordmark" href="/" aria-label="Zulqarnain Yusuf Nadabo home">ZN<span> / </span></a>
         <nav aria-label="Atlas navigation">
           <a href="#explorer">Explore</a>
           <a href="#provenance">Data &amp; methods</a>
           <a href="/#contact">Collaboration</a>
         </nav>
-      </header>
+      </header>}
 
-      <section className="atlas-opening">
+      {!compact && <section className="atlas-opening">
         <div className="atlas-opening-copy">
           <p className="atlas-eyebrow">GEOGRAPHY / SPATIAL INTELLIGENCE / RESEARCH</p>
           <h1>The Living<br/><em>Atlas.</em></h1>
@@ -277,12 +302,12 @@ export default function AtlasExplorer() {
           <span>01 / PLACE</span><span>02 / SCALE</span><span>03 / EVIDENCE</span>
           <p>Every layer has a source. Every interpretation has limits.</p>
         </div>
-      </section>
+      </section>}
 
       <section className="atlas-explorer-section" id="explorer" aria-labelledby="atlas-explorer-title">
         <div className="atlas-section-heading">
-          <div><p className="atlas-eyebrow">INTERACTIVE EARTH</p><h2 id="atlas-explorer-title">Explore across <em>scales.</em></h2></div>
-          <p>Move from a global view to selected cities and regions. Choose how the Earth is represented; the data source and its limitations remain visible.</p>
+          <div><p className="atlas-eyebrow">INTERACTIVE EARTH</p><h2 id="atlas-explorer-title">{compact ? "Explore the world." : <>Explore across <em>scales.</em></>}</h2></div>
+          {!compact && <p>Move from a global view to selected cities and regions. Choose how the Earth is represented; the data source and its limitations remain visible.</p>}
         </div>
 
         <div className="atlas-console">
@@ -295,6 +320,15 @@ export default function AtlasExplorer() {
             <div ref={mapNode} className="atlas-map-canvas" role="region" aria-label="Interactive world map. Use the map controls, geographic location selector and display options." />
             {error && <div className="atlas-map-error" role="alert">{error}</div>}
             <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "GLOBE PROJECTION" : "MERCATOR PROJECTION"}</span></div>
+          </div>
+
+          <div className="atlas-search-row">
+            <form className="atlas-place-search" onSubmit={searchPlace}>
+              <label htmlFor="atlas-search">FIND A PLACE</label>
+              <input id="atlas-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search any city, region or landmark" />
+              <button type="submit" disabled={searching || !searchQuery.trim()}>{searching ? "Searching…" : "Find place ↗"}</button>
+            </form>
+            {searchStatus && <p className="atlas-search-status" role="status">{searchStatus}</p>}
           </div>
 
           <div className="atlas-controls">
@@ -341,28 +375,28 @@ export default function AtlasExplorer() {
             <div><dt>LICENCE / TERMS</dt><dd>{sourceDetails.licence}</dd></div>
           </dl>
           <p className="atlas-source-note">{sourceDetails.note} <a href={sourceDetails.href} target="_blank" rel="noreferrer">Source documentation ↗</a>{terrain && <span className="atlas-terrain-note">Terrain enabled: Mapterhorn aggregates open elevation sources. Approximately 30 m global coverage, with finer regional datasets where available; source dates and licences vary by contributing dataset. Tile grid: Web Mercator (EPSG:3857). <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Inspect source catalogue ↗</a></span>}</p>
-        </div>
+        </div>}
       </section>
 
-      <section className="atlas-research">
+      {!compact && <section className="atlas-research">
         <div className="atlas-research-heading"><p className="atlas-eyebrow">RESEARCH PRINCIPLES</p><h2>Maps are representations.<br/><em>Evidence is the responsibility.</em></h2></div>
         <div className="atlas-research-list">
           <article><span>01</span><h3>Place is not just a point.</h3><p>Geographic questions depend on extent, scale, coordinate reference systems and the relationships between locations.</p></article>
           <article><span>02</span><h3>Imagery is not ground truth.</h3><p>A satellite mosaic, a daily composite, a terrain model and an administrative boundary answer different questions and carry different uncertainties.</p></article>
           <article><span>03</span><h3>Missing data stays visible.</h3><p>Future research layers will be added only with traceable datasets, dates, coverage, licences and validation notes. Where evidence is absent, the map will show the gap—not invent a finding.</p></article>
         </div>
-      </section>
+      </section>}
 
-      <section className="atlas-future">
+      {!compact && <section className="atlas-future">
         <div><p className="atlas-eyebrow">RESEARCH LAYERS / IN DEVELOPMENT</p><h2>Questions before <em>overlays.</em></h2></div>
         <p>Settlement change, infrastructure access, environmental conditions, population distribution and community evidence are possible research themes—not live layers in this release. Each requires an identified dataset, defined geography, appropriate method and documented quality review before it belongs on the map.</p>
-      </section>
+      </section>}
 
-      <footer className="atlas-footer">
+      {!compact && <footer className="atlas-footer">
         <a className="atlas-wordmark" href="/">ZN<span> / </span></a>
         <span>PLACE · INSTITUTIONS · EVIDENCE · TECHNOLOGY</span>
         <a href="/#contact">Discuss international research collaboration ↗</a>
-      </footer>
+      </footer>}
     </main>
   );
 }
