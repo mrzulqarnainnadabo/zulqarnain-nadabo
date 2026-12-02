@@ -93,7 +93,7 @@ export default function AtlasExplorer() {
       crs: "EPSG:3857 · Web Mercator tile grid",
       coverage: "Global daily coverage; cloud and tile availability vary",
       provider: "NASA Global Imagery Browse Services · Terra MODIS",
-      licence: "NASA Earthdata visualisation service",
+      licence: "NASA-led mission data are generally CC0 unless source-specific restrictions are marked; retain NASA/GIBS credit.",
       note: "A daily corrected-reflectance composite with cloud and acquisition limitations. The selected date is requested from GIBS; tile availability can lag or vary by date.",
       href: "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
     };
