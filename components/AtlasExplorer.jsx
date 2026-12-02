@@ -59,7 +59,7 @@ function coordinatesLabel([longitude, latitude]) {
   return `${lat} / ${lon}`;
 }
 
-export default function AtlasExplorer({ compact = false }) {
+export default function AtlasExplorer({ compact = false }) {\n  const AtlasRoot = compact ? "div" : "main";
   const mapNode = useRef(null);
   const mapRef = useRef(null);
   const [selected, setSelected] = useState("world");
@@ -281,7 +281,7 @@ export default function AtlasExplorer({ compact = false }) {
   const earthUrl = `https://earth.google.com/web/@${center[1]},${center[0]},1800a,0d,35y,0h,0t,0r`;
 
   return (
-    <main className={`living-atlas${compact ? " atlas-embedded" : ""}`} id={compact ? "atlas-preview" : "main"}>
+    <AtlasRoot className={`living-atlas${compact ? " atlas-embedded" : ""}`} id={compact ? "atlas-preview" : "main"}>
       {!compact && <header className="atlas-header">
         <a className="atlas-wordmark" href="/" aria-label="Zulqarnain Yusuf Nadabo home">ZN<span> / </span></a>
         <nav aria-label="Atlas navigation">
