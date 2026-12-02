@@ -1,0 +1,84 @@
+# Personal platform design system
+
+## Direction selected: the cartographic research journal
+
+The platform uses a restrained editorial language with a working map as the primary visual proof. The identity is built from geography and systems—not from generic SaaS components, agency-style service cards or decorative technology imagery.
+
+Three directions were evaluated:
+
+| Direction | Strength | Decision |
+|---|---|---|
+| Cartographic research journal | Makes place, scale, evidence and method legible; balances a human professional identity with real technical work. | **Selected.** The homepage is an editorial portfolio; the Atlas is a dedicated geographic environment. |
+| Dark geospatial mission control | Strong technical atmosphere and compact operational data presentation. | Rejected for the public portfolio: it risks looking like a dashboard and suggests live operational data that the site does not have. |
+| Cinematic 3D / shader-led Earth | Immediate visual impact and a strong sense of depth. | Rejected as the primary experience: a decorative globe would compete with geographic evidence, increase rendering cost and obscure source limitations. Three.js and Shadertoy remain options for a future, justified specialist visualisation. |
+
+## Shared visual tokens
+
+The homepage and Living Atlas use the same tokens from `app/portfolio.css`.
+
+| Token | Value | Use |
+|---|---|---|
+| Ink | `#17251e` | Primary text |
+| Forest | `#183b2b` | Institutional / dark surfaces |
+| Paper | `#f4f2eb` | Main canvas |
+| Secondary paper | `#e9e7dd` | Atlas stage and secondary surface |
+| Muted | `#626d64` | Supporting text |
+| Fine rule | `rgba(23,37,30,.17)` | Section and data separators |
+| Restrained gold | `#b89658` | Emphasis, metadata accents and focus details |
+
+No gradients, blur panels or repeated rounded cards are required for the core experience.
+
+## Typography
+
+- Display: the existing serif stack, led by Iowan Old Style / Baskerville / Palatino / Georgia.
+- Body and navigation: the existing Inter/system sans stack.
+- Coordinates, dates, source labels and technical metadata: system monospace.
+- Headings rely on scale, line length and serif contrast rather than excessive boldness.
+- The Atlas inherits the same typography tokens; it does not load a second external font family.
+
+## Layout and spacing
+
+- Editorial content width: 1,240 px maximum.
+- Atlas explorer width: 1,320 px maximum.
+- Desktop page gutters: approximately 32–76 px depending on viewport and section.
+- Mobile gutters: 10–22 px for the map environment; 22 px for reading content.
+- Use generous section spacing and hairline dividers instead of cards to group content.
+- Case studies use a readable narrative column and system diagrams only where they explain relationships.
+
+## Motion
+
+- Geographic movement uses MapLibre camera transitions when a visitor selects a curated place.
+- Motion is functional: changing projection, navigating to a location or toggling terrain.
+- No autoplaying globe, scroll hijacking, cursor-following effects or decorative continuous motion.
+- CSS transitions remain short and subtle.
+- `prefers-reduced-motion: reduce` disables CSS animation and transition effects; map navigation uses non-essential transitions.
+
+## Responsive behaviour
+
+- The homepage moves from two-column editorial layout to a single reading column at tablet/mobile widths.
+- The Atlas map remains a substantial interactive surface on small screens; its controls wrap rather than overflow.
+- Metadata shifts from two-column reading groups to a single column on narrow screens.
+- Navigation retains an accessible compact menu on mobile.
+
+## Accessibility and privacy
+
+- Semantic landmarks and labelled navigation.
+- Visible keyboard focus.
+- Form controls have associated labels and buttons expose pressed state.
+- The map has an accessible region label; geographic controls remain available outside the canvas.
+- Reduced-motion support.
+- Visitor geolocation is opt-in and initiated only by the visitor.
+- No visitor coordinates are stored by this site.
+- Map provider attribution remains visible through MapLibre controls and the source register.
+
+## Reference interpretation
+
+- Watched Earth informed the emphasis on place, time, imagery and uncertainty. The Atlas does not reproduce satellite-pass tracking or surveillance features.
+- Awwwards and Godly are treated as craft references, not layout templates. Their more cinematic examples were not adopted where they would reduce evidence readability.
+- 60FPS and Scrolltide informed the principle that motion should explain state changes, not decorate every scroll.
+- Refero and ThinkUI informed the study of typography, spacing and interface patterns; the selected system remains custom to this professional identity.
+- Three.js and Shadertoy are deferred because MapLibre already provides the required geographic projection, raster/vector layers and terrain interaction in one coordinate-aware engine.
+
+## Implementation note
+
+The shared tokens live in `app/portfolio.css`; Atlas-specific composition lives in `components/atlas.css`. Avoid creating a second palette or typography system when adding future case studies, research pages or visualisations.
