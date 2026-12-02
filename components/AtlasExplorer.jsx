@@ -79,6 +79,8 @@ export default function AtlasExplorer() {
       title: "EOxCloudless · Sentinel-2",
       date: "2016 vintage · contains modified 2016 & 2017 data",
       resolution: "Sentinel-2 source mosaic; tile display scale varies with zoom",
+      crs: "EPSG:3857 · Web Mercator tile grid",
+      coverage: "Global mosaic; source completeness varies by location",
       provider: "EOX IT Services GmbH · modified Copernicus Sentinel data",
       licence: "CC BY 4.0 for the 2016 vintage",
       note: "A historical cloudless mosaic, not a current observation. It is suitable for broad visual context, not a substitute for a dated scene or a validated analytical product.",
@@ -88,6 +90,8 @@ export default function AtlasExplorer() {
       title: "NASA GIBS · MODIS Terra true colour",
       date: observationDate,
       resolution: "250 m product / GoogleMapsCompatible Level 9",
+      crs: "EPSG:3857 · Web Mercator tile grid",
+      coverage: "Global daily coverage; cloud and tile availability vary",
       provider: "NASA Global Imagery Browse Services · Terra MODIS",
       licence: "NASA Earthdata visualisation service",
       note: "A daily corrected-reflectance composite with cloud and acquisition limitations. The selected date is requested from GIBS; tile availability can lag or vary by date.",
@@ -97,6 +101,8 @@ export default function AtlasExplorer() {
       title: "OpenFreeMap Liberty",
       date: "Continuously maintained source data; no single acquisition date",
       resolution: "Vector tiles; display scale varies with zoom",
+      crs: "EPSG:3857 · Web Mercator tile grid",
+      coverage: "Worldwide; OpenStreetMap feature coverage varies by place",
       provider: "OpenFreeMap style using OpenStreetMap contributors",
       licence: "OpenStreetMap data: ODbL 1.0",
       note: "A general-purpose reference basemap, not a cadastral survey or authoritative boundary dataset.",
@@ -330,6 +336,8 @@ export default function AtlasExplorer() {
             <div><dt>DATE / VINTAGE</dt><dd>{sourceDetails.date}</dd></div>
             <div><dt>SPATIAL DETAIL</dt><dd>{sourceDetails.resolution}</dd></div>
             <div><dt>PROVIDER</dt><dd>{sourceDetails.provider}</dd></div>
+            <div><dt>COORDINATE REFERENCE</dt><dd>{sourceDetails.crs}</dd></div>
+            <div><dt>GEOGRAPHIC COVERAGE</dt><dd>{sourceDetails.coverage}</dd></div>
             <div><dt>LICENCE / TERMS</dt><dd>{sourceDetails.licence}</dd></div>
           </dl>
           <p className="atlas-source-note">{sourceDetails.note} <a href={sourceDetails.href} target="_blank" rel="noreferrer">Source documentation ↗</a>{terrain && <span className="atlas-terrain-note">Terrain enabled: Mapterhorn aggregates open elevation sources. Approximately 30 m global coverage, with finer regional datasets where available; source dates and licences vary by contributing dataset. Tile grid: Web Mercator (EPSG:3857). <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Inspect source catalogue ↗</a></span>}</p>
