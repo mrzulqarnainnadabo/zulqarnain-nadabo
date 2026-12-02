@@ -28,6 +28,7 @@ export default async function WorkDetail({ params }) {
         <div className="portfolio-container nav-inner">
           <Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link>
           <nav aria-label="Case study navigation">
+            <Link href="/atlas">Living Atlas</Link>
             <Link href="/#work">Selected work</Link>
             <Link href="/#approach">Approach</Link>
             <Link className="nav-contact" href="/#contact">Contact ↗</Link>
@@ -73,7 +74,7 @@ export default async function WorkDetail({ params }) {
           <div className="case-reference-links">{item.links.map(link=><a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label} <span>↗</span></a>)}</div>
         </div>
       </main>
-      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Systems Architect &amp; Technical Builder</p><Link href="/#work">More work ↑</Link></div></footer>
+      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Geographer, Systems Architect &amp; Technical Builder</p><Link href="/#work">More work ↑</Link></div></footer>
     </div>
   );
 }
