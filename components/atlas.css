@@ -150,3 +150,7 @@
  .atlas-embedded .atlas-controls { align-items:stretch; }
  .atlas-embedded .atlas-control-group { flex:1 1 44%; }
 }
+
+.atlas-embedded .atlas-section-heading { color:#f4f2eb; }
+.atlas-embedded .atlas-section-heading h2 { color:#f4f2eb; }
+.atlas-embedded .atlas-section-heading .atlas-eyebrow { color:#d6bb83; }
