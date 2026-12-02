@@ -59,7 +59,8 @@ function coordinatesLabel([longitude, latitude]) {
   return `${lat} / ${lon}`;
 }
 
-export default function AtlasExplorer({ compact = false }) {\n  const AtlasRoot = compact ? "div" : "main";
+export default function AtlasExplorer({ compact = false }) {
+  const AtlasRoot = compact ? "div" : "main";
   const mapNode = useRef(null);
   const mapRef = useRef(null);
   const [selected, setSelected] = useState("world");
