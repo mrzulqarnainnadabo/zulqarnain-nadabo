@@ -2,7 +2,7 @@ import Link from "next/link";
 import { work } from "@/lib/portfolio-work";
 import AtlasExplorer from "@/components/AtlasExplorer";
 
-const featured = ["iseyc", "hubil", "living-atlas", "mmb-class", "sigma-geo"]
+const featured = ["iseyc", "civic-intelligence", "hubil", "mmb-class", "living-atlas", "sigma-geo"]
   .map((slug) => work.find((item) => item.slug === slug))
   .filter(Boolean);
 
@@ -31,6 +31,12 @@ const plates = {
     title: "ISEYC",
     subtitle: "A youth-led public intelligence institution",
     sequence: ["Governance", "Departments", "Programmes", "Evidence"],
+  },
+  "civic-intelligence": {
+    eyebrow: "PUBLIC EVIDENCE SYSTEMS",
+    title: "CIVIC INTELLIGENCE",
+    subtitle: "Keeping community voice and public evidence distinct",
+    sequence: ["Report", "Review", "Evidence", "Response"],
   },
   hubil: {
     eyebrow: "BUSINESS OPERATING SYSTEMS",
