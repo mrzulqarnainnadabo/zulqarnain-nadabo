@@ -1,64 +1,49 @@
-# The Living Atlas — data and interpretation register
+# Living Atlas — source register and limitations
 
-## Scope
+This register describes only the sources exposed by the current public Atlas. It is not a claim that every source is equally current, complete or suitable for measurement.
 
-The Living Atlas is a public, global geographic exploration interface. Its first release provides geographic orientation and access to openly available map, imagery and elevation services. It is not a production GIS analysis service and does not publish original spatial findings.
+## Active sources
 
-## Active layers
-
-| Layer | Provider / dataset | Date or vintage | Spatial detail / CRS | Licence and attribution | Coverage and limitations |
+| Layer | Provider / source | Date characteristics | Grid / display | Licence and attribution | Interpretation limits |
 |---|---|---|---|---|---|
-| Reference map | OpenStreetMap standard raster tiles; OpenStreetMap contributors | Continuously maintained; no single acquisition date | Vector tiles in Web Mercator (EPSG:3857); display scale depends on zoom | OpenStreetMap data under ODbL 1.0; retain visible OpenStreetMap attribution | General-purpose reference map. Not a cadastral survey or authoritative administrative-boundary source. |
-| Satellite mosaic | EOxCloudless / modified Copernicus Sentinel data, 2016 & 2017 | Historical cloudless mosaic, labelled 2016 vintage | Sentinel-2 source mosaic; the tile service does not expose a single verified effective ground resolution in this interface. Web tiles in EPSG:3857; display scale varies with zoom. | 2016 vintage CC BY 4.0. Required credit: “EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)” must remain visible with the imagery. | Historical mosaic, not a current scene or continuous video. It is a visual reference, not automatically suitable for quantitative analysis. |
-| Daily Earth observation | NASA GIBS / Terra MODIS Corrected Reflectance True Color | User-selectable date | 250 m product; GoogleMapsCompatible Level 9; EPSG:3857 | NASA-led mission data are generally CC0 unless a source-specific restriction is marked; retain NASA/GIBS attribution and verify any product-specific notice | Daily composite. Availability can lag or vary by date. Cloud, viewing geometry, processing and product resolution constrain interpretation. |
-| Terrain | Removed from the current release; the former public terrain endpoint returned HTTP 403 during verification | Source dates vary by contributing dataset | Terrarium-encoded DEM tiles; approximately 30 m global with finer local sources where available | Source-specific licences are listed in Mapterhorn's attribution catalogue; map credits © Mapterhorn | Coverage and resolution vary geographically. The interface does not expose a surveyed elevation product or guarantee a uniform source/resolution across the globe. |
+| Reference basemap | OpenStreetMap standard raster tile service | Continuously maintained source data; no single acquisition date | Raster tiles in Web Mercator (EPSG:3857); display scale varies with zoom | OpenStreetMap data under ODbL 1.0. Keep visible © OpenStreetMap contributors attribution and follow the tile usage policy. | General-purpose reference cartography, not a cadastral survey or authoritative administrative boundary. |
+| Basemap fallback | OpenStreetMap France HOT raster tiles | Continuously maintained source data; no single acquisition date | Raster tiles in Web Mercator (EPSG:3857) | Keep OpenStreetMap contributor attribution and the provider/style credit exposed by the map. | A recovery source for reference mapping, not an independent authoritative dataset. |
+| Historical satellite mosaic | EOxCloudless / modified Copernicus Sentinel data, 2016 & 2017 | Historical cloudless mosaic, labelled as a 2016 vintage | Web tiles in EPSG:3857; display scale varies with zoom | 2016 vintage CC BY 4.0. Retain the required EOxCloudless / EOX IT Services GmbH credit and modified Copernicus Sentinel data notice. | Not a current observation or a single dated scene. Completeness and appearance vary by location; not automatically suitable for quantitative analysis. |
+| Daily Earth observation | NASA GIBS / Terra MODIS Corrected Reflectance True Color | User-selectable date within the verified availability window | 250 m product; GoogleMapsCompatible Level 9; EPSG:3857 | Retain NASA / GIBS credit and follow any product-specific notice. | Daily composite with cloud, viewing geometry, processing and product-resolution limitations. Availability can lag or vary by date. |
 
-## Interaction and privacy
+## Removed capability
 
-- The map starts at a global view; no visitor location is requested automatically.
-- “Use my location” is an explicit, user-initiated browser geolocation action. The coordinates are used to centre the current visit and are not saved by this website.
-- Map, imagery and terrain requests are sent to the named third-party tile providers as the visitor explores.
-- Google Earth is an external handoff using the map's current coordinates. It is not embedded and does not supply the Atlas basemap.
+The former terrain layer is not part of the current release. Its public tile endpoint returned HTTP 403 during verification, so the control and unsupported capability claim were removed rather than presented as working.
 
-## Research boundaries
+## Geographic and analytical limits
 
-The interface currently contains no custom administrative boundaries, population estimates, infrastructure inventories, settlement extents, community observations or spatial inequality indicators. These are future research themes, not active datasets.
+- A viewport, place search result or map label is not an authoritative administrative boundary.
+- A basemap feature is not a validated inventory of buildings, roads, services or population.
+- A historical mosaic is not live imagery, ground truth or a substitute for a dated scene.
+- A MODIS composite is not high-resolution local imagery; product resolution and cloud conditions constrain interpretation.
+- Any future analytical layer must identify its dataset, geographic extent, coordinate reference system, observation period, spatial resolution, licence, method and validation before publication.
+- No population estimate, settlement boundary, infrastructure inventory or research finding is inferred from the map alone.
 
-A future layer must document, at minimum:
+## Privacy and provider requests
 
-1. Dataset title, publisher and stable source URL.
-2. Acquisition date, publication date or observation period.
-3. Spatial resolution, scale or positional accuracy where known.
-4. Coordinate reference system and any transformations.
-5. Geographic coverage and inclusion/exclusion rules.
-6. Licence and required attribution.
-7. Known data gaps, uncertainty and validation checks.
-8. The distinction between source observations and research interpretation.
-
-A map viewport is not a boundary. A satellite image is not ground truth. A settlement footprint is not a population count. An institutional report is not automatically a verified spatial observation.
-
-## Architecture decision
-
-MapLibre GL JS is the primary geographic engine for both globe and flat projections, vector basemap, raster imagery, scale controls and terrain. This keeps the geographic interaction and its coordinate model in one system. The repository's earlier Three.js Earth is a texture-based planetary illustration; it does not provide the map-data navigation, layer provenance or geographic querying required by this Atlas. A second 3D renderer would add loading and maintenance cost without improving the current research use case, so Three.js is deferred to a future specialised visualisation if a concrete need emerges. CesiumJS is also deferred: this release does not require a globe-scale 3D geospatial scene graph, time-dynamic 3D tiles or a Cesium-hosted asset pipeline.
-
-## Design rationale
-
-The interface uses an editorial cartographic publication language: warm paper, graphite, cobalt and coral, open space, fine rules, technical annotations and source metadata adjacent to the map. Watched Earth informed the emphasis on place, time, imagery and uncertainty—not satellite tracking or surveillance. Refero's editorial examples informed typographic scale and disciplined metadata; 60FPS and Scrolltide informed the use of purposeful, short transitions rather than continuous scroll spectacle. The MapLibre globe and terrain examples provide the technical interaction model. The result is intentionally original and avoids copying reference layouts or effects.
+- Map, imagery and search requests are sent to the relevant third-party providers as a visitor uses those features.
+- Place search is submitted deliberately; it does not send keystrokes as autocomplete requests.
+- Visitor geolocation is optional and begins only after an explicit visitor action.
+- The website does not save visitor coordinates.
 
 ## Engineering
 
 - Map engine: MapLibre GL JS 5.6.2, loaded on demand from a public CDN.
-- Base style: OpenStreetMap standard raster tiles, with a tested HOT raster fallback.
-- Globe and flat views use MapLibre projection changes.
-- Terrain is not exposed in the current release; an unverified terrain endpoint was removed.
-- No paid map API, API key, visitor account, backend, database or automatic geolocation is required.
-- If a provider is unavailable, the interface should communicate the failure rather than fabricate a substitute layer.
+- Projection: MapLibre globe and flat projections.
+- Base reference map: OpenStreetMap standard raster tiles, with a tested OpenStreetMap France HOT fallback.
+- Historical imagery: EOxCloudless Sentinel-2 mosaic.
+- Daily imagery: NASA GIBS Terra MODIS corrected reflectance.
+- No paid map API or API key is required.
 
 ## Reference documentation
 
-- MapLibre globe and raster examples: https://maplibre.org/maplibre-gl-js/docs/
-- NASA GIBS access documentation: https://nasa-gibs.github.io/gibs-api-docs/access-basics/
+- MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/
+- NASA GIBS access: https://nasa-gibs.github.io/gibs-api-docs/access-basics/
 - NASA science-data licensing: https://science.data.nasa.gov/about/license
-- EOxCloudless licensing and attribution: https://cloudless.eox.at/documentation/license
-
-- OpenStreetMap attribution: https://www.openstreetmap.org/copyright
+- EOxCloudless licensing: https://cloudless.eox.at/documentation/license
+- OpenStreetMap copyright and attribution: https://www.openstreetmap.org/copyright
