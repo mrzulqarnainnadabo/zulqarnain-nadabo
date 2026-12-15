@@ -11,7 +11,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const item = work.find((entry) => entry.slug === slug);
   if (!item) return { title: "Work not found" };
-  return { title: item.title, description: item.short, openGraph: { title: item.title, description: item.short, type: "article" } };
+  const canonical = `/work/${item.slug}`;
+  return {
+    title: item.title,
+    description: item.short,
+    alternates: { canonical },
+    openGraph: { title: item.title, description: item.short, type: "article", url: canonical },
+    twitter: { card: "summary_large_image", title: item.title, description: item.short },
+  };
 }
 
 export default async function WorkDetail({ params }) {
@@ -38,6 +45,10 @@ export default async function WorkDetail({ params }) {
         </section>
         <section className="case-v3-contribution">
           <span>MY CONTRIBUTION</span><strong>{item.role}</strong>
+        </section>
+        <section className="case-v3-system-question" aria-labelledby="case-system-question">
+          <div><span>THE SYSTEM QUESTION</span><h2 id="case-system-question">What is this work trying to make possible?</h2></div>
+          <p>{item.thesis}</p>
         </section>
         <section className="case-v3-flow" aria-label="Project workflow">
           <p className="v3-kicker">SYSTEM / PROCESS</p>
