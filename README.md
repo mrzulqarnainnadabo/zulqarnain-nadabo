@@ -1,25 +1,26 @@
-# Zulqarnain Yusuf Nadabo — International Professional Platform
+# Zulqarnain Yusuf Nadabo — Professional Platform
 
-A personal professional platform presenting work at the intersection of geography, spatial intelligence, institutional architecture, research and digital systems.
+A personal portfolio presenting work across geography, spatial intelligence, institutional architecture, research and digital systems.
 
-This is not an ISEYC or Hubil corporate website. It presents selected public work and the user's own contribution while keeping private institutional workspaces, internal records and restricted operational data outside the public site.
+This is a professional profile, not an ISEYC or Hubil corporate website. Case studies distinguish completed interface work, active development, pilots and research proposals. Private institutional workspaces, staff records and credentials are not published.
 
-## Experience
+## Public experience
 
-- **Homepage** — professional positioning, selected case studies, methodology, background and international collaboration pathways.
-- **The Living Atlas** — `/atlas`; global MapLibre GL JS experience with globe and flat projections, reference mapping, historical Sentinel-2 imagery, date-selectable NASA MODIS imagery, optional elevation terrain, curated international places, coordinates, scale and Google Earth handoff.
-- **Case studies** — `/work/[slug]`; dedicated pages for ISEYC institutional architecture, civic intelligence, Hubil FirstLine, MMB Class, Living Atlas and SIGMA-GEO.
-- **Research and evaluation** — research concepts and prototypes are labelled by their actual maturity. SIGMA-GEO is currently a public research scaffold; its public repository does not yet contain an executable benchmark, synthetic test dataset, deterministic grading implementation or test suite.
+- **Homepage** — professional positioning, selected case studies, practice areas and contact links.
+- **Living Atlas** — `/atlas`; a MapLibre-based global map with globe and flat projections, curated places, deliberate place search, coordinates, scale and independently labelled imagery layers.
+- **Case studies** — `/work/[slug]`; ISEYC institutional architecture, civic intelligence, Hubil FirstLine, MMB Class, Living Atlas and SIGMA-GEO.
+- **Research integrity** — concepts and prototypes are labelled by their actual maturity. SIGMA-GEO is a research scaffold, not a completed or validated benchmark.
 
-## Technology
+## Technology and map sources
 
-- Next.js 15 App Router, React 18 and Tailwind CSS.
-- MapLibre GL JS 5.6.2 is loaded on demand from a public CDN.
-- OpenFreeMap Liberty / OpenStreetMap for reference cartography.
-- EOxCloudless 2016 Sentinel-2 mosaic under CC BY 4.0 with required attribution.
-- NASA GIBS Terra MODIS corrected-reflectance imagery with selectable date.
-- Mapterhorn open elevation tiles for optional 3D terrain.
-- No paid map API, map API key, authentication, database or new backend is required.
+- Next.js 15 App Router and React 18.
+- MapLibre GL JS 5.6.2, loaded on demand from a public CDN.
+- OpenStreetMap standard raster tiles for reference cartography, with an OpenStreetMap France HOT tile fallback.
+- EOxCloudless historical Sentinel-2 mosaic, labelled by its 2016 vintage and source limitations.
+- NASA GIBS Terra MODIS corrected-reflectance imagery with a selectable date constrained to the verified availability window.
+- No paid map API or map API key is required.
+
+The former terrain layer was removed because its public tile endpoint could not be verified reliably. The interface must not advertise unsupported terrain or imply that a basemap is an authoritative boundary dataset.
 
 ## Run locally
 
@@ -31,39 +32,33 @@ npm run build
 
 ## Important files
 
-- `components/PortfolioHome.jsx` — public homepage experience.
+- `components/PortfolioHome.jsx` — public homepage.
+- `components/ProjectVisual.jsx` — original project diagrams shared by homepage and case studies.
 - `lib/portfolio-work.js` — public case-study content, roles, stages and limitations.
 - `app/work/[slug]/page.jsx` — case-study route and metadata.
-- `components/AtlasExplorer.jsx` — interactive global map and layer controls.
-- `components/atlas.css` — Atlas-specific composition, inheriting shared design tokens.
-- `app/portfolio.css` — shared colour, typography and layout tokens.
-- `app/atlas/page.jsx` — Living Atlas route and metadata.
-- `app/layout.jsx` — site metadata and structured profile data.
-- `app/sitemap.js` — public route discovery.
-- `docs/DESIGN-SYSTEM.md` — design direction, tokens, responsive rules, motion and accessibility principles.
-- `docs/LIVING-ATLAS-DATA-PROVENANCE.md` — geographic source register, licences, CRS, limitations and architecture decision.
-- `docs/CLAIMS-TO-VERIFY.md` — editorial control for qualifications, titles and claims requiring documentary evidence.
+- `components/AtlasExplorer.jsx` — interactive map and layer controls.
+- `components/atlas.css` — Atlas-specific composition and responsive rules.
+- `app/visual-system.css` — active editorial portfolio visual system.
+- `docs/DESIGN-SYSTEM.md` — visual and interaction standards.
+- `docs/LIVING-ATLAS-DATA-PROVENANCE.md` — map-source register and limitations.
+- `docs/CLAIMS-TO-VERIFY.md` — editorial control for claims requiring documentary evidence.
 
 ## Geographic integrity
 
 - A basemap is not a cadastral survey or authoritative administrative boundary.
-- A satellite mosaic is not a current observation or ground truth.
-- Terrain coverage, source date, resolution and licence vary by contributing dataset.
+- Historical satellite mosaics are not current observations or ground truth.
+- Source date, resolution, coverage and licence vary by dataset.
 - No population estimate, settlement boundary, infrastructure inventory or research finding is fabricated.
-- Future research layers are not shown until the dataset, geographic scope, method, licence and limitations can be documented.
-- Visitor geolocation is optional and only requested after an explicit click. The website does not save visitor coordinates.
+- Visitor geolocation is optional and requested only after an explicit action. The site does not save visitor coordinates.
+- Map attribution and source limitations remain visible.
 
-## Institutional and professional boundaries
+## Professional and institutional boundaries
 
-- ISEYC is represented as a case study, with its four official departments and public institutional architecture.
-- Private IDCC operations, staff records, credentials and restricted workspace details are not published.
-- Hubil FirstLine is described from its public repository. Notion writes depend on deployment configuration and have not been independently verified here.
-- SIGMA-GEO is presented as a research scaffold, not as a validated scientific benchmark.
+- ISEYC is presented as an institutional architecture case study; the portfolio does not expose private IDCC operations or staff records.
+- Hubil FirstLine is described from its public repository. Live Notion writes depend on deployment configuration and have not been independently verified here.
+- SIGMA-GEO is presented as a proposed evaluation method. No benchmark results, model rankings or validated scientific findings are claimed.
 - No client outcomes, revenue, impact metrics, qualifications or partnerships are invented.
 
-## Review and release
+## Release discipline
 
-- The international professional platform and Living Atlas were merged to `main` in December 2026.
-- The Atlas uses MapLibre GL JS loaded on demand, OpenFreeMap / OpenStreetMap reference cartography, EOxCloudless historical imagery, NASA GIBS daily imagery and optional Mapterhorn terrain.
-- Map interaction is designed for direct single-finger touch navigation as well as mouse and keyboard use. A visible recovery action is provided if map services fail to initialise.
-- Deployment status and the active production URL are tracked in the hosting provider; successful compilation alone is not treated as proof of live map-tile availability or device-level usability.
+A successful build is not treated as proof of live map availability. Release verification includes real production route checks, map-container dimensions, tile responses, mobile overflow, browser errors and accessibility scans.
