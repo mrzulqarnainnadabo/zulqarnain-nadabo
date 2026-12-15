@@ -37,8 +37,8 @@ export default async function WorkDetail({ params }) {
             <summary>Menu <span aria-hidden="true">+</span></summary>
             <div className="portfolio-mobile-panel">
               <Link href="/#work">Selected work</Link>
-              <Link href="/#practice">Approach</Link>
-              <Link href="/#practice">About</Link>
+              <Link href="/atlas">Living Atlas</Link>
+              <Link href="/#practice">Practice</Link>
               <Link href="/#contact">Contact ↗</Link>
             </div>
           </details>
