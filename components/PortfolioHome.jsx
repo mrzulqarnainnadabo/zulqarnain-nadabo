@@ -2,191 +2,231 @@ import Link from "next/link";
 import { work } from "@/lib/portfolio-work";
 import AtlasExplorer from "@/components/AtlasExplorer";
 
-function WorldMapGraphic() {
-  return (
-    <svg className="vh-world-map" viewBox="0 0 760 430" role="img" aria-label="Illustrative global map motif with geographic grid and connection arcs">
-      <defs>
-        <pattern id="vh-map-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a9c4b5" opacity=".28" /></pattern>
-      </defs>
-      <g className="vh-graticule" fill="none">
-        <ellipse cx="380" cy="215" rx="345" ry="170" />
-        <ellipse cx="380" cy="215" rx="260" ry="170" />
-        <ellipse cx="380" cy="215" rx="150" ry="170" />
-        <path d="M35 215H725M58 132H702M58 298H702M380 45V385" />
-        <path d="M86 82L674 348M86 348L674 82" opacity=".3" />
-      </g>
-      <g className="vh-land">
-        <path d="M92 116l35-33 54-14 37 17 36-1 31 26-12 30-39 18-16 31-28 13-20 35-31-12-18-31-36-10-22-34z" />
-        <path d="M214 239l33 8 23 40-9 44-22 42-12 44-24 12-18-39 5-47-18-34 6-42z" />
-        <path d="M339 104l32-27 57-8 42 17 32-5 46 22 45 5 25 24-12 28-43 3-16 26-34 10-14 34-36-4-18-28-31-6-18-25-31 2-19-29-33-5z" />
-        <path d="M394 237l43-11 35 19 22 45-12 58-32 44-32-20-10-44-25-33z" />
-        <path d="M573 307l45-18 49 18 22 37-27 30-52-5-31-25z" />
-        <path d="M630 91l23-13 27 16-8 23-30 4z" />
-      </g>
-      <g className="vh-routes" fill="none">
-        <path d="M163 158Q275 27 407 133T617 187" />
-        <path d="M163 158Q242 305 410 283T617 187" />
-        <path d="M407 133Q496 264 617 187" />
-      </g>
-      <g className="vh-points">
-        <circle cx="163" cy="158" r="7" /><circle cx="407" cy="133" r="7" /><circle cx="617" cy="187" r="7" /><circle cx="410" cy="283" r="6" />
-      </g>
-      <g className="vh-map-labels">
-        <text x="119" y="139">PLACE</text><text x="421" y="111">EVIDENCE</text><text x="628" y="172">SYSTEMS</text><text x="423" y="306">PEOPLE</text>
-      </g>
-    </svg>
-  );
-}
-
-function InstitutionVisual() {
-  return (
-    <div className="vh-institution" aria-label="ISEYC institutional architecture diagram">
-      <div className="vh-institution-core"><span>ISEYC</span><small>Youth-led public intelligence institution</small></div>
-      <div className="vh-institution-stem" />
-      <div className="vh-departments">
-        <span>Education</span><span>Health</span><span>Software &amp; Technology</span><span>Civic</span>
-      </div>
-      <div className="vh-visual-foot"><span>GOVERNANCE</span><i /> <span>DEPARTMENTS</span><i /> <span>PUBLIC INTELLIGENCE</span></div>
-    </div>
-  );
-}
-
-function BusinessVisual() {
-  const steps = ["Presence", "Position", "Offer", "Channels", "Next step"];
-  return (
-    <div className="vh-business" aria-label="Five-step business diagnostic framework">
-      <div className="vh-business-top"><span>HUBIL FIRSTLINE</span><span>DIAGNOSTIC FRAMEWORK</span></div>
-      <div className="vh-business-steps">{steps.map((step, i) => <div key={step}><b>0{i + 1}</b><span>{step}</span></div>)}</div>
-      <div className="vh-business-base"><span>BUSINESS CONTEXT</span><i /><span>HUMAN REVIEW</span><i /><span>STRUCTURED NEXT ACTION</span></div>
-    </div>
-  );
-}
-
-function AtlasVisual() {
-  return (
-    <div className="vh-atlas-visual" aria-label="Living Atlas map layers illustration">
-      <div className="vh-atlas-globe"><WorldMapGraphic /></div>
-      <div className="vh-atlas-layers"><span>REFERENCE MAP</span><span>SATELLITE IMAGERY</span><span>TERRAIN</span><span>PROVENANCE</span></div>
-      <div className="vh-atlas-coordinates"><b>LAT / LON</b><span>PLACE · SCALE · SOURCE</span></div>
-    </div>
-  );
-}
-
-function SystemsVisual() {
-  return (
-    <div className="vh-systems-visual" aria-label="Digital system architecture illustration">
-      <div className="vh-systems-source">PEOPLE &amp; INFORMATION</div>
-      <div className="vh-systems-flow"><span>INTERFACE</span><i /><span>WORKFLOW</span><i /><span>DATA</span><i /><span>OPERATIONS</span></div>
-      <div className="vh-systems-note">DESIGN → BUILD → TEST → IMPROVE</div>
-    </div>
-  );
-}
-
-function ResearchVisual() {
-  const dimensions = [["SOURCE", "TRACEABLE"], ["SPACE", "CONSISTENT"], ["TIME", "COMPATIBLE"], ["CONFIDENCE", "CALIBRATED"]];
-  return (
-    <div className="vh-research-visual" aria-label="Proposed geographic AI evaluation dimensions">
-      <div className="vh-research-axis">{dimensions.map(([name, value]) => <div key={name}><b>{name}</b><span>{value}</span><i /></div>)}</div>
-      <small>SIGMA-GEO · RESEARCH SCAFFOLD · IMPLEMENTATION PENDING</small>
-    </div>
-  );
-}
-
-function ProjectVisual({ slug }) {
-  if (slug === "iseyc") return <InstitutionVisual />;
-  if (slug === "hubil") return <BusinessVisual />;
-  if (slug === "living-atlas") return <AtlasVisual />;
-  if (slug === "sigma-geo") return <ResearchVisual />;
-  return <SystemsVisual />;
-}
-
-const featured = ["iseyc", "hubil", "living-atlas", "mmb-class", "sigma-geo"]
+const featured = ["iseyc", "civic-intelligence", "hubil", "mmb-class", "living-atlas", "sigma-geo"]
   .map((slug) => work.find((item) => item.slug === slug))
   .filter(Boolean);
 
-function ProjectShowcase({ item, index }) {
+const practice = [
+  {
+    title: "Geography & spatial intelligence",
+    description: "Understanding place, scale, spatial relationships and the evidence behind them.",
+  },
+  {
+    title: "Institutional architecture",
+    description: "Turning missions and complex responsibilities into clear structures and operating models.",
+  },
+  {
+    title: "Digital systems",
+    description: "Designing and building practical products, workflows and information systems.",
+  },
+  {
+    title: "Research & strategy",
+    description: "Framing difficult questions, testing assumptions and translating evidence into direction.",
+  },
+];
+
+const plates = {
+  iseyc: {
+    eyebrow: "INSTITUTIONAL ARCHITECTURE",
+    title: "ISEYC",
+    subtitle: "A youth-led public intelligence institution",
+    sequence: ["Governance", "Departments", "Programmes", "Evidence"],
+  },
+  "civic-intelligence": {
+    eyebrow: "PUBLIC EVIDENCE SYSTEMS",
+    title: "CIVIC INTELLIGENCE",
+    subtitle: "Keeping community voice and public evidence distinct",
+    sequence: ["Report", "Review", "Evidence", "Response"],
+  },
+  hubil: {
+    eyebrow: "BUSINESS OPERATING SYSTEMS",
+    title: "HUBIL",
+    subtitle: "From business needs to structured delivery",
+    sequence: ["Understand", "Diagnose", "Design", "Deliver"],
+  },
+  "living-atlas": {
+    eyebrow: "GEOGRAPHIC EXPLORATION",
+    title: "LIVING ATLAS",
+    subtitle: "A working environment for exploring place",
+    sequence: ["Place", "Scale", "Imagery", "Source"],
+  },
+  "mmb-class": {
+    eyebrow: "EDUCATION OPERATIONS",
+    title: "MMB",
+    subtitle: "Admissions and learning operations",
+    sequence: ["Register", "Review", "Admit", "Teach"],
+  },
+  "sigma-geo": {
+    eyebrow: "RESEARCH & EVALUATION",
+    title: "SIGMA—GEO",
+    subtitle: "Testing the reliability of geographical AI",
+    sequence: ["Source", "Spatial fit", "Time", "Confidence"],
+  },
+};
+
+function ProjectPlate({ slug }) {
+  const plate = plates[slug] || plates["living-atlas"];
   return (
-    <article className={`vh-project vh-project-${index + 1}`}>
-      <Link className="vh-project-visual-link" href={`/work/${item.slug}`} aria-label={`View ${item.title}`}>
-        <ProjectVisual slug={item.slug} />
-        <span className="vh-visual-open" aria-hidden="true">↗</span>
+    <div className={`project-plate project-plate--${slug}`} aria-hidden="true">
+      <div className="project-plate__top">
+        <span>{plate.eyebrow}</span>
+        <span>ZN / {slug.toUpperCase()}</span>
+      </div>
+      <div className="project-plate__main">
+        <div className="project-plate__title">{plate.title}</div>
+        <p>{plate.subtitle}</p>
+      </div>
+      <div className="project-plate__sequence">
+        {plate.sequence.map((step, index) => (
+          <span key={step}><small>0{index + 1}</small>{step}</span>
+        ))}
+      </div>
+      <div className="project-plate__index">SELECTED WORK <i /> {String(featured.findIndex((item) => item.slug === slug) + 1).padStart(2, "0")}</div>
+    </div>
+  );
+}
+
+function ProjectCard({ item }) {
+  return (
+    <article className="portfolio-project">
+      <Link className="portfolio-project__visual" href={`/work/${item.slug}`} aria-label={`Read the ${item.title} case study`}>
+        <ProjectPlate slug={item.slug} />
       </Link>
-      <div className="vh-project-meta"><span>{item.number} / {item.category}</span><small>{item.status}</small></div>
+      <div className="portfolio-project__meta">
+        <span>{item.category}</span>
+        <span>{item.status}</span>
+      </div>
       <h3><Link href={`/work/${item.slug}`}>{item.title}</Link></h3>
       <p>{item.short}</p>
-      <Link className="vh-project-link" href={`/work/${item.slug}`}>Explore the work <span>↗</span></Link>
+      <Link className="portfolio-project__link" href={`/work/${item.slug}`}>Read case study <span aria-hidden="true">↗</span></Link>
     </article>
   );
 }
 
 export default function PortfolioHome() {
   return (
-    <div className="visual-home" id="top">
-      <header className="vh-header">
-        <a className="vh-brand" href="#top" aria-label="Zulqarnain Yusuf Nadabo home"><strong>ZN</strong><span>ZULQARNAIN YUSUF NADABO<small>GEOGRAPHER · SYSTEMS BUILDER</small></span></a>
-        <nav aria-label="Main navigation"><a href="#work">Work</a><a href="/atlas">Living Atlas</a><a href="#practice">My practice</a><a href="#connect">Connect</a></nav>
-        <details className="vh-mobile-menu"><summary>Menu <span>+</span></summary><div><a href="#work">Work</a><a href="/atlas">Living Atlas</a><a href="#practice">My practice</a><a href="#connect">Connect</a></div></details>
+    <div className="portfolio-v2" id="top">
+      <header className="portfolio-v2__header">
+        <a className="portfolio-v2__identity" href="#top" aria-label="Zulqarnain Yusuf Nadabo — home">
+          <span className="portfolio-v2__monogram">ZN</span>
+          <span className="portfolio-v2__name">Zulqarnain Yusuf Nadabo<small>Geographer · Institutional Systems Architect</small></span>
+        </a>
+        <nav className="portfolio-v2__nav" aria-label="Main navigation">
+          <a href="#work">Selected work</a>
+          <Link href="/atlas">Living Atlas</Link>
+          <a href="#practice">Practice</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <details className="portfolio-v2__menu">
+          <summary>Menu <span aria-hidden="true">+</span></summary>
+          <div>
+            <a href="#work">Selected work</a>
+            <Link href="/atlas">Living Atlas</Link>
+            <a href="#practice">Practice</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </details>
       </header>
 
-      <main>
-        <section className="vh-hero">
-          <div className="vh-hero-inner">
-            <div className="vh-hero-copy">
-              <p className="vh-kicker">GEOGRAPHER / INSTITUTION BUILDER / PROBLEM SOLVER</p>
-              <h1>I map complexity.<br /><em>I build solutions.</em></h1>
-              <p className="vh-hero-line">Across places, people, institutions and technology.</p>
-              <div className="vh-hero-bottom">
-                <p>I work across geography, institutions, business and technology — turning complex questions into clearer structures, practical tools and better decisions.</p>
-                <div><a className="vh-primary" href="#work">Explore selected work <span>↗</span></a><a className="vh-secondary" href="#connect">Explore the world</a></div>
-              </div>
+      <main id="main">
+        <section className="portfolio-v2__hero" aria-labelledby="portfolio-heading">
+          <div className="portfolio-v2__hero-copy">
+            <p className="portfolio-v2__eyebrow">Geography / Institutions / Technology</p>
+            <h1 id="portfolio-heading">I work where place, institutions and technology <em>meet.</em></h1>
+            <p className="portfolio-v2__intro">I use geographical thinking, institutional design and digital engineering to turn complex challenges into systems people can understand and use.</p>
+            <div className="portfolio-v2__actions">
+              <a className="portfolio-v2__button" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
+              <Link className="portfolio-v2__text-link" href="/atlas">Explore the Living Atlas</Link>
             </div>
-            <div className="vh-hero-map vh-hero-live-map">
-              <div className="vh-map-top"><span>THE LIVING ATLAS / LIVE EXPLORER</span><a href="/atlas">OPEN FULL ATLAS ↗</a></div>
-              <AtlasExplorer compact />
+            <div className="portfolio-v2__availability">
+              <span aria-hidden="true" />
+              Open to thoughtful research, systems design and international collaboration
             </div>
           </div>
-          <div className="vh-hero-index"><span>GEOGRAPHY</span><i /><span>INSTITUTIONAL ARCHITECTURE</span><i /><span>BUSINESS CONSULTING</span><i /><span>DIGITAL SYSTEMS</span><i /><span>RESEARCH</span></div>
-        </section>
-
-        <section className="vh-practice" id="practice">
-          <div className="vh-section-intro"><span>MY PROFESSIONAL PRACTICE</span><p>One way of thinking. Different kinds of problems.</p></div>
-          <div className="vh-practice-grid">
-            <div className="vh-practice-item"><b>01</b><span className="vh-practice-symbol">⌖</span><strong>Geography</strong><small>Read place. Understand space.</small></div>
-            <div className="vh-practice-item"><b>02</b><span className="vh-practice-symbol">⌘</span><strong>Institution building</strong><small>Turn vision into structure.</small></div>
-            <div className="vh-practice-item"><b>03</b><span className="vh-practice-symbol">↗</span><strong>Business consulting</strong><small>Find friction. Design a way forward.</small></div>
-            <div className="vh-practice-item"><b>04</b><span className="vh-practice-symbol">▤</span><strong>Digital systems</strong><small>Make the solution work.</small></div>
-            <div className="vh-practice-item"><b>05</b><span className="vh-practice-symbol">⌁</span><strong>Research &amp; evaluation</strong><small>Test ideas against evidence.</small></div>
+          <div className="portfolio-v2__atlas">
+            <div className="portfolio-v2__atlas-heading">
+              <span>Living Atlas</span>
+              <Link href="/atlas">Open the full explorer ↗</Link>
+            </div>
+            <AtlasExplorer compact />
+            <p className="portfolio-v2__atlas-caption">A working geographic interface — not a decorative map.</p>
           </div>
         </section>
 
-        <section className="vh-work" id="work">
-          <div className="vh-work-heading"><div><span>SELECTED WORK / EVIDENCE</span><h2>What my work<br /><em>looks like.</em></h2></div><p>Not just what I say I can do. A selection of systems, institutional frameworks and research questions — with the role, stage and limits made clear.</p></div>
-          <div className="vh-project-grid">{featured.map((item, index) => <ProjectShowcase key={item.slug} item={item} index={index} />)}</div>
-          <div className="vh-more-work"><a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">More work and source code on GitHub <span>↗</span></a></div>
-        </section>
-
-        <section className="vh-method">
-          <div className="vh-method-heading"><span>HOW I APPROACH A PROBLEM</span><h2>Understand it.<br /><em>Make it work.</em></h2></div>
-          <div className="vh-method-track">
-            <div><b>01</b><strong>Understand</strong><small>People · place · evidence</small></div>
-            <i />
-            <div><b>02</b><strong>Diagnose</strong><small>Needs · friction · constraints</small></div>
-            <i />
-            <div><b>03</b><strong>Architect</strong><small>Structure · roles · decisions</small></div>
-            <i />
-            <div><b>04</b><strong>Build</strong><small>Tools · workflows · products</small></div>
-            <i />
-            <div><b>05</b><strong>Verify</strong><small>Test · learn · improve</small></div>
+        <section className="portfolio-v2__practice" id="practice" aria-labelledby="practice-heading">
+          <div className="portfolio-v2__section-heading">
+            <div>
+              <p className="portfolio-v2__eyebrow">Areas of practice</p>
+              <h2 id="practice-heading">Different disciplines.<br /><em>One systems perspective.</em></h2>
+            </div>
+            <p>My work connects spatial understanding, institutional thinking and technology. The method changes with the problem; the discipline stays the same.</p>
+          </div>
+          <div className="portfolio-v2__practice-list">
+            {practice.map((item, index) => (
+              <article key={item.title}>
+                <span className="portfolio-v2__practice-index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="vh-connect" id="connect">
-          <div className="vh-connect-map"><WorldMapGraphic /><span>GLOBAL BY OUTLOOK</span></div>
-          <div className="vh-connect-copy"><span>OPEN TO THE WORLD</span><h2>Let's build<br /><em>something that matters.</em></h2><p>I welcome thoughtful international collaboration across research, spatial intelligence, institutional development, digital systems and business problem-solving.</p><div className="vh-opportunities"><span>PARTNERSHIPS</span><span>SPONSORSHIP</span><span>REMOTE WORK</span><span>RESEARCH</span><span>CONSULTING</span></div><div className="vh-contact-links"><a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">Explore GitHub ↗</a><a href="mailto:mrzularnainnadabo@gmail.com">Send a professional enquiry ↗</a></div></div>
+        <section className="portfolio-v2__work" id="work" aria-labelledby="work-heading">
+          <div className="portfolio-v2__section-heading">
+            <div>
+              <p className="portfolio-v2__eyebrow">Selected work</p>
+              <h2 id="work-heading">Ideas made <em>tangible.</em></h2>
+            </div>
+            <p>Selected systems, institutional frameworks and research work. Each case study identifies my contribution and makes its current stage and limitations clear.</p>
+          </div>
+          <div className="portfolio-v2__projects">
+            {featured.map((item) => <ProjectCard key={item.slug} item={item} />)}
+          </div>
+          <div className="portfolio-v2__all-work">
+            <a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">Browse repositories on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section className="portfolio-v2__method" aria-labelledby="method-heading">
+          <div>
+            <p className="portfolio-v2__eyebrow">Working method</p>
+            <h2 id="method-heading">Clarity before complexity.</h2>
+          </div>
+          <div className="portfolio-v2__method-steps">
+            <div><span>01</span><strong>Understand</strong><small>People, place and context</small></div>
+            <div><span>02</span><strong>Diagnose</strong><small>Evidence, needs and constraints</small></div>
+            <div><span>03</span><strong>Architect</strong><small>Structure, roles and decisions</small></div>
+            <div><span>04</span><strong>Build</strong><small>Tools, workflows and products</small></div>
+            <div><span>05</span><strong>Verify</strong><small>Test, learn and improve</small></div>
+          </div>
+        </section>
+
+        <section className="portfolio-v2__contact" id="contact" aria-labelledby="contact-heading">
+          <div>
+            <p className="portfolio-v2__eyebrow">Start a conversation</p>
+            <h2 id="contact-heading">Have a complex problem worth <em>working through?</em></h2>
+          </div>
+          <div className="portfolio-v2__contact-copy">
+            <p>I welcome serious conversations about institutional development, spatial intelligence, research, digital systems and business problem-solving.</p>
+            <a className="portfolio-v2__button" href="mailto:mrzulqarnainnadabo@gmail.com">Send a professional enquiry <span aria-hidden="true">↗</span></a>
+            <div className="portfolio-v2__socials">
+              <a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/mrzulqarnainnadabo" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://x.com/nain_nadabo" target="_blank" rel="noreferrer">X ↗</a>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="vh-footer"><a className="vh-brand" href="#top"><strong>ZN</strong><span>ZULQARNAIN YUSUF NADABO<small>GEOGRAPHER · SYSTEMS BUILDER</small></span></a><p>Geography. Institutions. Business. Technology. Research.</p><a href="#top">Back to top ↑</a></footer>
+      <footer className="portfolio-v2__footer">
+        <a className="portfolio-v2__identity" href="#top">
+          <span className="portfolio-v2__monogram">ZN</span>
+          <span className="portfolio-v2__name">Zulqarnain Yusuf Nadabo<small>Geographer · Institutional Systems Architect</small></span>
+        </a>
+        <p>Geography, institutions and technology.</p>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </div>
   );
 }

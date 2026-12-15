@@ -5,6 +5,7 @@ on:
     branches:
       - feat/systems-architect-positioning
       - feat/portfolio-readable-case-study-release
+      - refine/professional-portfolio-editorial-2026-12-15
   pull_request:
     branches:
       - main

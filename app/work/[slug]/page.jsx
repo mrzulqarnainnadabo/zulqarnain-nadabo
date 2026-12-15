@@ -30,15 +30,15 @@ export default async function WorkDetail({ params }) {
           <nav aria-label="Case study navigation">
             <Link href="/atlas">Living Atlas</Link>
             <Link href="/#work">Selected work</Link>
-            <Link href="/#approach">Approach</Link>
+            <Link href="/#practice">Approach</Link>
             <Link className="nav-contact" href="/#contact">Contact ↗</Link>
           </nav>
           <details className="portfolio-mobile-menu">
             <summary>Menu <span aria-hidden="true">+</span></summary>
             <div className="portfolio-mobile-panel">
               <Link href="/#work">Selected work</Link>
-              <Link href="/#approach">Approach</Link>
-              <Link href="/#about">About</Link>
+              <Link href="/atlas">Living Atlas</Link>
+              <Link href="/#practice">Practice</Link>
               <Link href="/#contact">Contact ↗</Link>
             </div>
           </details>
@@ -74,7 +74,7 @@ export default async function WorkDetail({ params }) {
           <div className="case-reference-links">{item.links.map(link=><a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label} <span>↗</span></a>)}</div>
         </div>
       </main>
-      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Geographer, Systems Architect &amp; Technical Builder</p><Link href="/#work">More work ↑</Link></div></footer>
+      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Geographer &amp; Institutional Systems Architect</p><Link href="/#work">More work ↑</Link></div></footer>
     </div>
   );
 }
