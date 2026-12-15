@@ -284,3 +284,20 @@
  .living-atlas:not(.atlas-embedded) .atlas-map-frame { height:68vh; min-height:420px; }
  .living-atlas:not(.atlas-embedded) .atlas-source-disclosure { margin-inline:12px; }
 }
+
+/* Atlas contrast and attribution-link treatment. */
+.living-atlas:not(.atlas-embedded) { --atlas-muted:#59625f; }
+.living-atlas:not(.atlas-embedded) .atlas-eyebrow,
+.living-atlas:not(.atlas-embedded) .atlas-source-strip dt,
+.living-atlas:not(.atlas-embedded) .atlas-source-note a,
+.living-atlas:not(.atlas-embedded) .atlas-footer>a:last-child { color:#2345c8; }
+.living-atlas:not(.atlas-embedded) .atlas-section-heading>p,
+.living-atlas:not(.atlas-embedded) .atlas-console-readout,
+.living-atlas:not(.atlas-embedded) .atlas-control-group label,
+.living-atlas:not(.atlas-embedded) .atlas-control-label,
+.living-atlas:not(.atlas-embedded) .atlas-place-search label,
+.living-atlas:not(.atlas-embedded) .atlas-observation-row,
+.living-atlas:not(.atlas-embedded) .atlas-source-strip dd,
+.living-atlas:not(.atlas-embedded) .atlas-source-note,
+.living-atlas:not(.atlas-embedded) .atlas-footer { color:#59625f; }
+.maplibregl-ctrl-attrib a { text-decoration:underline !important; text-underline-offset:2px; }
