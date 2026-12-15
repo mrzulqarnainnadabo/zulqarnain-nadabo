@@ -74,7 +74,7 @@ export default async function WorkDetail({ params }) {
           <div className="case-reference-links">{item.links.map(link=><a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label} <span>↗</span></a>)}</div>
         </div>
       </main>
-      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Geographer, Systems Architect &amp; Technical Builder</p><Link href="/#work">More work ↑</Link></div></footer>
+      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Geographer &amp; Institutional Systems Architect</p><Link href="/#work">More work ↑</Link></div></footer>
     </div>
   );
 }
