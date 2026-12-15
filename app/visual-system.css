@@ -53,10 +53,10 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 .v3-project:nth-child(4) { grid-column:span 5; }
 .v3-project:nth-child(5) { grid-column:span 5; }
 .v3-project:nth-child(6) { grid-column:span 7; }
-.v3-project-art { position:relative; display:block; aspect-ratio:1.68; overflow:hidden; background:#d9ddd4; border:1px solid #d2d2c8; }
+.v3-project-art { position:relative; display:block; aspect-ratio:1.68; overflow:hidden; background:#e7e5dc; border:1px solid #d2d2c8; }
 .v3-project-art svg { display:block; width:100%; height:100%; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
 .v3-project-art:hover svg { transform:scale(1.025); }
-.v3-project--iseyc .v3-project-art { background:#dce3d9; }
+.v3-project--iseyc .v3-project-art { background:#e7e5dc; }
 .v3-project--civic-intelligence .v3-project-art { background:#222a2e; }
 .v3-project--hubil .v3-project-art { background:#d8d4c9; }
 .v3-project--mmb-class .v3-project-art { background:#e1e5ed; }
@@ -171,7 +171,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 .case-v3-status { display:flex; flex-direction:column; gap:7px; margin-top:34px; padding-top:14px; border-top:1px solid var(--v3-rule); }
 .case-v3-status span,.case-v3-contribution>span,.case-v3-thesis>span { color:var(--v3-blue); font:600 .55rem ui-monospace,monospace; letter-spacing:.12em; }
 .case-v3-status strong { font-size:.78rem; font-weight:600; }
-.case-v3-art { position:relative; min-width:0; aspect-ratio:1.55; overflow:hidden; border:1px solid var(--v3-rule); background:#dce3d9; }
+.case-v3-art { position:relative; min-width:0; aspect-ratio:1.55; overflow:hidden; border:1px solid var(--v3-rule); background:#e7e5dc; }
 .case-v3-art svg { width:100%; height:100%; display:block; }
 .case-v3-art>span { position:absolute; right:12px; bottom:12px; padding:7px 9px; background:var(--v3-paper); color:var(--v3-muted); font:600 .5rem ui-monospace,monospace; letter-spacing:.1em; }
 .case-v3-art.v3-project--civic-intelligence,.case-v3-art.v3-project--living-atlas { background:#222a2e; }
