@@ -5,8 +5,8 @@ import "./atlas.css";
 
 const MAPLIBRE_JS = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.min.js";
 const MAPLIBRE_CSS = "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.2/maplibre-gl.min.css";
-const CARTO_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors © CARTO" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 20 }] };
-const FALLBACK_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 19 }] };
+const OSM_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 19 }] };
+const FALLBACK_STYLE = { version: 8, sources: { osm: { type: "raster", tiles: ["https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors · HOT style by OpenStreetMap France" } }, layers: [{ id: "osm-raster", type: "raster", source: "osm", minzoom: 0, maxzoom: 19 }] };
 const EOX_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg";
 const NASA_LAYER = "MODIS_Terra_CorrectedReflectance_TrueColor";
 const NASA_TILE = (date) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${NASA_LAYER}/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
@@ -28,7 +28,7 @@ const places = [
 ];
 
 function defaultObservationDate() {
-  const date = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+  const date = new Date(Date.now() - 20 * 24 * 60 * 60 * 1000);
   return date.toISOString().slice(0, 10);
 }
 
@@ -70,7 +70,6 @@ export default function AtlasExplorer({ compact = false }) {
   const [selected, setSelected] = useState("nigeria");
   const [projection, setProjection] = useState("globe");
   const [imagery, setImagery] = useState("streets");
-  const [terrain, setTerrain] = useState(false);
   const [observationDate, setObservationDate] = useState(defaultObservationDate);
   const [center, setCenter] = useState([8.6753, 9.082]);
   const [zoom, setZoom] = useState(4.1);
@@ -103,17 +102,17 @@ export default function AtlasExplorer({ compact = false }) {
       coverage: "Global daily coverage; cloud and tile availability vary",
       provider: "NASA Global Imagery Browse Services · Terra MODIS",
       licence: "NASA-led mission data are generally CC0 unless source-specific restrictions are marked; retain NASA/GIBS credit.",
-      note: "A daily corrected-reflectance composite with cloud and acquisition limitations. The selected date is requested from GIBS; tile availability can lag or vary by date.",
+      note: "A daily corrected-reflectance composite with cloud and acquisition limitations. Recent scenes are published with a delay; the date picker is limited to the verified availability window.",
       href: "https://nasa-gibs.github.io/gibs-api-docs/access-basics/",
     };
     return {
-      title: "OpenStreetMap · CARTO light",
+      title: "OpenStreetMap · Standard style",
       date: "Continuously maintained source data; no single acquisition date",
       resolution: "Raster tiles; display scale varies with zoom",
       crs: "EPSG:3857 · Web Mercator tile grid",
       coverage: "Worldwide; OpenStreetMap feature coverage varies by place",
-      provider: "CARTO raster basemap using OpenStreetMap data",
-      licence: "OpenStreetMap data: ODbL 1.0 · CARTO basemap terms apply",
+      provider: "OpenStreetMap tile service",
+      licence: "OpenStreetMap data: ODbL 1.0 · tile service usage policy applies",
       note: "A general-purpose reference basemap, not a cadastral survey or authoritative boundary dataset.",
       href: "https://www.openstreetmap.org/copyright",
     };
@@ -127,6 +126,7 @@ export default function AtlasExplorer({ compact = false }) {
     let styleLoaded = false;
     let fallbackAttempted = false;
     let baseTilesLoaded = false;
+    let baseTileError = false;
     let tileTimeout;
     let styleTimeout;
     let mapEventsAttached = false;
@@ -140,7 +140,7 @@ export default function AtlasExplorer({ compact = false }) {
 
         map = new window.maplibregl.Map({
           container: mapNode.current,
-          style: CARTO_STYLE,
+          style: OSM_STYLE,
           center: [8.6753, 9.082],
           zoom: 4.1,
           minZoom: 1,
@@ -153,7 +153,7 @@ export default function AtlasExplorer({ compact = false }) {
         mapRef.current = map;
         if (typeof ResizeObserver !== "undefined") {
           resizeObserver = new ResizeObserver(() => map?.resize());
-          resizeObserver.observe(mapNode.current);
+          resizeObserver.observe(mapNode.current.parentElement || mapNode.current);
         } else {
           resizeHandler = () => map?.resize();
           window.addEventListener("resize", resizeHandler);
@@ -164,6 +164,8 @@ export default function AtlasExplorer({ compact = false }) {
         const requestFallback = () => {
           if (disposed || fallbackAttempted || baseTilesLoaded) return;
           fallbackAttempted = true;
+          baseTilesLoaded = false;
+          baseTileError = false;
           if (tileTimeout) { window.clearTimeout(tileTimeout); tileTimeout = undefined; }
           setError("");
           setStatus("Switching map tile provider · preserving your view");
@@ -188,19 +190,32 @@ export default function AtlasExplorer({ compact = false }) {
         };
         tileTimeout = window.setTimeout(requestFallback, 9000);
 
-        map.on("sourcedata", (event) => {
-          if (disposed || event.sourceId !== "osm" || event.sourceDataType !== "content") return;
+        const confirmVisibleMap = () => {
+          if (disposed || !map) return false;
+          const rect = map.getContainer().getBoundingClientRect();
+          const canvas = map.getCanvas();
+          const visible = rect.width > 0 && rect.height > 0 && canvas.width > 0 && canvas.height > 0;
+          if (!visible || baseTileError || !map.areTilesLoaded()) return false;
           baseTilesLoaded = true;
           if (tileTimeout) { window.clearTimeout(tileTimeout); tileTimeout = undefined; }
           setError("");
-          setStatus(fallbackAttempted ? "OpenStreetMap tiles loaded · map ready" : "CARTO map tiles loaded · map ready");
+          setStatus(fallbackAttempted ? "OpenStreetMap HOT map visible · ready" : "OpenStreetMap map visible · ready");
+          return true;
+        };
+        map.on("sourcedata", (event) => {
+          if (disposed || event.sourceId !== "osm" || event.sourceDataType !== "content") return;
+          confirmVisibleMap();
         });
+        map.on("idle", confirmVisibleMap);
         map.on("error", (event) => {
           if (disposed) return;
           if (event?.sourceId === "osm") {
+            baseTileError = true;
+            baseTilesLoaded = false;
+            if (!fallbackAttempted && !tileTimeout) tileTimeout = window.setTimeout(requestFallback, 1200);
             setStatus("Map tile request failed · checking another provider");
           } else if (styleLoaded) {
-            setStatus("Map active · an optional imagery or terrain layer may be unavailable");
+            setStatus("Map active · an optional imagery layer may be unavailable");
           }
         });
 
@@ -228,14 +243,6 @@ export default function AtlasExplorer({ compact = false }) {
             maxzoom: 9,
             attribution: "Imagery provided by NASA Global Imagery Browse Services (GIBS) / NASA Earthdata.",
           });
-          map.addSource("atlas-terrain", {
-            type: "raster-dem",
-            url: "https://tiles.mapterhorn.com/tilejson.json",
-            tileSize: 512,
-            encoding: "terrarium",
-            attribution: "Terrain data from open elevation sources · © Mapterhorn",
-          });
-
           const firstSymbol = map.getStyle().layers.find((layer) => layer.type === "symbol");
           const beforeId = firstSymbol?.id;
           map.addLayer({ id: "atlas-sentinel-layer", type: "raster", source: "atlas-sentinel", layout: { visibility: "none" }, paint: { "raster-opacity": 1 } }, beforeId);
@@ -250,9 +257,17 @@ export default function AtlasExplorer({ compact = false }) {
             });
           }
           map.once("idle", () => {
-            if (!disposed && !baseTilesLoaded) setStatus("Map engine ready · waiting for base map tiles");
+            if (!disposed && !confirmVisibleMap()) {
+              const rect = map.getContainer().getBoundingClientRect();
+              if (rect.width <= 0 || rect.height <= 0) {
+                setStatus("Map frame has no visible dimensions");
+                setError("The map frame is not visible at its current size. Resize or reload the page to try again.");
+              } else if (!baseTilesLoaded) {
+                setStatus("Map engine active · waiting for map tiles");
+              }
+            }
           });
-          setStatus(fallbackAttempted ? "OpenStreetMap fallback · requesting map tiles" : "CARTO reference map · requesting geographic tiles");
+          setStatus(fallbackAttempted ? "OpenStreetMap fallback · requesting map tiles" : "OpenStreetMap · requesting geographic tiles");
           } catch (initialisationError) {
             if (!disposed) {
               setError("The map engine loaded, but its layers could not be initialised. Try reloading the map.");
@@ -263,8 +278,12 @@ export default function AtlasExplorer({ compact = false }) {
         map.on("error", (event) => {
           if (disposed) return;
           if (styleLoaded) {
-            if (event?.sourceId === "osm") setStatus("Map tile request failed · checking another provider");
-            else setStatus("Map active · an optional imagery or terrain layer may be unavailable");
+            if (event?.sourceId === "osm") {
+              baseTileError = true;
+              baseTilesLoaded = false;
+              if (!fallbackAttempted && !tileTimeout) tileTimeout = window.setTimeout(requestFallback, 1200);
+              setStatus("Map tile request failed · checking another provider");
+            } else setStatus("Map active · an optional imagery layer may be unavailable");
           } else if (fallbackAttempted && event?.error) {
             setStatus("Fallback map is connecting · waiting for map tiles");
           }
@@ -310,17 +329,6 @@ export default function AtlasExplorer({ compact = false }) {
     if (source && imagery === "nasa") source.setTiles([NASA_TILE(observationDate)]);
   }, [observationDate, imagery]);
 
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
-    try {
-      map.setTerrain(terrain ? { source: "atlas-terrain", exaggeration: 1 } : null);
-      if (terrain) map.easeTo({ pitch: 58, duration: 700 });
-      else map.easeTo({ pitch: 0, duration: 500 });
-    } catch (_) {
-      setStatus("Terrain is not supported in this browser");
-    }
-  }, [terrain, status]);
 
   function goToPlace(id) {
     const next = places.find((item) => item.id === id) || places[0];
@@ -374,119 +382,74 @@ export default function AtlasExplorer({ compact = false }) {
     <AtlasRoot className={`living-atlas${compact ? " atlas-embedded" : ""}`} id={compact ? "atlas-preview" : "main"}>
       {!compact && <header className="atlas-header">
         <a className="atlas-wordmark" href="/" aria-label="Zulqarnain Yusuf Nadabo home">ZN<span> / </span></a>
-        <nav aria-label="Atlas navigation">
-          <a href="#explorer">Explore</a>
-          <a href="#provenance">Data &amp; methods</a>
-          <a href="/#contact">Collaboration</a>
-        </nav>
+        <nav aria-label="Atlas navigation"><a href="/#work">Selected work</a><a href="#provenance">Data sources</a><a href="/#contact">Contact</a></nav>
       </header>}
 
       {!compact && <section className="atlas-opening">
         <div className="atlas-opening-copy">
-          <p className="atlas-eyebrow">GEOGRAPHY / SPATIAL INTELLIGENCE / RESEARCH</p>
+          <p className="atlas-eyebrow">SPATIAL INTELLIGENCE / RESEARCH</p>
           <h1>The Living<br/><em>Atlas.</em></h1>
-          <p className="atlas-lede">Understanding the world through place, evidence and spatial relationships.</p>
-          <p className="atlas-opening-note">An open geographic workspace for exploring scale, comparing representations of the Earth and asking better questions about the places that connect us.</p>
+          <p className="atlas-lede">Explore place. Compare scale. Trace the source.</p>
         </div>
-        <div className="atlas-opening-index" aria-label="Atlas principles">
-          <span>01 / PLACE</span><span>02 / SCALE</span><span>03 / EVIDENCE</span>
-          <p>Every layer has a source. Every interpretation has limits.</p>
-        </div>
+        <div className="atlas-opening-index"><span>01 / PLACE</span><span>02 / SCALE</span><span>03 / EVIDENCE</span></div>
       </section>}
 
-      <section className="atlas-explorer-section" id="explorer" aria-labelledby="atlas-explorer-title">
-        <div className="atlas-section-heading">
-          <div><p className="atlas-eyebrow">INTERACTIVE EARTH</p><h2 id="atlas-explorer-title">{compact ? "Explore the world." : <>Explore across <em>scales.</em></>}</h2></div>
-          {!compact && <p>Move from a global view to selected cities and regions. Choose how the Earth is represented; the data source and its limitations remain visible.</p>}
-        </div>
+      <section className="atlas-explorer-section" id="explorer" aria-label="Interactive geographic map">
+        {!compact && <div className="atlas-section-heading">
+          <div><p className="atlas-eyebrow">INTERACTIVE EARTH</p><h2>Explore across <em>scales.</em></h2></div>
+          <p>Move from a global view to selected regions. Every layer keeps its source and limits visible.</p>
+        </div>}
 
         <div className="atlas-console">
-          <div className="atlas-console-top">
+          {!compact && <div className="atlas-console-top">
             <div className="atlas-console-title"><span className="atlas-live-dot" />{status}</div>
             <div className="atlas-console-readout"><span>VIEW CENTRE</span><strong>{coordinatesLabel(center)}</strong><span>ZOOM {zoom.toFixed(2)}</span></div>
-          </div>
+          </div>}
 
           <div className="atlas-map-frame">
-            <div ref={mapNode} className="atlas-map-canvas" role="region" aria-label="Interactive world map. Use the map controls, geographic location selector and display options." />
+            <div ref={mapNode} className="atlas-map-canvas" role="region" aria-label="Interactive world map. Drag to pan and use the map controls to zoom." />
             {error && <div className="atlas-map-error" role="alert"><div><p>{error}</p><button type="button" onClick={() => { setError(""); setStatus("Retrying map connection"); setMapAttempt((attempt) => attempt + 1); }}>Retry map ↻</button></div></div>}
-            <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "3D GLOBE" : "2D MAP"}</span><small>DRAG TO MOVE · PINCH TO ZOOM · CHOOSE A REGION BELOW</small></div>
+            <div className="atlas-map-stamp"><span>EARTH / 01</span><span>{projection === "globe" ? "3D GLOBE" : "2D MAP"}</span>{!compact && <small>DRAG TO MOVE · PINCH TO ZOOM</small>}</div>
+            {compact && <div className="atlas-map-coordinate">{coordinatesLabel(center)} <i/> Z {zoom.toFixed(1)}</div>}
           </div>
 
-          <div className="atlas-search-row">
-            <form className="atlas-place-search" onSubmit={searchPlace}>
-              <label htmlFor="atlas-search">FIND A PLACE</label>
-              <input id="atlas-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search any city, region or landmark" />
-              <button type="submit" disabled={searching || !searchQuery.trim()}>{searching ? "Searching…" : "Find place ↗"}</button>
-            </form>
-            {searchStatus && <p className="atlas-search-status" role="status">{searchStatus}</p>}
-          </div>
-
-          <div className="atlas-controls">
-            <div className="atlas-control-group">
-              <label htmlFor="atlas-place">GEOGRAPHIC INDEX</label>
-              <select id="atlas-place" value={selected} onChange={(event) => goToPlace(event.target.value)}>
-                {places.map((item) => <option value={item.id} key={item.id}>{item.label}</option>)}
-              </select>
+          {compact ? <div className="atlas-compact-controls">
+            <label className="atlas-compact-place"><span className="sr-only">Choose a place</span><select value={selected} onChange={(event) => goToPlace(event.target.value)} aria-label="Choose a geographic view">{places.map((item) => <option value={item.id} key={item.id}>{item.label}</option>)}</select></label>
+            <div className="atlas-segmented" role="group" aria-label="Map projection"><button type="button" aria-pressed={projection === "globe"} className={projection === "globe" ? "active" : ""} onClick={() => setProjection("globe")}>3D</button><button type="button" aria-pressed={projection === "flat"} className={projection === "flat" ? "active" : ""} onClick={() => setProjection("flat")}>2D</button></div>
+            <span className="atlas-compact-status" role="status">{status}</span>
+            <a className="atlas-compact-open" href="/atlas">Explore ↗</a>
+          </div> : <>
+            <div className="atlas-search-row">
+              <form className="atlas-place-search" onSubmit={searchPlace}>
+                <label htmlFor="atlas-search">FIND A PLACE</label>
+                <input id="atlas-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search a city, region or landmark" />
+                <button type="submit" disabled={searching || !searchQuery.trim()}>{searching ? "Searching…" : "Find place ↗"}</button>
+              </form>
+              {searchStatus && <p className="atlas-search-status" role="status">{searchStatus}</p>}
             </div>
-            <div className="atlas-control-group">
-              <span className="atlas-control-label">PROJECTION</span>
-              <div className="atlas-segmented" role="group" aria-label="Map projection">
-                <button type="button" aria-pressed={projection === "globe"} className={projection === "globe" ? "active" : ""} onClick={() => setProjection("globe")}>3D Globe</button>
-                <button type="button" aria-pressed={projection === "flat"} className={projection === "flat" ? "active" : ""} onClick={() => setProjection("flat")}>2D Map</button>
-              </div>
+            <div className="atlas-controls">
+              <div className="atlas-control-group"><label htmlFor="atlas-place">GEOGRAPHIC INDEX</label><select id="atlas-place" value={selected} onChange={(event) => goToPlace(event.target.value)}>{places.map((item) => <option value={item.id} key={item.id}>{item.label}</option>)}</select></div>
+              <div className="atlas-control-group"><span className="atlas-control-label">PROJECTION</span><div className="atlas-segmented" role="group" aria-label="Map projection"><button type="button" aria-pressed={projection === "globe"} className={projection === "globe" ? "active" : ""} onClick={() => setProjection("globe")}>3D Globe</button><button type="button" aria-pressed={projection === "flat"} className={projection === "flat" ? "active" : ""} onClick={() => setProjection("flat")}>2D Map</button></div></div>
+              <div className="atlas-control-group"><label htmlFor="atlas-imagery">MAP LAYER</label><select id="atlas-imagery" value={imagery} onChange={(event) => setImagery(event.target.value)}><option value="streets">Reference map</option><option value="sentinel">Sentinel-2 · 2016 mosaic</option><option value="nasa">NASA MODIS · daily</option></select></div>
+              <button type="button" className="atlas-location-button" onClick={locateMe}>Use my location</button>
             </div>
-            <div className="atlas-control-group">
-              <label htmlFor="atlas-imagery">MAP LAYER</label>
-              <select id="atlas-imagery" value={imagery} onChange={(event) => setImagery(event.target.value)}>
-                <option value="streets">Reference map</option>
-                <option value="sentinel">Sentinel-2 · 2016 mosaic</option>
-                <option value="nasa">NASA MODIS · daily</option>
-              </select>
+            <div className="atlas-observation-row">
+              {imagery === "nasa" ? <label htmlFor="atlas-observation-date">NASA observation date <input id="atlas-observation-date" type="date" value={observationDate} max={new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)} onChange={(event) => setObservationDate(event.target.value)} /></label> : <span>{imagery === "sentinel" ? "Historical satellite mosaic · 2016" : "Reference basemap · OpenStreetMap"}</span>}
+              <span className="atlas-coordinate-foot">{coordinatesLabel(center)}</span><a href={earthUrl} target="_blank" rel="noreferrer">Continue in Google Earth ↗</a>
             </div>
-            <label className="atlas-terrain-toggle"><input type="checkbox" checked={terrain} onChange={(event) => setTerrain(event.target.checked)} /><span>3D terrain</span></label>
-            <button type="button" className="atlas-location-button" onClick={locateMe}>Use my location</button>
-          </div>
-          <div className="atlas-observation-row">
-            {imagery === "nasa" ? <label htmlFor="atlas-observation-date">NASA observation date <input id="atlas-observation-date" type="date" value={observationDate} max={new Date(Date.now() - 86400000).toISOString().slice(0, 10)} onChange={(event) => setObservationDate(event.target.value)} /></label> : <span>{imagery === "sentinel" ? "Historical satellite mosaic · 2016" : "Reference basemap · OpenStreetMap / CARTO"}</span>}
-            <span className="atlas-coordinate-foot">{coordinatesLabel(center)}</span>
-            <a href={earthUrl} target="_blank" rel="noreferrer">Continue in Google Earth ↗</a>
-          </div>
-          {locationStatus && <p className="atlas-location-status" role="status">{locationStatus}</p>}
+            {locationStatus && <p className="atlas-location-status" role="status">{locationStatus}</p>}
+          </>}
         </div>
 
-        {!compact && <div className="atlas-source-strip" id="provenance">
-          <div><p className="atlas-eyebrow">ACTIVE LAYER / PROVENANCE</p><h3>{sourceDetails.title}</h3></div>
-          <dl>
-            <div><dt>DATE / VINTAGE</dt><dd>{sourceDetails.date}</dd></div>
-            <div><dt>SPATIAL DETAIL</dt><dd>{sourceDetails.resolution}</dd></div>
-            <div><dt>PROVIDER</dt><dd>{sourceDetails.provider}</dd></div>
-            <div><dt>COORDINATE REFERENCE</dt><dd>{sourceDetails.crs}</dd></div>
-            <div><dt>GEOGRAPHIC COVERAGE</dt><dd>{sourceDetails.coverage}</dd></div>
-            <div><dt>LICENCE / TERMS</dt><dd>{sourceDetails.licence}</dd></div>
-          </dl>
-          <p className="atlas-source-note">{sourceDetails.note} <a href={sourceDetails.href} target="_blank" rel="noreferrer">Source documentation ↗</a>{terrain && <span className="atlas-terrain-note">Terrain enabled: Mapterhorn aggregates open elevation sources. Approximately 30 m global coverage, with finer regional datasets where available; source dates and licences vary by contributing dataset. Tile grid: Web Mercator (EPSG:3857). <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Inspect source catalogue ↗</a></span>}</p>
-        </div>}
+        {!compact && <details className="atlas-source-disclosure" id="provenance">
+          <summary>Data source, date &amp; limitations <span>＋</span></summary>
+          <div className="atlas-source-strip"><div><p className="atlas-eyebrow">ACTIVE LAYER</p><h3>{sourceDetails.title}</h3></div><dl>
+            <div><dt>DATE / VINTAGE</dt><dd>{sourceDetails.date}</dd></div><div><dt>SPATIAL DETAIL</dt><dd>{sourceDetails.resolution}</dd></div><div><dt>PROVIDER</dt><dd>{sourceDetails.provider}</dd></div><div><dt>COORDINATE REFERENCE</dt><dd>{sourceDetails.crs}</dd></div><div><dt>GEOGRAPHIC COVERAGE</dt><dd>{sourceDetails.coverage}</dd></div><div><dt>LICENCE / TERMS</dt><dd>{sourceDetails.licence}</dd></div>
+          </dl><p className="atlas-source-note">{sourceDetails.note} <a href={sourceDetails.href} target="_blank" rel="noreferrer">Source documentation ↗</a></p></div>
+        </details>}
       </section>
 
-      {!compact && <section className="atlas-research">
-        <div className="atlas-research-heading"><p className="atlas-eyebrow">RESEARCH PRINCIPLES</p><h2>Maps are representations.<br/><em>Evidence is the responsibility.</em></h2></div>
-        <div className="atlas-research-list">
-          <article><span>01</span><h3>Place is not just a point.</h3><p>Geographic questions depend on extent, scale, coordinate reference systems and the relationships between locations.</p></article>
-          <article><span>02</span><h3>Imagery is not ground truth.</h3><p>A satellite mosaic, a daily composite, a terrain model and an administrative boundary answer different questions and carry different uncertainties.</p></article>
-          <article><span>03</span><h3>Missing data stays visible.</h3><p>Future research layers will be added only with traceable datasets, dates, coverage, licences and validation notes. Where evidence is absent, the map will show the gap—not invent a finding.</p></article>
-        </div>
-      </section>}
-
-      {!compact && <section className="atlas-future">
-        <div><p className="atlas-eyebrow">RESEARCH LAYERS / IN DEVELOPMENT</p><h2>Questions before <em>overlays.</em></h2></div>
-        <p>Settlement change, infrastructure access, environmental conditions, population distribution and community evidence are possible research themes—not live layers in this release. Each requires an identified dataset, defined geography, appropriate method and documented quality review before it belongs on the map.</p>
-      </section>}
-
-      {!compact && <footer className="atlas-footer">
-        <a className="atlas-wordmark" href="/">ZN<span> / </span></a>
-        <span>PLACE · INSTITUTIONS · EVIDENCE · TECHNOLOGY</span>
-        <a href="/#contact">Discuss international research collaboration ↗</a>
-      </footer>}
+      {!compact && <footer className="atlas-footer"><a className="atlas-wordmark" href="/">ZN<span> / </span></a><span>PLACE · EVIDENCE · INTERPRETATION</span><a href="/#contact">Research &amp; collaboration ↗</a></footer>}
     </AtlasRoot>
   );
 }
