@@ -8,10 +8,10 @@ The Living Atlas is a public, global geographic exploration interface. Its first
 
 | Layer | Provider / dataset | Date or vintage | Spatial detail / CRS | Licence and attribution | Coverage and limitations |
 |---|---|---|---|---|---|
-| Reference map | OpenFreeMap Liberty style; OpenStreetMap contributors | Continuously maintained; no single acquisition date | Vector tiles in Web Mercator (EPSG:3857); display scale depends on zoom | OpenStreetMap data under ODbL 1.0; retain visible OpenFreeMap and OSM attribution | General-purpose reference map. Not a cadastral survey or authoritative administrative-boundary source. |
+| Reference map | OpenStreetMap standard raster tiles; OpenStreetMap contributors | Continuously maintained; no single acquisition date | Vector tiles in Web Mercator (EPSG:3857); display scale depends on zoom | OpenStreetMap data under ODbL 1.0; retain visible OpenStreetMap attribution | General-purpose reference map. Not a cadastral survey or authoritative administrative-boundary source. |
 | Satellite mosaic | EOxCloudless / modified Copernicus Sentinel data, 2016 & 2017 | Historical cloudless mosaic, labelled 2016 vintage | Sentinel-2 source mosaic; the tile service does not expose a single verified effective ground resolution in this interface. Web tiles in EPSG:3857; display scale varies with zoom. | 2016 vintage CC BY 4.0. Required credit: “EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)” must remain visible with the imagery. | Historical mosaic, not a current scene or continuous video. It is a visual reference, not automatically suitable for quantitative analysis. |
 | Daily Earth observation | NASA GIBS / Terra MODIS Corrected Reflectance True Color | User-selectable date | 250 m product; GoogleMapsCompatible Level 9; EPSG:3857 | NASA-led mission data are generally CC0 unless a source-specific restriction is marked; retain NASA/GIBS attribution and verify any product-specific notice | Daily composite. Availability can lag or vary by date. Cloud, viewing geometry, processing and product resolution constrain interpretation. |
-| Terrain | Mapterhorn public terrain tiles, aggregating open elevation sources | Source dates vary by contributing dataset | Terrarium-encoded DEM tiles; approximately 30 m global with finer local sources where available | Source-specific licences are listed in Mapterhorn's attribution catalogue; map credits © Mapterhorn | Coverage and resolution vary geographically. The interface does not expose a surveyed elevation product or guarantee a uniform source/resolution across the globe. |
+| Terrain | Removed from the current release; the former public terrain endpoint returned HTTP 403 during verification | Source dates vary by contributing dataset | Terrarium-encoded DEM tiles; approximately 30 m global with finer local sources where available | Source-specific licences are listed in Mapterhorn's attribution catalogue; map credits © Mapterhorn | Coverage and resolution vary geographically. The interface does not expose a surveyed elevation product or guarantee a uniform source/resolution across the globe. |
 
 ## Interaction and privacy
 
@@ -43,22 +43,22 @@ MapLibre GL JS is the primary geographic engine for both globe and flat projecti
 
 ## Design rationale
 
-The interface uses an editorial cartographic publication language: a restrained typographic hierarchy, warm paper and dark green, open space, fine rules, technical annotations and source metadata adjacent to the map. Watched Earth informed the emphasis on place, time, imagery and uncertainty—not satellite tracking or surveillance. Refero's editorial examples informed typographic scale and disciplined metadata; 60FPS and Scrolltide informed the use of purposeful, short transitions rather than continuous scroll spectacle. The MapLibre globe and terrain examples provide the technical interaction model. The result is intentionally original and avoids copying reference layouts or effects.
+The interface uses an editorial cartographic publication language: warm paper, graphite, cobalt and coral, open space, fine rules, technical annotations and source metadata adjacent to the map. Watched Earth informed the emphasis on place, time, imagery and uncertainty—not satellite tracking or surveillance. Refero's editorial examples informed typographic scale and disciplined metadata; 60FPS and Scrolltide informed the use of purposeful, short transitions rather than continuous scroll spectacle. The MapLibre globe and terrain examples provide the technical interaction model. The result is intentionally original and avoids copying reference layouts or effects.
 
 ## Engineering
 
 - Map engine: MapLibre GL JS 5.6.2, loaded on demand from a public CDN.
-- Base style: OpenFreeMap Liberty.
+- Base style: OpenStreetMap standard raster tiles, with a tested HOT raster fallback.
 - Globe and flat views use MapLibre projection changes.
-- Terrain is a separate raster-DEM source; imagery and basemap layers are independent.
+- Terrain is not exposed in the current release; an unverified terrain endpoint was removed.
 - No paid map API, API key, visitor account, backend, database or automatic geolocation is required.
 - If a provider is unavailable, the interface should communicate the failure rather than fabricate a substitute layer.
 
 ## Reference documentation
 
-- MapLibre globe and raster/terrain examples: https://maplibre.org/maplibre-gl-js/docs/
+- MapLibre globe and raster examples: https://maplibre.org/maplibre-gl-js/docs/
 - NASA GIBS access documentation: https://nasa-gibs.github.io/gibs-api-docs/access-basics/
 - NASA science-data licensing: https://science.data.nasa.gov/about/license
 - EOxCloudless licensing and attribution: https://cloudless.eox.at/documentation/license
-- Mapterhorn data access and source attribution: https://mapterhorn.com/data-access/ and https://mapterhorn.com/attribution/
+
 - OpenStreetMap attribution: https://www.openstreetmap.org/copyright
