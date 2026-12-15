@@ -1,5 +1,6 @@
 import './globals.css';
 import './portfolio.css';
+import './visual-system.css';
 const url = 'https://zulqarnain-nadabo.vercel.app';
 const title = 'Zulqarnain Yusuf Nadabo | Geographer & Institutional Systems Architect';
 const description = 'Geographer and institutional systems architect working across spatial intelligence, institutional design, research and digital systems. Explore selected work and the Living Atlas.';

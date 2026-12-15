@@ -1,80 +1,67 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { work } from "@/lib/portfolio-work";
+import ProjectVisual from "@/components/ProjectVisual";
 
 export function generateStaticParams() {
-  return work.map(item => ({ slug: item.slug }));
+  return work.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const item = work.find(entry => entry.slug === slug);
+  const item = work.find((entry) => entry.slug === slug);
   if (!item) return { title: "Work not found" };
-  return {
-    title: item.title,
-    description: item.short,
-    openGraph: { title: item.title, description: item.short, type: "article" }
-  };
+  return { title: item.title, description: item.short, openGraph: { title: item.title, description: item.short, type: "article" } };
 }
 
 export default async function WorkDetail({ params }) {
   const { slug } = await params;
-  const item = work.find(entry => entry.slug === slug);
+  const item = work.find((entry) => entry.slug === slug);
   if (!item) notFound();
 
   return (
-    <div className="portfolio-site case-page">
-      <header className="case-header">
-        <div className="portfolio-container nav-inner">
-          <Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link>
-          <nav aria-label="Case study navigation">
-            <Link href="/atlas">Living Atlas</Link>
-            <Link href="/#work">Selected work</Link>
-            <Link href="/#practice">Approach</Link>
-            <Link className="nav-contact" href="/#contact">Contact ↗</Link>
-          </nav>
-          <details className="portfolio-mobile-menu">
-            <summary>Menu <span aria-hidden="true">+</span></summary>
-            <div className="portfolio-mobile-panel">
-              <Link href="/#work">Selected work</Link>
-              <Link href="/atlas">Living Atlas</Link>
-              <Link href="/#practice">Practice</Link>
-              <Link href="/#contact">Contact ↗</Link>
+    <div className="portfolio-v3 case-v3">
+      <header className="v3-header">
+        <Link className="v3-brand" href="/"><span>ZN</span><small>GEOGRAPHER / SYSTEMS ARCHITECT</small></Link>
+        <nav aria-label="Case study navigation"><Link href="/#work">All work</Link><Link href="/atlas">Living Atlas</Link><Link href="/#contact">Contact</Link></nav>
+      </header>
+      <main id="main">
+        <section className="case-v3-hero">
+          <div className="case-v3-copy">
+            <Link className="case-v3-back" href="/#work">← SELECTED WORK</Link>
+            <p className="v3-kicker">{item.number} / {item.category}</p>
+            <h1>{item.title}</h1>
+            <p className="case-v3-summary">{item.short}</p>
+            <div className="case-v3-status"><span>STAGE</span><strong>{item.status}</strong></div>
+          </div>
+          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / FIELD SYSTEM</span></div>
+        </section>
+        <section className="case-v3-contribution">
+          <span>MY CONTRIBUTION</span><strong>{item.role}</strong>
+        </section>
+        <section className="case-v3-flow" aria-label="Project workflow">
+          <p className="v3-kicker">SYSTEM / PROCESS</p>
+          <div>{item.diagram.map((step,index)=><div key={step}><small>0{index+1}</small><strong>{step}</strong></div>)}</div>
+        </section>
+        <section className="case-v3-details">
+          <details>
+            <summary>Project notes <span>＋</span></summary>
+            <div className="case-v3-notes">
+              <div className="case-v3-thesis"><span>DESIGN QUESTION</span><p>{item.thesis}</p></div>
+              {item.sections.map((section,index)=><article key={section.heading}><span>0{index+1}</span><div><h2>{section.heading}</h2>{section.body&&<p>{section.body}</p>}{section.bullets&&<ul>{section.bullets.map(line=><li key={line}>{line}</li>)}</ul>}</div></article>)}
             </div>
           </details>
-        </div>
-      </header>
-      <main id="main" className="case-article portfolio-container">
-        <Link className="case-back" href="/#work">← Back to selected work</Link>
-        <p className="eyebrow case-category">{item.category} <span>·</span> {item.number}</p>
-        <h1>{item.title}</h1>
-        <p className="case-lede">{item.thesis}</p>
-        <div className="case-meta">
-          <div><span>PROJECT STATUS</span><strong>{item.status}</strong></div>
-          <div><span>MY CONTRIBUTION</span><strong>{item.role}</strong></div>
-        </div>
-        <div className="case-diagram">
-          <div className="case-diagram-line" />
-          {item.diagram.map((step,index) => <div className="case-diagram-step" key={step}><span>{String(index+1).padStart(2,"0")}</span><strong>{step}</strong></div>)}
-        </div>
-        <div className="case-content">
-          {item.sections.map((section,index) => (
-            <section className="case-section" key={section.heading}>
-              <span className="case-section-index">{String(index+1).padStart(2,"0")}</span>
-              <div><h2>{section.heading}</h2>{section.body && <p>{section.body}</p>}{section.bullets && <ul>{section.bullets.map(line=><li key={line}>{line}</li>)}</ul>}</div>
-            </section>
-          ))}
-          <section className="case-section case-limits">
-            <span className="case-section-index">!</span>
-            <div><h2>Evidence &amp; limits</h2><ul>{item.limits.map(line=><li key={line}>{line}</li>)}</ul></div>
-          </section>
-        </div>
-        <div className="case-references">
-          <div><p className="eyebrow">PROJECT REFERENCES</p><h2>Explore the work</h2></div>
-          <div className="case-reference-links">{item.links.map(link=><a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label} <span>↗</span></a>)}</div>
-        </div>
+          <details>
+            <summary>Evidence &amp; limitations <span>＋</span></summary>
+            <ul className="case-v3-limits">{item.limits.map(line=><li key={line}>{line}</li>)}</ul>
+          </details>
+        </section>
+        <section className="case-v3-references">
+          <div><p className="v3-kicker">REFERENCES / LIVE WORK</p><h2>Go to the source.</h2></div>
+          <div>{item.links.map((link)=><a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label}<span>↗</span></a>)}</div>
+        </section>
       </main>
-      <footer className="portfolio-footer"><div className="portfolio-container footer-inner"><Link className="portfolio-wordmark" href="/">ZN<span> / </span></Link><p>Zulqarnain Yusuf Nadabo · Geographer &amp; Institutional Systems Architect</p><Link href="/#work">More work ↑</Link></div></footer>
+      <footer className="v3-footer"><Link className="v3-brand" href="/"><span>ZN</span><small>ZULQARNAIN YUSUF NADABO</small></Link><span>GEOGRAPHER · INSTITUTIONAL SYSTEMS ARCHITECT</span><Link href="/#work">BACK TO WORK ↑</Link></footer>
     </div>
   );
 }
