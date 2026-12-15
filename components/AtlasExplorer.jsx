@@ -381,7 +381,7 @@ export default function AtlasExplorer({ compact = false }) {
   return (
     <AtlasRoot className={`living-atlas${compact ? " atlas-embedded" : ""}`} id={compact ? "atlas-preview" : "main"}>
       {!compact && <header className="atlas-header">
-        <a className="atlas-wordmark" href="/" aria-label="Zulqarnain Yusuf Nadabo home">ZN<span> / </span></a>
+        <a className="atlas-wordmark" href="/">ZN<span> / </span></a>
         <nav aria-label="Atlas navigation"><a href="/#work">Selected work</a><a href="#provenance">Data sources</a><a href="/#contact">Contact</a></nav>
       </header>}
 
