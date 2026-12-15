@@ -301,3 +301,12 @@
 .living-atlas:not(.atlas-embedded) .atlas-source-note,
 .living-atlas:not(.atlas-embedded) .atlas-footer { color:#59625f; }
 .maplibregl-ctrl-attrib a { text-decoration:underline !important; text-underline-offset:2px; }
+
+
+/* Embedded Atlas palette alignment: graphite, cobalt and coral. */
+.living-atlas { --atlas-gold:#f05a36; }
+.atlas-embedded .atlas-section-heading .atlas-eyebrow { color:#c0ccff; }
+.atlas-embedded .atlas-segmented button.active { background:#315bff; color:#fff; }
+.atlas-embedded .atlas-place-search button { border-color:#315bff; background:#315bff; color:#fff; }
+.atlas-embedded .atlas-place-search button:hover { background:#2345c8; border-color:#2345c8; }
+.atlas-embedded .atlas-map-error button:focus-visible { outline-color:#f05a36; }
