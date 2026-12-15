@@ -42,8 +42,8 @@ function ProjectCard({ project }) {
   const item = work.find((entry) => entry.slug === project.slug);
   return (
     <article className={`v3-project v3-project--${project.slug}`}>
-      <Link href={`/work/${project.slug}`} className="v3-project-art" aria-label={`Open ${project.title} case study`}>
-        <ProjectVisual slug={project.slug} />
+      <Link href={`/work/${project.slug}`} className="v3-project-art">
+        <span className="sr-only">Open {project.title} case study</span><ProjectVisual slug={project.slug} />
         <span className="v3-project-open" aria-hidden="true">↗</span>
       </Link>
       <div className="v3-project-meta"><span>{project.number} / {project.category}</span><span>{project.stage}</span></div>
@@ -58,7 +58,7 @@ export default function PortfolioHome() {
   return (
     <div className="portfolio-v3" id="top">
       <header className="v3-header">
-        <Link className="v3-brand" href="/" aria-label="Zulqarnain Yusuf Nadabo home"><span>ZN</span><small>GEOGRAPHER / SYSTEMS ARCHITECT</small></Link>
+        <Link className="v3-brand" href="/"><span>ZN</span><small>GEOGRAPHER / SYSTEMS ARCHITECT</small></Link>
         <nav aria-label="Main navigation"><a href="#work">Work</a><Link href="/atlas">Living Atlas</Link><a href="#about">Practice</a><a href="#contact">Contact</a></nav>
       </header>
 
