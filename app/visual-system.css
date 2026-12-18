@@ -55,7 +55,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 .v3-project:nth-child(6) { grid-column:span 7; }
 .v3-project-art { position:relative; display:block; aspect-ratio:1.68; overflow:hidden; background:#e7e5dc; border:1px solid #d2d2c8; }
 .v3-project-art svg { display:block; width:100%; height:100%; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-.v3-project-art:hover svg { transform:scale(1.025); }
+
 .v3-project--iseyc .v3-project-art { background:#e7e5dc; }
 .v3-project--civic-intelligence .v3-project-art { background:#222a2e; }
 .v3-project--hubil .v3-project-art { background:#d8d4c9; }
@@ -64,7 +64,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 .v3-project--sigma-geo .v3-project-art { background:#e6e2d7; }
 .v3-project--civic-intelligence svg text,.v3-project--living-atlas svg text { fill:#f2f0e8; }
 .v3-project-open { position:absolute; right:14px; top:14px; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--v3-paper); color:var(--v3-ink); font-size:1rem; transition:background .2s,color .2s; }
-.v3-project-art:hover .v3-project-open { background:var(--v3-coral); color:white; }
+
 .v3-project-meta { display:flex; justify-content:space-between; gap:14px; margin-top:17px; color:var(--v3-muted); font:600 .55rem ui-monospace,monospace; letter-spacing:.09em; }
 .v3-project-meta span:last-child { text-align:right; color:var(--v3-blue); }
 .v3-project h3 { margin:12px 0 7px; font:500 clamp(1.55rem,2.3vw,2.25rem)/1.05 var(--font-serif),Georgia,serif; letter-spacing:-.035em; }
@@ -137,7 +137,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
  .v3-footer>a:last-child { margin-left:auto; }
 }
 @media(prefers-reduced-motion:reduce) {
- .v3-project-art svg,.v3-project-open { transition:none !important; }
+ .v3-project-art svg,.v3-project-screenshot,.v3-project-open { transition:none !important; transform:none !important; }
 }
 
 /* Case studies: editorial hierarchy with the system diagram doing the explaining. */
@@ -241,7 +241,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 .v3-featured-grid .v3-project { grid-column:auto; }
 .v3-featured-grid .v3-project-art { aspect-ratio:1.43; background:#ece8df; }
 .v3-project-screenshot { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
-.v3-project-art:hover .v3-project-screenshot { transform:scale(1.025); }
+
 .v3-project--blush .v3-project-art { background:#f7eff1; }
 .v3-project--summit .v3-project-art { background:#f3e8dc; }
 .v3-project--from-girlhood-to-greatness .v3-project-art { background:#fbf0f3; }
@@ -272,4 +272,14 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
   .case-v3-gallery-heading { font-size:.5rem; }
   .case-v3-gallery-grid { grid-template-columns:minmax(0,1fr) 112px; gap:12px; }
   .case-v3-gallery-mobile img { width:100%; max-height:340px; }
+}
+
+/* Motion is a small response to interaction, never a substitute for the work. */
+@media (hover:hover) and (pointer:fine) {
+  .v3-project-art svg,.v3-project-screenshot { transition:transform .24s cubic-bezier(.2,.7,.2,1); }
+  .v3-project-art:hover svg,.v3-project-art:hover .v3-project-screenshot { transform:scale(1.015); }
+  .v3-project-art:hover .v3-project-open { background:var(--v3-coral); color:white; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .v3-project-art svg,.v3-project-screenshot,.v3-project-open { transition:none !important; transform:none !important; }
 }
