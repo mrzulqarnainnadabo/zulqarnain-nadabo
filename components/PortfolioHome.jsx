@@ -4,13 +4,15 @@ import AtlasExplorer from "@/components/AtlasExplorer";
 import ProjectVisual from "@/components/ProjectVisual";
 
 const projects = [
-  { slug: "iseyc", number: "01", category: "INSTITUTIONAL DESIGN", title: "ISEYC", summary: "An institutional operating model built around clear roles, programmes and shared evidence.", stage: "IN DEVELOPMENT" },
-  { slug: "civic-intelligence", number: "02", category: "PUBLIC INTELLIGENCE", title: "Civic Intelligence", summary: "A traceable route from community reports to public evidence and institutional response.", stage: "PUBLIC PILOTS" },
-  { slug: "hubil", number: "03", category: "BUSINESS SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-first system for understanding client needs and structuring delivery.", stage: "IMPLEMENTATION" },
-  { slug: "mmb-class", number: "04", category: "EDUCATION TECHNOLOGY", title: "MMB Learning Portal", summary: "A controlled journey from registration and screening to class operations.", stage: "SCREENING READY" },
-  { slug: "from-girlhood-to-greatness", number: "05", category: "DIGITAL EXPERIENCE", title: "From Girlhood to Greatness", summary: "A guided reflection journey that carries an event into participant learning and follow-up.", stage: "LIVE EXPERIENCE" },
-  { slug: "living-atlas", number: "06", category: "SPATIAL RESEARCH", title: "Living Atlas", summary: "A map-led research prototype for exploring place, scale and source provenance.", stage: "RESEARCH PROTOTYPE" },
-  { slug: "sigma-geo", number: "07", category: "AI EVALUATION", title: "SIGMA—GEO", summary: "A proposed method for testing geographic reasoning and evidence fit in AI.", stage: "RESEARCH SCAFFOLD" },
+  { slug: "blush", number: "01", category: "FASHION / DIGITAL COMMERCE", title: "Blush by Lamims", summary: "An editorial storefront built around campaign storytelling and collection discovery.", stage: "CAMPAIGN PREVIEW" },
+  { slug: "summit", number: "02", category: "STOREFRONT / E-COMMERCE", title: "The Summit Collections", summary: "A premium modest-fashion storefront shaped around product presentation and mobile browsing.", stage: "FOUNDER REVIEW PREVIEW" },
+  { slug: "from-girlhood-to-greatness", number: "03", category: "DIGITAL EXPERIENCE", title: "From Girlhood to Greatness", summary: "A guided reflection experience that carries an event into participant learning and follow-up.", stage: "LIVE EXPERIENCE" },
+  { slug: "iseyc", number: "04", category: "INSTITUTIONAL DESIGN", title: "ISEYC", summary: "An institutional operating model built around clear roles, programmes and shared evidence.", stage: "IN DEVELOPMENT" },
+  { slug: "civic-intelligence", number: "05", category: "PUBLIC INTELLIGENCE", title: "Civic Intelligence", summary: "A traceable route from community reports to public evidence and institutional response.", stage: "PUBLIC PILOTS" },
+  { slug: "hubil", number: "06", category: "BUSINESS SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-first system for understanding client needs and structuring delivery.", stage: "IMPLEMENTATION" },
+  { slug: "mmb-class", number: "07", category: "EDUCATION TECHNOLOGY", title: "MMB Learning Portal", summary: "A controlled journey from registration and screening to class operations.", stage: "SCREENING READY" },
+  { slug: "living-atlas", number: "08", category: "SPATIAL RESEARCH", title: "Living Atlas", summary: "A map-led research prototype for exploring place, scale and source provenance.", stage: "RESEARCH PROTOTYPE" },
+  { slug: "sigma-geo", number: "09", category: "AI EVALUATION", title: "SIGMA—GEO", summary: "A proposed method for testing geographic reasoning and evidence fit in AI.", stage: "RESEARCH SCAFFOLD" },
 ];
 
 function FieldGraphic() {
@@ -81,8 +83,10 @@ export default function PortfolioHome() {
         </section>
 
         <section className="v3-work" id="work" aria-labelledby="v3-work-title">
-          <div className="v3-section-head"><div><p className="v3-kicker">02 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">07 SYSTEMS / STUDIES</span></div>
-          <div className="v3-project-grid">{projects.map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <div className="v3-section-head"><div><p className="v3-kicker">02 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">09 SELECTED PROJECTS</span></div>
+          <div className="v3-featured-grid">{projects.slice(0,3).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <div className="v3-supporting-head"><span>MORE SYSTEMS &amp; RESEARCH</span><span>04 — 09</span></div>
+          <div className="v3-supporting-grid">{projects.slice(3).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
         </section>
 
         <section className="v3-practice" id="about" aria-label="Practice areas">
