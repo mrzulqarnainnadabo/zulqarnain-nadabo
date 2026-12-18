@@ -283,3 +283,6 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 @media (prefers-reduced-motion:reduce) {
   .v3-project-art svg,.v3-project-screenshot,.v3-project-open { transition:none !important; transform:none !important; }
 }
+
+.case-v3-gallery-detail { grid-column:1 / -1; margin-top:4px !important; }
+.case-v3-gallery-detail img { display:block; width:100%; height:auto; max-height:560px; object-fit:cover; object-position:top; border:1px solid var(--v3-rule); background:#f1eee7; }
