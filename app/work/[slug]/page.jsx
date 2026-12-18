@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { work } from "@/lib/portfolio-work";
 import ProjectVisual from "@/components/ProjectVisual";
@@ -44,11 +45,11 @@ export default async function WorkDetail({ params }) {
             <div className="case-v3-gallery-heading"><span>REAL PRODUCT CAPTURES</span><span>DESKTOP / MOBILE</span></div>
             <div className="case-v3-gallery-grid">
               <figure className="case-v3-gallery-desktop">
-                <img src={`/work/${item.slug}-desktop.webp`} alt={`Desktop view of ${item.title}.`} loading="lazy" decoding="async" />
+                <Image src={`/work/${item.slug}-desktop.webp`} alt={`Desktop view of ${item.title}.`} width={1000} height={694} sizes="(max-width: 640px) 70vw, 75vw" loading="lazy" />
                 <figcaption>Desktop experience</figcaption>
               </figure>
               <figure className="case-v3-gallery-mobile">
-                <img src={`/work/${item.slug}-mobile.webp`} alt={`Mobile view of ${item.title}.`} loading="lazy" decoding="async" />
+                <Image src={`/work/${item.slug}-mobile.webp`} alt={`Mobile view of ${item.title}.`} width={351} height={760} sizes="(max-width: 640px) 28vw, 210px" loading="lazy" />
                 <figcaption>Mobile experience</figcaption>
               </figure>
             </div>
