@@ -19,6 +19,11 @@ export default async function WorkDetail({ params }) {
   const { slug } = await params;
   const item = work.find((entry) => entry.slug === slug);
   if (!item) notFound();
+  const detailCapture = item.slug === "blush"
+    ? { alt: "Blush by Lamims seasonal collection grid with real campaign looks.", caption: "Collection detail" }
+    : item.slug === "summit"
+      ? { alt: "The Summit Collections catalogue grid with product imagery and review states.", caption: "Catalogue detail" }
+      : { alt: "The Reflection Room guided participant form, showing one reflection question at a time.", caption: "Guided reflection step" };
 
   return (
     <div className="portfolio-v3 case-v3">
@@ -42,7 +47,7 @@ export default async function WorkDetail({ params }) {
         </section>
         {["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) && (
           <section className="case-v3-gallery" aria-label="Responsive product screenshots">
-            <div className="case-v3-gallery-heading"><span>REAL PRODUCT CAPTURES</span><span>DESKTOP / MOBILE</span></div>
+            <div className="case-v3-gallery-heading"><span>REAL INTERFACE CAPTURES</span><span>DESKTOP / MOBILE</span></div>
             <div className="case-v3-gallery-grid">
               <figure className="case-v3-gallery-desktop">
                 <Image src={`/work/${item.slug}-desktop.webp`} alt={`Desktop view of ${item.title}.`} width={1000} height={694} sizes="(max-width: 640px) 70vw, 75vw" loading="lazy" unoptimized />
@@ -53,8 +58,8 @@ export default async function WorkDetail({ params }) {
                 <figcaption>Mobile experience</figcaption>
               </figure>
               <figure className="case-v3-gallery-detail">
-                <Image src={`/work/${item.slug}-detail.webp`} alt={`A closer view of the collection or guided interaction in ${item.title}.`} width={1000} height={625} sizes="(max-width: 640px) 100vw, 90vw" loading="lazy" unoptimized />
-                <figcaption>Product / interaction detail</figcaption>
+                <Image src={`/work/${item.slug}-detail.webp`} alt={detailCapture.alt} width={1000} height={625} sizes="(max-width: 640px) 100vw, 90vw" loading="lazy" unoptimized />
+                <figcaption>{detailCapture.caption}</figcaption>
               </figure>
             </div>
           </section>
