@@ -77,16 +77,16 @@ export default function PortfolioHome() {
           <div className="v3-hero-bottom"><span>01 — GEOGRAPHY</span><span>02 — INSTITUTIONAL ARCHITECTURE</span><span>03 — DIGITAL SYSTEMS</span><span>04 — RESEARCH & STRATEGY</span></div>
         </section>
 
-        <section className="v3-atlas" aria-labelledby="v3-atlas-title">
-          <div className="v3-section-head v3-section-head--light"><div><p className="v3-kicker">01 / SPATIAL INTELLIGENCE</p><h2 id="v3-atlas-title">The world, <em>in context.</em></h2></div><Link href="/atlas">Open Living Atlas <span>↗</span></Link></div>
-          <AtlasExplorer compact />
-        </section>
-
         <section className="v3-work" id="work" aria-labelledby="v3-work-title">
-          <div className="v3-section-head"><div><p className="v3-kicker">02 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">09 SELECTED PROJECTS</span></div>
+          <div className="v3-section-head"><div><p className="v3-kicker">01 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">09 SELECTED PROJECTS</span></div>
           <div className="v3-featured-grid">{projects.slice(0,3).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
           <div className="v3-supporting-head"><span>MORE SYSTEMS &amp; RESEARCH</span><span>04 — 09</span></div>
           <div className="v3-supporting-grid">{projects.slice(3).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+        </section>
+
+        <section className="v3-atlas" aria-labelledby="v3-atlas-title">
+          <div className="v3-section-head v3-section-head--light"><div><p className="v3-kicker">02 / SPATIAL INTELLIGENCE</p><h2 id="v3-atlas-title">The world, <em>in context.</em></h2></div><Link href="/atlas">Open Living Atlas <span>↗</span></Link></div>
+          <AtlasExplorer compact />
         </section>
 
         <section className="v3-practice" id="about" aria-label="Practice areas">
