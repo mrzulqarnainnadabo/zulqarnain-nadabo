@@ -34,11 +34,26 @@ export default async function WorkDetail({ params }) {
             <p className="case-v3-summary">{item.short}</p>
             <div className="case-v3-status"><span>STAGE</span><strong>{item.status}</strong></div>
           </div>
-          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / FIELD SYSTEM</span></div>
+          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / {["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) ? "LIVE PREVIEW" : "FIELD SYSTEM"}</span></div>
         </section>
         <section className="case-v3-contribution">
           <span>MY CONTRIBUTION</span><strong>{item.role}</strong>
         </section>
+        {["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) && (
+          <section className="case-v3-gallery" aria-label="Responsive product screenshots">
+            <div className="case-v3-gallery-heading"><span>REAL PRODUCT CAPTURES</span><span>DESKTOP / MOBILE</span></div>
+            <div className="case-v3-gallery-grid">
+              <figure className="case-v3-gallery-desktop">
+                <img src={`/work/${item.slug}-desktop.webp`} alt={`Desktop view of ${item.title}.`} loading="lazy" decoding="async" />
+                <figcaption>Desktop experience</figcaption>
+              </figure>
+              <figure className="case-v3-gallery-mobile">
+                <img src={`/work/${item.slug}-mobile.webp`} alt={`Mobile view of ${item.title}.`} loading="lazy" decoding="async" />
+                <figcaption>Mobile experience</figcaption>
+              </figure>
+            </div>
+          </section>
+        )}
         <section className="case-v3-flow" aria-label="Project workflow">
           <p className="v3-kicker">SYSTEM / PROCESS</p>
           <div>{item.diagram.map((step,index)=><div key={step}><small>0{index+1}</small><strong>{step}</strong></div>)}</div>
