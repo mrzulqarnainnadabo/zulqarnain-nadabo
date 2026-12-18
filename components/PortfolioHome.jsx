@@ -8,8 +8,9 @@ const projects = [
   { slug: "civic-intelligence", number: "02", category: "PUBLIC INTELLIGENCE", title: "Civic Intelligence", summary: "A traceable route from community reports to public evidence and institutional response.", stage: "PUBLIC PILOTS" },
   { slug: "hubil", number: "03", category: "BUSINESS SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-first system for understanding client needs and structuring delivery.", stage: "IMPLEMENTATION" },
   { slug: "mmb-class", number: "04", category: "EDUCATION TECHNOLOGY", title: "MMB Learning Portal", summary: "A controlled journey from registration and screening to class operations.", stage: "SCREENING READY" },
-  { slug: "living-atlas", number: "05", category: "SPATIAL RESEARCH", title: "Living Atlas", summary: "A map-led research prototype for exploring place, scale and source provenance.", stage: "RESEARCH PROTOTYPE" },
-  { slug: "sigma-geo", number: "06", category: "AI EVALUATION", title: "SIGMA—GEO", summary: "A proposed method for testing geographic reasoning and evidence fit in AI.", stage: "RESEARCH SCAFFOLD" },
+  { slug: "from-girlhood-to-greatness", number: "05", category: "DIGITAL EXPERIENCE", title: "From Girlhood to Greatness", summary: "A guided reflection journey that carries an event into participant learning and follow-up.", stage: "LIVE EXPERIENCE" },
+  { slug: "living-atlas", number: "06", category: "SPATIAL RESEARCH", title: "Living Atlas", summary: "A map-led research prototype for exploring place, scale and source provenance.", stage: "RESEARCH PROTOTYPE" },
+  { slug: "sigma-geo", number: "07", category: "AI EVALUATION", title: "SIGMA—GEO", summary: "A proposed method for testing geographic reasoning and evidence fit in AI.", stage: "RESEARCH SCAFFOLD" },
 ];
 
 function FieldGraphic() {
@@ -80,7 +81,7 @@ export default function PortfolioHome() {
         </section>
 
         <section className="v3-work" id="work" aria-labelledby="v3-work-title">
-          <div className="v3-section-head"><div><p className="v3-kicker">02 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">06 SYSTEMS / STUDIES</span></div>
+          <div className="v3-section-head"><div><p className="v3-kicker">02 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">07 SYSTEMS / STUDIES</span></div>
           <div className="v3-project-grid">{projects.map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
         </section>
 
