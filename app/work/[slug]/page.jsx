@@ -52,6 +52,10 @@ export default async function WorkDetail({ params }) {
                 <Image src={`/work/${item.slug}-mobile.webp`} alt={`Mobile view of ${item.title}.`} width={351} height={760} sizes="(max-width: 640px) 28vw, 210px" loading="lazy" />
                 <figcaption>Mobile experience</figcaption>
               </figure>
+              <figure className="case-v3-gallery-detail">
+                <Image src={`/work/${item.slug}-detail.webp`} alt={`A closer view of the collection or guided interaction in ${item.title}.`} width={1000} height={625} sizes="(max-width: 640px) 100vw, 90vw" loading="lazy" unoptimized />
+                <figcaption>Product / interaction detail</figcaption>
+              </figure>
             </div>
           </section>
         )}
