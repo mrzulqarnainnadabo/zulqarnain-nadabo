@@ -286,3 +286,10 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 
 .case-v3-gallery-detail { grid-column:1 / -1; margin-top:4px !important; }
 .case-v3-gallery-detail img { display:block; width:100%; height:auto; max-height:560px; object-fit:cover; object-position:top; border:1px solid var(--v3-rule); background:#f1eee7; }
+
+/* Mobile first impression: remove decorative map chrome so real work arrives sooner. */
+@media(max-width:640px) {
+  .v3-hero { gap:18px; padding:40px 18px 18px; }
+  .v3-hero-art,.v3-hero-bottom { display:none; }
+  .v3-work { padding-top:40px; }
+}
