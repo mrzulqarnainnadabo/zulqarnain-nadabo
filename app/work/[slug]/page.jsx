@@ -45,7 +45,7 @@ export default async function WorkDetail({ params }) {
             <div className="case-v3-gallery-heading"><span>REAL PRODUCT CAPTURES</span><span>DESKTOP / MOBILE</span></div>
             <div className="case-v3-gallery-grid">
               <figure className="case-v3-gallery-desktop">
-                <Image src={`/work/${item.slug}-desktop.webp`} alt={`Desktop view of ${item.title}.`} width={1000} height={694} sizes="(max-width: 640px) 70vw, 75vw" loading="lazy" />
+                <Image src={`/work/${item.slug}-desktop.webp`} alt={`Desktop view of ${item.title}.`} width={1000} height={694} sizes="(max-width: 640px) 70vw, 75vw" loading="lazy" unoptimized />
                 <figcaption>Desktop experience</figcaption>
               </figure>
               <figure className="case-v3-gallery-mobile">
