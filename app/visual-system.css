@@ -45,7 +45,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
 .v3-section-head--light h2 em { color:#7f9cff; }
 .v3-section-head>a { color:#e8e7df; font-size:.76rem; padding-bottom:7px; white-space:nowrap; }
 .v3-section-head>a span { color:#ff8b69; }
-.v3-work { padding:clamp(70px,8vw,120px) clamp(22px,5vw,76px) clamp(76px,9vw,130px); }
+.v3-work { padding:clamp(42px,5vw,68px) clamp(22px,5vw,76px) clamp(76px,9vw,130px); }
 .v3-count { color:var(--v3-muted); font:600 .6rem ui-monospace,monospace; letter-spacing:.12em; padding-bottom:9px; }
 .v3-project-grid { max-width:1448px; margin:auto; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:54px 26px; }
 .v3-project { min-width:0; grid-column:span 6; }
