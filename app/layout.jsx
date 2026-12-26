@@ -2,8 +2,8 @@ import './globals.css';
 import './portfolio.css';
 import './visual-system.css';
 const url = 'https://zulqarnain-nadabo.vercel.app';
-const title = 'Zulqarnain Yusuf Nadabo | Geographer & Institutional Systems Architect';
-const description = 'Geographer and institutional systems architect working across spatial intelligence, institutional design, research and digital systems. Explore selected work and the Living Atlas.';
+const title = 'Zulqarnain Yusuf Nadabo | GIS, Geography & Sustainability';
+const description = 'Geography and sustainability practitioner building GIS workflows, spatial intelligence tools and evidence-led research systems. Explore geospatial work, the Living Atlas and SIGMA-GEO.';
 const personId = `${url}/#person`;
 
 const structuredData = {
@@ -14,8 +14,8 @@ const structuredData = {
       '@id': personId,
       name: 'Zulqarnain Yusuf Nadabo',
       url: url,
-      jobTitle: 'Geographer and Institutional Systems Architect',
-      description: 'Geographer and institutional systems architect working across place, institutions, evidence and technology.',
+      jobTitle: 'Geography and Sustainability Researcher',
+      description: 'Geography and sustainability practitioner working across GIS, spatial analysis, geospatial evidence and research systems.',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NG',
@@ -26,9 +26,14 @@ const structuredData = {
         'https://x.com/nain_nadabo',
       ],
       knowsAbout: [
+        'Geographic information systems',
+        'Geospatial data preparation',
+        'Cartography',
+        'Sustainability studies',
+        'Environmental research',
+        'Spatial evidence integrity',
         'Institutional architecture',
-        'Systems architecture',
-        'Institutional design',
+        'Systems design',
         'Spatial intelligence',
         'Geospatial research',
         'Geographic information systems',
