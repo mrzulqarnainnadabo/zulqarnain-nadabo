@@ -1,15 +1,15 @@
 # Zulqarnain Yusuf Nadabo — Professional Platform
 
-A personal portfolio presenting work across geography, spatial intelligence, institutional architecture, research and digital systems.
+A personal portfolio positioning Zulqarnain Yusuf Nadabo around geography, GIS, sustainability and spatial intelligence, with institutional and digital-systems work as supporting evidence.
 
 This is a professional profile, not an ISEYC or Hubil corporate website. Case studies distinguish completed interface work, active development, pilots and research proposals. Private institutional workspaces, staff records and credentials are not published.
 
 ## Public experience
 
-- **Homepage** — professional positioning, selected case studies, practice areas and contact links.
+- **Homepage** — GIS- and sustainability-first positioning, spatial case studies, methods, role targets and contact links.
 - **Living Atlas** — `/atlas`; a MapLibre-based global map with globe and flat projections, curated places, deliberate place search, coordinates, scale and independently labelled imagery layers.
-- **Case studies** — `/work/[slug]`; ISEYC institutional architecture, civic intelligence, Hubil FirstLine, MMB Class, Living Atlas and SIGMA-GEO.
-- **Research integrity** — concepts and prototypes are labelled by their actual maturity. SIGMA-GEO is a research scaffold, not a completed or validated benchmark.
+- **Case studies** — `/work/[slug]`; GIS workflow capability profile, Living Atlas, SIGMA-GEO evaluation, civic intelligence, ISEYC, Hubil FirstLine, MMB Class and selected digital-product work.
+- **Research integrity** — concepts and prototypes are labelled by their actual maturity. SIGMA-GEO's companion `Sigma-Geo-Eval` repository contains a 12-case synthetic prototype and deterministic tests; no external AI model results or validated benchmark claims are published.
 
 ## Technology and map sources
 
@@ -42,6 +42,7 @@ npm run build
 - `docs/DESIGN-SYSTEM.md` — visual and interaction standards.
 - `docs/LIVING-ATLAS-DATA-PROVENANCE.md` — map-source register and limitations.
 - `docs/CLAIMS-TO-VERIFY.md` — editorial control for claims requiring documentary evidence.
+- `docs/CAREER-POSITIONING.md` — target roles, evidence requirements and a 90-day portfolio completion plan.
 
 ## Geographic integrity
 
