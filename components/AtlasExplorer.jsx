@@ -121,6 +121,7 @@ export default function AtlasExplorer({ compact = false }) {
   useEffect(() => {
     let disposed = false;
     let map;
+    let intersectionObserver;
     let resizeObserver;
     let resizeHandler;
     let styleLoaded = false;
@@ -295,9 +296,22 @@ export default function AtlasExplorer({ compact = false }) {
         }
       }
     }
-    initialise();
+    // Load MapLibre only as the map approaches the viewport. This keeps the homepage
+    // and case-study content responsive before the heavier interactive map is needed.
+    if (typeof IntersectionObserver !== "undefined" && mapNode.current) {
+      intersectionObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          intersectionObserver?.disconnect();
+          initialise();
+        }
+      }, { rootMargin: "240px 0px" });
+      intersectionObserver.observe(mapNode.current);
+    } else {
+      initialise();
+    }
     return () => {
       disposed = true;
+      intersectionObserver?.disconnect();
       if (styleTimeout) window.clearTimeout(styleTimeout);
       if (tileTimeout) window.clearTimeout(tileTimeout);
       resizeObserver?.disconnect();
