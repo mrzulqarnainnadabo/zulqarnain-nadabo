@@ -15,7 +15,7 @@ const structuredData = {
       name: 'Zulqarnain Yusuf Nadabo',
       url: url,
       jobTitle: 'Institutional Architect',
-      description: 'Institutional architect working across governance design, research and strategy, operating models and digital systems.',
+      description: 'Institutional architect and geographer serving as National President of ISEYC and Managing Director of Hubil Group. His work connects governance, research and strategy, spatial evidence and digital systems to practical institutional design.',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NG',
