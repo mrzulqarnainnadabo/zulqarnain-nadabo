@@ -40,7 +40,7 @@ export default async function WorkDetail({ params }) {
             <p className="case-v3-summary">{item.short}</p>
             <div className="case-v3-status"><span>STAGE</span><strong>{item.status}</strong></div>
           </div>
-          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / {["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) ? "LIVE PREVIEW" : "FIELD SYSTEM"}</span></div>
+          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / {item.slug === "geospatial-workflows" ? "CAPABILITY PROFILE" : ["living-atlas", "sigma-geo"].includes(item.slug) ? "RESEARCH PROTOTYPE" : ["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) ? "LIVE PREVIEW" : "SYSTEM CASE STUDY"}</span></div>
         </section>
         <section className="case-v3-contribution">
           <span>MY CONTRIBUTION</span><strong>{item.role}</strong>
