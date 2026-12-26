@@ -12,6 +12,14 @@ This checklist is an editorial control for the personal website and any future p
 - [ ] Resolve the Geology/geoscience reference before publishing it.
 - [ ] Obtain certificates or verifiable credential links before listing Anthropic/GivingTuesday or DataCamp certifications.
 
+## GIS, sustainability and research evidence
+- [ ] Confirm the exact NITR training programme, dates and certificate wording before listing it as a credential.
+- [ ] Collect original GIS project files, map layouts, source datasets and any field records that may be shown publicly.
+- [ ] Verify the exact software and methods personally used; distinguish training exposure from independent proficiency.
+- [ ] Confirm the KASU research title, abstract, methods and permission to publish a summary or map.
+- [ ] For every spatial output, verify source, date, scale/resolution, coordinate reference, licence, processing steps and quality checks.
+- [ ] Keep the GIS workflow capability profile labelled as a skills profile until inspectable project outputs are attached.
+
 ## Institutional and enterprise claims
 - [ ] Confirm which Hubil sectors are current and approved for public representation.
 - [ ] Confirm evidence and permission for named partnerships, summit participation, ambassador appointments or client engagements.
