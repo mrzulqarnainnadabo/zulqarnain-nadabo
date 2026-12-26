@@ -293,3 +293,36 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
   .v3-hero-art,.v3-hero-bottom { display:none; }
   .v3-work { padding-top:40px; }
 }
+
+
+/* Geospatial-first professional positioning. */
+.v3-hero-credential { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:28px 0 0; color:var(--v3-muted); font:600 .54rem/1.7 ui-monospace,monospace; letter-spacing:.08em; }
+.v3-hero-credential i { width:4px; height:4px; border-radius:50%; background:var(--v3-coral); }
+.v3-digital-grid { max-width:1448px; margin:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+.v3-digital-grid .v3-project { grid-column:auto; }
+.v3-digital-grid .v3-project-art { aspect-ratio:1.85; }
+.v3-digital-grid .v3-project h3 { font-size:clamp(1.3rem,2vw,1.8rem); }
+.v3-digital-grid .v3-project>p { font-size:.76rem; }
+.v3-supporting-head--digital { margin-top:64px; }
+.v3-practice { grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr); }
+.v3-practice-note { max-width:38ch; margin:18px 0 0; color:#e4e8ff; font-size:.83rem; line-height:1.7; }
+.v3-skills-panel { grid-column:1/-1; display:grid; grid-template-columns:1fr 1.15fr 1fr; margin-top:10px; border-top:1px solid #ffffff55; border-bottom:1px solid #ffffff55; }
+.v3-skills-panel>div { padding:20px 22px 20px 0; }
+.v3-skills-panel>div+div { padding-left:22px; border-left:1px solid #ffffff55; }
+.v3-skills-panel small { color:#e4e8ff; font:600 .55rem ui-monospace,monospace; letter-spacing:.12em; }
+.v3-skills-panel p { margin:10px 0 0; color:#fff; font-size:.82rem; line-height:1.65; }
+@media(max-width:900px) {
+ .v3-digital-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .v3-digital-grid .v3-project:last-child { grid-column:1/-1; max-width:calc(50% - 12px); }
+}
+@media(max-width:640px) {
+ .v3-hero-credential { margin-top:22px; font-size:.48rem; }
+ .v3-digital-grid { grid-template-columns:1fr; gap:34px; }
+ .v3-digital-grid .v3-project:last-child { grid-column:auto; max-width:none; }
+ .v3-digital-grid .v3-project-art { aspect-ratio:1.4; }
+ .v3-practice { grid-template-columns:1fr; }
+ .v3-skills-panel { grid-template-columns:1fr; }
+ .v3-skills-panel>div { padding:16px 0; }
+ .v3-skills-panel>div+div { padding-left:0; border-left:0; border-top:1px solid #ffffff55; }
+ .v3-practice-note { max-width:45ch; }
+}
