@@ -6,16 +6,6 @@ import ProjectVisual from "@/components/ProjectVisual";
 
 const siteUrl = "https://zulqarnain-nadabo.vercel.app";
 const personId = `${siteUrl}/#person`;
-const featuredSlugs = new Set([
-  "iseyc",
-  "civic-intelligence",
-  "hubil",
-  "cng-transition",
-  "sigma-geo",
-  "living-atlas",
-  "geospatial-workflows",
-]);
-
 export function generateStaticParams() {
   return work.map((item) => ({ slug: item.slug }));
 }
@@ -26,12 +16,11 @@ export async function generateMetadata({ params }) {
   if (!item) return { title: "Work not found", robots: { index: false, follow: false } };
 
   const canonical = `${siteUrl}/work/${item.slug}`;
-  const isFeatured = featuredSlugs.has(item.slug);
   return {
     title: item.title,
     description: item.short,
     alternates: { canonical },
-    robots: { index: isFeatured, follow: true },
+    robots: { index: true, follow: true },
     openGraph: {
       type: "article",
       url: canonical,
