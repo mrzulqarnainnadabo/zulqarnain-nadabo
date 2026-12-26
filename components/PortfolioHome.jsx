@@ -5,16 +5,12 @@ import ProjectVisual from "@/components/ProjectVisual";
 
 const projects = [
   { slug: "iseyc", number: "01", category: "INSTITUTIONAL ARCHITECTURE", title: "ISEYC — designing an institution that works", summary: "Governance, departments, programmes, people and evidence brought into one coherent operating model.", stage: "INSTITUTIONAL SYSTEM · IN DEVELOPMENT" },
-  { slug: "civic-intelligence", number: "02", category: "PUBLIC SYSTEMS & ACCOUNTABILITY", title: "Civic Intelligence", summary: "A public-interest evidence system connecting community voice, source review, geographic context and accountable response.", stage: "CONNECTED PUBLIC PILOTS" },
-  { slug: "hubil", number: "03", category: "BUSINESS & OPERATING SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-to-delivery architecture for translating complex business needs into structured, human-reviewed work.", stage: "IMPLEMENTATION · RELEASE CHECKS OPEN" },
-  { slug: "cng-transition", number: "04", category: "RESEARCH, POLICY & SUSTAINABILITY", title: "The CNG transition question", summary: "A Kaduna transport study examining how affordability, infrastructure, technology, environmental claims and policy interact.", stage: "ACADEMIC RESEARCH · DATA REVIEW DISCLOSED" },
-  { slug: "mmb-class", number: "05", category: "ORGANISATIONAL DESIGN & EDTECH", title: "MMB Learning Portal", summary: "A controlled operating journey from registration and screening to admission, learning and cohort administration.", stage: "PORTAL DEVELOPMENT" },
-  { slug: "sigma-geo", number: "06", category: "RESEARCH SYSTEMS & GEOAI", title: "SIGMA-GEO", summary: "A synthetic evaluation prototype for testing whether AI systems respect geographic evidence, uncertainty and context.", stage: "12 SYNTHETIC CASES · TESTED" },
-  { slug: "living-atlas", number: "07", category: "SPATIAL RESEARCH INTERFACE", title: "The Living Atlas", summary: "An interactive research interface making place, source, date, geographic coverage and limitations visible.", stage: "WORKING RESEARCH PROTOTYPE" },
-  { slug: "geospatial-workflows", number: "08", category: "GIS / SPATIAL DATA", title: "GIS workflow capability", summary: "A transparent record of GIS and cartographic methods, with original project artefacts still to be added.", stage: "SKILLS PROFILE · ARTIFACTS TO ADD" },
-  { slug: "from-girlhood-to-greatness", number: "09", category: "DIGITAL EXPERIENCE", title: "From Girlhood to Greatness", summary: "A guided reflection experience connecting an event to participant learning and follow-up.", stage: "LIVE EXPERIENCE" },
-  { slug: "blush", number: "10", category: "DIGITAL COMMERCE", title: "Blush by Lamims", summary: "An editorial storefront built around campaign storytelling and collection discovery.", stage: "CAMPAIGN PREVIEW" },
-  { slug: "summit", number: "11", category: "DIGITAL COMMERCE", title: "The Summit Collections", summary: "A premium modest-fashion storefront shaped around product presentation and mobile browsing.", stage: "FOUNDER REVIEW PREVIEW" },
+  { slug: "civic-intelligence", number: "02", category: "EVIDENCE & CIVIC INTELLIGENCE", title: "NDEO — Nigeria Development & Evidence Observatory", summary: "ISEYC's shared evidence foundation, connecting community records, public datasets, geography and accountable insight.", stage: "EARLY-STAGE NATIONAL PILOT" },
+  { slug: "hubil", number: "03", category: "BUSINESS & OPERATING SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-to-delivery architecture that turns business needs into structured, human-reviewed work.", stage: "IMPLEMENTATION · RELEASE CHECKS OPEN" },
+  { slug: "cng-transition", number: "04", category: "NATIONAL RESEARCH & SUSTAINABILITY", title: "Nigeria's CNG transition", summary: "A national spatial study of infrastructure, mobility, access and sustainability, grounded in a Kaduna regional case.", stage: "RESEARCH · EVIDENCE AUDIT UNDERWAY" },
+  { slug: "sigma-geo", number: "05", category: "SPATIAL INTELLIGENCE & EVALUATION", title: "SIGMA-GEO", summary: "A synthetic benchmark prototype testing whether AI systems recognise defects in geographical evidence.", stage: "12 SYNTHETIC CASES · PROTOTYPE" },
+  { slug: "living-atlas", number: "06", category: "SPATIAL RESEARCH INTERFACE", title: "The Living Atlas", summary: "An interactive map for exploring place, geographic context and the limits of spatial data.", stage: "WORKING RESEARCH PROTOTYPE" },
+  { slug: "geospatial-workflows", number: "07", category: "GEOGRAPHY & GIS", title: "Applied GIS methods", summary: "Georeferencing, digitising, spatial data preparation and cartographic workflows; original project artefacts are still being assembled.", stage: "METHODS PROFILE · PORTFOLIO EVIDENCE IN PROGRESS" },
 ];
 
 function FieldGraphic() {
@@ -78,12 +74,11 @@ export default function PortfolioHome() {
         </section>
 
         <section className="v3-work" id="work" aria-labelledby="v3-work-title">
-          <div className="v3-section-head"><div><p className="v3-kicker">01 / SELECTED SYSTEMS &amp; RESEARCH</p><h2 id="v3-work-title">From complexity to <em>clarity.</em></h2></div><span className="v3-count">10 SELECTED WORKS</span></div>
+          <div className="v3-section-head"><div><p className="v3-kicker">01 / SELECTED SYSTEMS &amp; RESEARCH</p><h2 id="v3-work-title">From complexity to <em>clarity.</em></h2></div><span className="v3-count">07 SELECTED WORKS</span></div>
           <div className="v3-featured-grid">{projects.slice(0,4).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
-          <div className="v3-supporting-head"><span>RESEARCH &amp; SPATIAL INTELLIGENCE</span><span>05 — 08</span></div>
-          <div className="v3-supporting-grid">{projects.slice(4,8).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
-          <div className="v3-supporting-head v3-supporting-head--digital"><span>SELECTED DIGITAL EXPERIENCE WORK</span><span>09 — 11</span></div>
-          <div className="v3-digital-grid">{projects.slice(8).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <div className="v3-supporting-head"><span>RESEARCH &amp; SPATIAL INTELLIGENCE</span><span>05 — 07</span></div>
+          <div className="v3-supporting-grid">{projects.slice(4,7).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+
         </section>
 
         <section className="v3-atlas" aria-labelledby="v3-atlas-title">
