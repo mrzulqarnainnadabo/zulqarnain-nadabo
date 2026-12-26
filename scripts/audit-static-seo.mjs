@@ -92,10 +92,11 @@ for (const route of routes) {
 
   const internalPaths = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)(?:[#?][^"]*)?"/gi)].map((match) => match[1].replace(/\/$/, ""));
   for (const internalPath of internalPaths) {
-    const normalized = internalPath || "";
+    let normalized = internalPath;
+    if (normalized === exportBasePath || normalized === exportBasePath + "/") normalized = "";
+    else if (normalized.startsWith(exportBasePath + "/")) normalized = normalized.slice(exportBasePath.length);
+    normalized = normalized.replace(/\/$/, "");
     if (!knownRoutes.has(normalized)) fail(`${route || "/"} links to unknown internal route ${internalPath}`);
-  }
-}
 
 const sitemapPath = path.join(out, "sitemap.xml");
 if (!fs.existsSync(sitemapPath)) fail("sitemap.xml was not generated");
