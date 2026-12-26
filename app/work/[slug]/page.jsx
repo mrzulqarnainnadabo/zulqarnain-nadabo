@@ -28,7 +28,7 @@ export default async function WorkDetail({ params }) {
   return (
     <div className="portfolio-v3 case-v3">
       <header className="v3-header">
-        <Link className="v3-brand" href="/"><span>ZN</span><small>GEOGRAPHER / SYSTEMS ARCHITECT</small></Link>
+        <Link className="v3-brand" href="/"><span>ZN</span><small>INSTITUTIONAL ARCHITECT / RESEARCH / SYSTEMS</small></Link>
         <nav aria-label="Case study navigation"><Link href="/#work">All work</Link><Link href="/atlas">Living Atlas</Link><Link href="/#contact">Contact</Link></nav>
       </header>
       <main id="main">
@@ -40,7 +40,7 @@ export default async function WorkDetail({ params }) {
             <p className="case-v3-summary">{item.short}</p>
             <div className="case-v3-status"><span>STAGE</span><strong>{item.status}</strong></div>
           </div>
-          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / {item.slug === "geospatial-workflows" ? "CAPABILITY PROFILE" : ["living-atlas", "sigma-geo"].includes(item.slug) ? "RESEARCH PROTOTYPE" : ["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) ? "LIVE PREVIEW" : "SYSTEM CASE STUDY"}</span></div>
+          <div className={`case-v3-art v3-project--${item.slug}`}><ProjectVisual slug={item.slug}/><span>{item.number} / {item.slug === "geospatial-workflows" ? "CAPABILITY PROFILE" : item.slug === "cng-transition" ? "ACADEMIC RESEARCH / EVIDENCE REVIEW" : ["living-atlas", "sigma-geo"].includes(item.slug) ? "RESEARCH PROTOTYPE" : ["blush", "summit", "from-girlhood-to-greatness"].includes(item.slug) ? "LIVE PREVIEW" : "SYSTEM CASE STUDY"}</span></div>
         </section>
         <section className="case-v3-contribution">
           <span>MY CONTRIBUTION</span><strong>{item.role}</strong>
@@ -86,7 +86,7 @@ export default async function WorkDetail({ params }) {
           <div>{item.links.map((link)=><a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.label}<span>↗</span></a>)}</div>
         </section>
       </main>
-      <footer className="v3-footer"><Link className="v3-brand" href="/"><span>ZN</span><small>ZULQARNAIN YUSUF NADABO</small></Link><span>GEOGRAPHER · INSTITUTIONAL SYSTEMS ARCHITECT</span><Link href="/#work">BACK TO WORK ↑</Link></footer>
+      <footer className="v3-footer"><Link className="v3-brand" href="/"><span>ZN</span><small>ZULQARNAIN YUSUF NADABO</small></Link><span>INSTITUTIONAL ARCHITECT · RESEARCH & STRATEGY · DIGITAL SYSTEMS</span><Link href="/#work">BACK TO WORK ↑</Link></footer>
     </div>
   );
 }
