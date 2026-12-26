@@ -19,30 +19,27 @@ const projects = [
 
 function FieldGraphic() {
   return (
-    <svg className="v3-field-graphic" viewBox="0 0 760 700" role="img" aria-label="Abstract geographic field lines and spatial reference grid">
-      <defs>
-        <linearGradient id="fieldFade" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#315BFF"/><stop offset="1" stopColor="#F05A36"/></linearGradient>
-        <clipPath id="fieldClip"><circle cx="390" cy="340" r="275"/></clipPath>
-      </defs>
-      <g fill="none" stroke="#202629" strokeOpacity=".16" strokeWidth="1">
-        {Array.from({length:13},(_,i)=><path key={`v${i}`} d={`M ${80+i*50} 35 V 665`}/>)}
-        {Array.from({length:13},(_,i)=><path key={`h${i}`} d={`M 65 ${65+i*48} H 700`}/>)}
-      </g>
-      <g clipPath="url(#fieldClip)" fill="none" stroke="#315BFF" strokeOpacity=".8">
-        {Array.from({length:13},(_,i)=><ellipse key={i} cx="390" cy="340" rx={75+i*20} ry={45+i*19} transform={`rotate(${-32+i*4} 390 340)`} strokeWidth={i===6?2.4:1.1}/>)}
-        <path d="M95 470 C180 380 180 205 350 180 S570 235 700 95" stroke="#F05A36" strokeWidth="2.5"/>
-        <path d="M60 540 C205 465 240 310 360 280 S560 330 720 210" stroke="#F05A36" strokeWidth="1.3"/>
-      </g>
-      <circle cx="390" cy="340" r="7" fill="#F05A36"/>
-      <circle cx="390" cy="340" r="20" fill="none" stroke="#F05A36" strokeOpacity=".55"/>
-      <path d="M390 20 V660 M55 340 H725" stroke="#202629" strokeOpacity=".45" strokeDasharray="3 7"/>
-      <path d="M390 340 L625 115" stroke="url(#fieldFade)" strokeWidth="2"/>
-      <g fill="#202629" fontFamily="monospace" fontSize="11" letterSpacing="1.5"><text x="84" y="94">SPATIAL SYSTEMS / 01</text><text x="500" y="615">10° 30′ N</text><text x="84" y="615">FIELD / REFERENCE</text></g>
-      <g fill="#F05A36"><circle cx="625" cy="115" r="5"/><circle cx="166" cy="500" r="4"/></g>
+    <svg className="v3-field-graphic" viewBox="0 0 760 700" role="img" aria-label="Institutional architecture diagram linking mandate, governance, programmes, operations, evidence and outcomes">
+      <defs><linearGradient id="archFade" x1="0" x2="1"><stop offset="0" stopColor="#315BFF"/><stop offset="1" stopColor="#F05A36"/></linearGradient></defs>
+      <rect x="42" y="42" width="676" height="616" fill="#e7e5dc" stroke="#c7c8be"/>
+      <g stroke="#202629" strokeOpacity=".12">{Array.from({length:11},(_,i)=><path key={i} d={`M${80+i*60} 42V658`}/>)}{Array.from({length:10},(_,i)=><path key={i} d={`M42 ${90+i*58}H718`}/>)}</g>
+      <rect x="235" y="82" width="290" height="68" fill="#202629"/>
+      <text x="380" y="111" fill="#F2F0E8" fontSize="12" textAnchor="middle" fontFamily="monospace" letterSpacing="2">MANDATE / PURPOSE</text>
+      <text x="380" y="132" fill="#F2F0E8" fontSize="10" textAnchor="middle" fontFamily="monospace">WHY THE INSTITUTION EXISTS</text>
+      <path d="M380 150V195" stroke="#F05A36" strokeWidth="2"/>
+      <rect x="165" y="195" width="430" height="82" fill="#315BFF"/>
+      <text x="380" y="226" fill="white" fontSize="13" textAnchor="middle" fontFamily="monospace" letterSpacing="2">GOVERNANCE &amp; STRATEGY</text>
+      <text x="380" y="249" fill="#E6EBFF" fontSize="10" textAnchor="middle" fontFamily="monospace">AUTHORITY · PRIORITIES · ACCOUNTABILITY</text>
+      <path d="M380 277V318M155 318H605M155 318V350M380 318V350M605 318V350" fill="none" stroke="url(#archFade)" strokeWidth="2"/>
+      {[[75,"PROGRAMMES"],[300,"OPERATIONS"],[525,"PARTNERSHIPS"]].map(([x,label])=><g key={label}><rect x={x} y="350" width="160" height="95" fill="#F2F0E8" stroke="#aeb5ae"/><text x={x+80} y="387" fill="#202629" fontSize="11" textAnchor="middle" fontFamily="monospace">{label}</text><path d={`M${x+25} 407H${x+135}`} stroke="#F05A36" strokeWidth="2"/><text x={x+80} y="428" fill="#69736d" fontSize="9" textAnchor="middle" fontFamily="monospace">PEOPLE · PROCESS</text></g>)}
+      <path d="M155 445V493H605V445M380 445V493V525" fill="none" stroke="#315BFF" strokeWidth="1.8"/>
+      <rect x="165" y="525" width="430" height="78" fill="#F05A36"/>
+      <text x="380" y="556" fill="white" fontSize="13" textAnchor="middle" fontFamily="monospace" letterSpacing="2">EVIDENCE → LEARNING → OUTCOMES</text>
+      <text x="380" y="580" fill="#FFF0E9" fontSize="10" textAnchor="middle" fontFamily="monospace">MEASURE · REVIEW · IMPROVE</text>
+      <g fill="#202629" fontFamily="monospace" fontSize="10" letterSpacing="1.2"><text x="62" y="30">INSTITUTIONAL SYSTEM / 001</text><text x="535" y="640">DESIGN LOGIC</text></g>
     </svg>
   );
 }
-
 function ProjectCard({ project }) {
   const item = work.find((entry) => entry.slug === project.slug);
   return (
