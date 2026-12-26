@@ -40,7 +40,7 @@ function ProjectCard({ project }) {
       <h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3>
       <p>{project.summary}</p>
       {item?.links?.[0] && <span className="v3-project-role">{item.role}</span>}
-    </article></MotionReveal>
+    </MotionReveal>
   );
 }
 
