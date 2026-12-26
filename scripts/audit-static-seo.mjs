@@ -12,7 +12,7 @@ function canonicalForProduction(value) {
     if (pathname === exportBasePath || pathname === exportBasePath + "/") pathname = "";
     else if (pathname.startsWith(exportBasePath + "/")) pathname = pathname.slice(exportBasePath.length);
     pathname = pathname.replace(/\/$/, "");
-    return \`\${url.origin}\${pathname}\`;
+    return url.origin + pathname;
   } catch {
     return "";
   }
