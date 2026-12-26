@@ -1,84 +1,121 @@
 # Professional positioning and portfolio completion plan
 
-## Positioning
+## Core identity
 
-**Primary professional identity:** Geography and sustainability practitioner working across GIS, spatial data, spatial intelligence and evidence-led research.
+**Institutional architect working across research, strategy and digital systems.**
 
-**Core proposition:** I make geographic evidence more reliable, interpretable and useful for research, planning and public-interest decisions.
+I design the structures that help institutions and initiatives work: mandates, governance, roles, programmes, operating models, information flows, decision rights, evidence and digital tools.
 
-The portfolio should lead with geography, GIS, sustainability and spatial research. Institutional architecture and digital product work remain supporting evidence of systems thinking and implementation ability. Retail/e-commerce work must never be the first impression for GIS, sustainability or research opportunities.
+Geography and sustainability are important foundations in the research portfolio—not the entirety of the professional identity. GIS, spatial analysis and environmental research are specialist methods that can be applied where the problem requires them.
 
-## Target roles
+## What the portfolio should communicate
 
-Prioritise entry-level, graduate, associate and junior opportunities in these role families:
+1. **Institutional architecture:** translating a mission or mandate into governance, departments, responsibilities, programmes and accountability.
+2. **Research and strategy:** framing complex questions, assessing evidence, analysing stakeholders and options, and turning findings into recommendations.
+3. **Operating models and programme design:** designing workflows, service journeys, delivery structures, monitoring and review.
+4. **Digital systems and intelligence:** building practical interfaces, dashboards, knowledge systems and AI-assisted workflows that support—not replace—human authority.
+5. **Geography and sustainability:** bringing spatial context, environmental questions and place-based evidence into institutional and policy decisions.
 
-1. **GIS Analyst / GIS Assistant** — spatial data preparation, georeferencing, digitising, cartographic outputs, coordinate reference awareness and quality checks.
-2. **Geospatial Data Analyst / Spatial Data Assistant** — data cleaning, vector data, spatial joins and analysis support, metadata, source traceability and map communication.
-3. **Sustainability / ESG Research Analyst (entry-level)** — desk research, environmental and social indicators, evidence synthesis, reporting support and data quality.
-4. **Research, Monitoring & Evaluation Analyst / Assistant** — indicator design, programme evidence, geographic context, field-data quality and concise analytical reporting.
+## Target role families
 
-Do not present these as roles already held. They are target roles aligned with the current training and portfolio direction.
+Prioritise opportunities where institutional design, analysis and implementation meet:
 
-## Evidence standard
+- Institutional Strategy / Programme Design Analyst
+- Research and Policy Analyst
+- Governance, Risk and Compliance / Institutional Development Associate
+- Digital Transformation / Business Systems Analyst
+- Programme Operations / Monitoring, Evaluation and Learning (MEL) Analyst
 
-Every featured case study must answer:
+Selective adjacent roles: Sustainability / ESG Research Analyst, GIS / Geospatial Data Analyst and Civic-Tech / Public-Interest Intelligence roles.
 
-- What question or decision was being supported?
-- What was the study area and why?
-- What source data was used, from where, at what date, scale, resolution and licence?
-- Which coordinate reference system and methods were used?
-- What was personally completed?
-- What quality checks were performed?
-- What can the output support, and what can it not support?
-- Where can a reviewer inspect the map, data, code or methodology?
+Do not present target roles as roles already held. Choose the role family that matches each vacancy and adapt the portfolio evidence accordingly.
 
-A beautiful map without source notes, method and limitations is not sufficient evidence.
+## Evidence-led portfolio architecture
 
-## Current public evidence
+### Institutional architecture
+- ISEYC: governance, departmental mandates, programme logic, human approval and institutional operating model.
+- AFRW: dual-entity structure, governance documents, communication and strategic operating materials.
+- Hubil: corporate structure, commercial pathways and FirstLine diagnostic-to-delivery model.
 
-- **Living Atlas:** interactive map interface with source labels, date constraints and limitations. It demonstrates spatial interface design and geographic source awareness; it is not a validated GIS study or authoritative boundary product.
-- **SIGMA-GEO / Sigma-Geo-Eval:** synthetic geospatial evidence-integrity benchmark prototype with 12 cases, a deterministic grader and automated tests. The reference adapter is not an external AI model evaluation.
-- **GIS workflow capability profile:** records training exposure to ArcGIS, georeferencing, digitising, contour generation, GPS workflows, AutoCAD and shapefile handling. It is explicitly a capability profile until original project files and map outputs are added.
-- **Civic Intelligence:** demonstrates public-interest evidence workflows and geographic context, not a substitute for a formal GIS analysis case study.
+### Research, strategy and policy
+- CNG transition in Kaduna: affordability, technology, infrastructure, environmental evidence and policy.
+- Roots of the River: regional history and policy research (publish only after source and claim review).
+- SIGMA-GEO: synthetic geographic evidence-integrity evaluation prototype.
+
+### Digital systems and implementation
+- IDCC: role-based institutional workspace, workflow and human approval model; clearly distinguish implemented functions from outstanding operational dependencies.
+- Civic Intelligence: community input, source review, publication and accountability.
+- MMB Learning Portal: registration, screening and cohort operations.
+- Living Atlas: research interface for place, source, date and limitations.
+
+Commercial web projects belong in a supporting section. They demonstrate execution and client delivery, but must not define the first impression.
+
+## Research presentation standard
+
+Every research case should visually explain:
+- the real-world problem and system boundary;
+- the research question and methods;
+- the stakeholders and institutions involved;
+- the evidence collected and its provenance;
+- the key findings, including uncertainty and data-quality issues;
+- the policy, programme or operating implications;
+- what is known, what remains unverified and what would be the next validation step.
+
+Do not turn respondent perceptions into measured environmental outcomes. Do not publish a percentage as a headline if the source document contains conflicting counts or labels.
+
+## CNG research: specific evidence audit
+
+The submitted undergraduate project describes a mixed-methods study in Kaduna Metropolis, with a stated 200-person sample, reconnaissance, questionnaires, interviews, stratified sampling, SPSS and thematic analysis.
+
+Before publishing its quantitative findings as definitive:
+- reconcile Chapter Four and Chapter Five differences in reported barriers;
+- reconcile the age table frequency total with the stated sample size;
+- correct the gender percentages against the reported frequencies;
+- inspect original questionnaires and SPSS output;
+- verify references and source availability;
+- distinguish perceived environmental benefits from measured emissions or air-quality data.
+
+Until reconciled, show the research framework and policy dimensions, not disputed headline percentages.
 
 ## 90-day completion plan
 
-### Days 1–15: verify credentials and assemble evidence
-- Confirm the exact KASU programme name, award status, graduation requirements and expected completion date.
-- Collect NITR training evidence and any GIS course certificates.
-- Locate original GIS project files, map layouts, shapefiles, GPS logs and research documents that can legally be shown.
-- Identify confidentiality restrictions and remove personal or sensitive data before publication.
+### Days 1–15: academic and evidence audit
+- Confirm the exact KASU award status, graduation requirements and official qualification wording.
+- Verify NITR training evidence and original GIS work files.
+- Assemble ISEYC governance documents, AFRW architecture work, Hubil strategy artefacts and IDCC workflow evidence.
+- Review research sources and resolve the CNG study's internal data inconsistencies.
 
-### Days 16–45: produce two defensible GIS samples
-- **Sample A — GIS data preparation:** choose a permitted study area and suitable public data; document source, date, CRS, georeferencing or digitising decisions, attribute checks and final cartographic layout.
-- **Sample B — sustainability / environmental question:** define one narrow question, use appropriate public data, explain indicators and limitations, and produce a map plus a concise analytical note.
-- Use a reproducible folder structure and preserve source files, processing notes and exports.
+### Days 16–45: build three flagship case studies
+- **Institutional architecture:** ISEYC mandate-to-operating-model map, with governance, roles, departments, programme ownership and approval boundaries.
+- **Research and policy:** CNG transition systems map and a corrected, evidence-labelled research brief.
+- **Digital operating system:** IDCC or Hubil FirstLine architecture, showing roles, workflow, data boundaries, human approvals and current release status.
 
-### Days 46–60: make the portfolio review-ready
-- Replace the capability-only card with the strongest verified map case study.
-- Add downloadable PDF map sheets and short technical notes where licences permit.
-- Add a one-page CV and a concise skills matrix.
-- Check every public claim, link, image attribution and project stage.
+### Days 46–60: make it review-ready
+- Add a concise executive profile and role-specific CV versions.
+- Create downloadable one-page case briefs with diagrams, decisions and evidence.
+- Ensure mobile readability, accessibility, metadata and clear project maturity labels.
+- Verify every claim and public link.
 
-### Days 61–90: convert evidence into opportunities
-- Tailor applications for GIS, geospatial data, sustainability/ESG research and M&E roles.
-- Send focused applications with a relevant case study link, not a generic portfolio link alone.
-- Contact GIS, planning, environmental and development organisations for feedback or supervised project opportunities.
-- Track applications, follow-ups, interviews and outcomes in one pipeline.
+### Days 61–90: convert proof into opportunities
+- Apply to carefully selected strategy, research, governance, digital transformation and programme roles.
+- Send a relevant case study with each application rather than a generic portfolio link.
+- Seek review from experienced institutional development, policy and digital transformation practitioners.
+- Track applications, follow-ups, interviews and outcomes.
 
 ## Stop-doing rules
 
-- Do not lead with e-commerce or generic web development.
-- Do not claim professional proficiency based only on exposure or training.
-- Do not publish invented study findings, sample sizes, accuracy figures or impact statistics.
-- Do not add a new major product before the existing portfolio samples are complete and reviewable.
-- Do not list every software package ever opened; show tools only where they were used in a documented workflow.
+- Do not lead with e-commerce, GIS software lists or generic developer labels.
+- Do not use “institutional architect” as an empty title: show the mandate, structure, operating model and decision logic.
+- Do not claim that a system is operational if testing, integrations or approvals remain incomplete.
+- Do not present planned programmes as outcomes.
+- Do not publish research percentages until source tables and calculations reconcile.
+- Do not build more products before the flagship case studies are clear, visual and inspectable.
 
 ## Release gate
 
-The professional foundation is not complete until:
-- Academic status and exact qualification wording are verified.
-- At least two GIS/sustainability case studies contain real, inspectable outputs.
-- The CV and LinkedIn align with the same target roles.
-- Every featured claim has an evidence source.
-- Mobile layout, accessibility, links, metadata and production deployment are checked.
+The professional foundation is ready when:
+- academic status is verified;
+- three flagship case studies show real artefacts and design reasoning;
+- research findings are traceable and quality-checked;
+- the CV and LinkedIn use the same professional positioning;
+- mobile layout, accessibility, links, metadata and production deployment pass review.
