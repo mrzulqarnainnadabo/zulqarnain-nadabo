@@ -9,8 +9,8 @@ function canonicalForProduction(value) {
   try {
     const url = new URL(value);
     let pathname = url.pathname;
-    if (pathname === exportBasePath || pathname === \`\${exportBasePath}/\`) pathname = "";
-    else if (pathname.startsWith(\`\${exportBasePath}/\`)) pathname = pathname.slice(exportBasePath.length);
+    if (pathname === exportBasePath || pathname === exportBasePath + "/") pathname = "";
+    else if (pathname.startsWith(exportBasePath + "/")) pathname = pathname.slice(exportBasePath.length);
     pathname = pathname.replace(/\/$/, "");
     return \`\${url.origin}\${pathname}\`;
   } catch {
@@ -86,7 +86,7 @@ for (const route of routes) {
 
   if (route === "") {
     for (const workRoute of routes.filter((item) => item.startsWith("/work/"))) {
-      if (!new RegExp(`href="${exportBasePath}${workRoute}/?"`).test(html)) fail(`Homepage does not internally link to ${workRoute}`);
+      if (!new RegExp('href="' + exportBasePath + workRoute + '/?"').test(html)) fail(`Homepage does not internally link to ${workRoute}`);
     }
   }
 
