@@ -13,6 +13,10 @@ const routes = [
   "/work/sigma-geo",
   "/work/living-atlas",
   "/work/geospatial-workflows",
+  "/work/blush",
+  "/work/summit",
+  "/work/mmb-class",
+  "/work/from-girlhood-to-greatness",
 ];
 
 function fail(message) {
@@ -34,6 +38,8 @@ function htmlFor(route) {
 }
 
 const seenTitles = new Set();
+const seenDescriptions = new Set();
+const knownRoutes = new Set(routes);
 for (const route of routes) {
   const html = htmlFor(route);
   if (!html) continue;
@@ -48,6 +54,8 @@ for (const route of routes) {
   else seenTitles.add(title);
 
   if (!description) fail(`${route || "/"} has no meta description`);
+  else if (seenDescriptions.has(description)) fail(`Duplicate meta description on ${route || "/"}`);
+  else seenDescriptions.add(description);
   if (canonical !== `${siteUrl}${route}`) fail(`${route || "/"} has incorrect or missing canonical: ${canonical || "none"}`);
   if (h1Count !== 1) fail(`${route || "/"} has ${h1Count} H1 elements; expected exactly one`);
 
@@ -60,6 +68,18 @@ for (const route of routes) {
       try { return JSON.parse(match[1]); } catch { return null; }
     });
     if (!parsed.some((value) => value?.["@type"] === "Article")) fail(`${route} is missing valid Article JSON-LD`);
+  }
+
+  if (route === "") {
+    for (const workRoute of routes.filter((item) => item.startsWith("/work/"))) {
+      if (!html.includes(`href="${workRoute}"`)) fail(`Homepage does not internally link to ${workRoute}`);
+    }
+  }
+
+  const internalPaths = [...html.matchAll(/href="(\\/[^"#?]*)(?:[#?][^"]*)?"/g)].map((match) => match[1].replace(/\\/$/, ""));
+  for (const internalPath of internalPaths) {
+    const normalized = internalPath || "";
+    if (!knownRoutes.has(normalized)) fail(`${route || "/"} links to unknown internal route ${internalPath}`);
   }
 }
 
@@ -83,4 +103,4 @@ else {
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log(`SEO audit passed: ${routes.length} public routes, unique titles, descriptions, canonicals, one H1 per route, Article JSON-LD, sitemap and crawler rules.`);
+console.log(`SEO audit passed: ${routes.length} public routes, unique titles and descriptions, canonicals, one H1 per route, internal links, Article JSON-LD, sitemap and crawler rules.`);
