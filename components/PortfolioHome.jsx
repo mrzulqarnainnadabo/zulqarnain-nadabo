@@ -78,6 +78,16 @@ export default function PortfolioHome() {
           <div className="v3-featured-grid">{projects.slice(0,4).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
           <div className="v3-supporting-head"><span>RESEARCH &amp; SPATIAL INTELLIGENCE</span><span>05 — 07</span></div>
           <div className="v3-supporting-grid">{projects.slice(4,7).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <details className="v3-archive-disclosure">
+            <summary>Additional project records <span>＋</span></summary>
+            <div className="v3-archive-links">
+              {work.filter((item) => !projects.some((project) => project.slug === item.slug) && item.slug !== "living-atlas").map((item) => (
+                <Link href={`/work/${item.slug}`} key={item.slug}>
+                  <span>{item.category}</span><strong>{item.title}</strong><span aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </div>
+          </details>
 
         </section>
 
