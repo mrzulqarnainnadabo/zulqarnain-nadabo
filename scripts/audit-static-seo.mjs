@@ -76,7 +76,7 @@ for (const route of routes) {
     }
   }
 
-  const internalPaths = [...html.matchAll(/href="(\\/[^"#?]*)(?:[#?][^"]*)?"/g)].map((match) => match[1].replace(/\\/$/, ""));
+  const internalPaths = [...html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)].map((match) => match[1].replace(/\/$/, ""));
   for (const internalPath of internalPaths) {
     const normalized = internalPath || "";
     if (!knownRoutes.has(normalized)) fail(`${route || "/"} links to unknown internal route ${internalPath}`);
