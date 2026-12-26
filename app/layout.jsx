@@ -2,8 +2,8 @@ import './globals.css';
 import './portfolio.css';
 import './visual-system.css';
 const url = 'https://zulqarnain-nadabo.vercel.app';
-const title = 'Zulqarnain Yusuf Nadabo | GIS, Geography & Sustainability';
-const description = 'Geography and sustainability practitioner building GIS workflows, spatial intelligence tools and evidence-led research systems. Explore geospatial work, the Living Atlas and SIGMA-GEO.';
+const title = 'Zulqarnain Yusuf Nadabo | Institutional Architect, Research & Digital Systems';
+const description = 'Institutional architect working across governance, research and strategy, operating models and digital systems. Explore institutional architecture, public-interest intelligence, sustainability research and digital products.';
 const personId = `${url}/#person`;
 
 const structuredData = {
@@ -14,8 +14,8 @@ const structuredData = {
       '@id': personId,
       name: 'Zulqarnain Yusuf Nadabo',
       url: url,
-      jobTitle: 'Geography and Sustainability Researcher',
-      description: 'Geography and sustainability practitioner working across GIS, spatial analysis, geospatial evidence and research systems.',
+      jobTitle: 'Institutional Architect',
+      description: 'Institutional architect working across governance design, research and strategy, operating models and digital systems.',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NG',
