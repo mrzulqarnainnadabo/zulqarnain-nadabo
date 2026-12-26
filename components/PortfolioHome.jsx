@@ -4,15 +4,16 @@ import AtlasExplorer from "@/components/AtlasExplorer";
 import ProjectVisual from "@/components/ProjectVisual";
 
 const projects = [
-  { slug: "blush", number: "01", category: "FASHION / DIGITAL COMMERCE", title: "Blush by Lamims", summary: "An editorial storefront built around campaign storytelling and collection discovery.", stage: "CAMPAIGN PREVIEW" },
-  { slug: "summit", number: "02", category: "STOREFRONT / E-COMMERCE", title: "The Summit Collections", summary: "A premium modest-fashion storefront shaped around product presentation and mobile browsing.", stage: "FOUNDER REVIEW PREVIEW" },
-  { slug: "from-girlhood-to-greatness", number: "03", category: "DIGITAL EXPERIENCE", title: "From Girlhood to Greatness", summary: "A guided reflection experience that carries an event into participant learning and follow-up.", stage: "LIVE EXPERIENCE" },
-  { slug: "iseyc", number: "04", category: "INSTITUTIONAL DESIGN", title: "ISEYC", summary: "An institutional operating model built around clear roles, programmes and shared evidence.", stage: "IN DEVELOPMENT" },
-  { slug: "civic-intelligence", number: "05", category: "PUBLIC INTELLIGENCE", title: "Civic Intelligence", summary: "A traceable route from community reports to public evidence and institutional response.", stage: "PUBLIC PILOTS" },
-  { slug: "hubil", number: "06", category: "BUSINESS SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-first system for understanding client needs and structuring delivery.", stage: "IMPLEMENTATION" },
-  { slug: "mmb-class", number: "07", category: "EDUCATION TECHNOLOGY", title: "MMB Learning Portal", summary: "A controlled journey from registration and screening to class operations.", stage: "SCREENING READY" },
-  { slug: "living-atlas", number: "08", category: "SPATIAL RESEARCH", title: "Living Atlas", summary: "A map-led research prototype for exploring place, scale and source provenance.", stage: "RESEARCH PROTOTYPE" },
-  { slug: "sigma-geo", number: "09", category: "AI EVALUATION", title: "SIGMA—GEO", summary: "A proposed method for testing geographic reasoning and evidence fit in AI.", stage: "RESEARCH SCAFFOLD" },
+  { slug: "geospatial-workflows", number: "01", category: "GIS / SPATIAL DATA", title: "Preparing spatial data for analysis", summary: "A transparent capability profile covering georeferencing, digitising, contour workflows, GPS and vector-data preparation.", stage: "SKILLS PROFILE · ARTIFACTS TO ADD" },
+  { slug: "living-atlas", number: "02", category: "SPATIAL INTELLIGENCE", title: "The Living Atlas", summary: "An interactive geographic research interface that makes place, map sources, dates and limitations visible.", stage: "WORKING RESEARCH PROTOTYPE" },
+  { slug: "sigma-geo", number: "03", category: "GEOAI / EVIDENCE EVALUATION", title: "SIGMA-GEO", summary: "A reproducible synthetic benchmark prototype for testing whether AI systems recognise geographic evidence defects.", stage: "12 SYNTHETIC CASES · TESTED" },
+  { slug: "civic-intelligence", number: "04", category: "PUBLIC-INTEREST INTELLIGENCE", title: "Civic Intelligence", summary: "A traceable workflow connecting community reports, public sources, geographic context and human-reviewed publication.", stage: "CONNECTED PUBLIC PILOTS" },
+  { slug: "iseyc", number: "05", category: "INSTITUTIONAL ARCHITECTURE", title: "ISEYC", summary: "An institutional operating model connecting departments, programmes, responsibilities and shared evidence.", stage: "IN DEVELOPMENT" },
+  { slug: "hubil", number: "06", category: "BUSINESS SYSTEMS", title: "Hubil FirstLine", summary: "A diagnostic-first workflow for turning business needs into structured, human-reviewed delivery.", stage: "IMPLEMENTATION · RELEASE CHECKS OPEN" },
+  { slug: "mmb-class", number: "07", category: "EDUCATION TECHNOLOGY", title: "MMB Learning Portal", summary: "A controlled journey from registration and screening to class operations.", stage: "PORTAL DEVELOPMENT" },
+  { slug: "from-girlhood-to-greatness", number: "08", category: "DIGITAL EXPERIENCE", title: "From Girlhood to Greatness", summary: "A guided reflection experience connecting an event to participant learning and follow-up.", stage: "LIVE EXPERIENCE" },
+  { slug: "blush", number: "09", category: "DIGITAL COMMERCE", title: "Blush by Lamims", summary: "An editorial storefront built around campaign storytelling and collection discovery.", stage: "CAMPAIGN PREVIEW" },
+  { slug: "summit", number: "10", category: "DIGITAL COMMERCE", title: "The Summit Collections", summary: "A premium modest-fashion storefront shaped around product presentation and mobile browsing.", stage: "FOUNDER REVIEW PREVIEW" },
 ];
 
 function FieldGraphic() {
@@ -61,27 +62,30 @@ export default function PortfolioHome() {
   return (
     <div className="portfolio-v3" id="top">
       <header className="v3-header">
-        <Link className="v3-brand" href="/"><span>ZN</span><small>GEOGRAPHER / SYSTEMS ARCHITECT</small></Link>
+        <Link className="v3-brand" href="/"><span>ZN</span><small>GEOGRAPHY / GIS / SUSTAINABILITY</small></Link>
         <nav aria-label="Main navigation"><a href="#work">Work</a><Link href="/atlas">Living Atlas</Link><a href="#about">Practice</a><a href="#contact">Contact</a></nav>
       </header>
 
       <main id="main">
         <section className="v3-hero" aria-labelledby="v3-title">
           <div className="v3-hero-copy">
-            <p className="v3-kicker"><span>INDEPENDENT PRACTICE</span><i/> GEOGRAPHY · INSTITUTIONS · TECHNOLOGY</p>
-            <h1 id="v3-title">A systems view<br/>of a <em>complex world.</em></h1>
-            <p className="v3-intro">I design institutions, spatial tools and digital systems that make complex work clearer and more usable.</p>
-            <div className="v3-hero-links"><a href="#work">Selected work <span>↘</span></a><Link href="/atlas">Explore the Atlas <span>↗</span></Link></div>
+            <p className="v3-kicker"><span>GEOGRAPHY &amp; SUSTAINABILITY</span><i/> GIS · SPATIAL INTELLIGENCE · RESEARCH</p>
+            <h1 id="v3-title">Geographic evidence.<br/><em>Better decisions.</em></h1>
+            <p className="v3-intro">I work across geography, GIS and sustainability to make spatial information more reliable, interpretable and useful for research, planning and public-interest decisions.</p>
+            <div className="v3-hero-links"><a href="#work">Explore spatial work <span>↘</span></a><a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Professional profile <span>↗</span></a></div>
+            <p className="v3-hero-credential">GEOGRAPHY &amp; SUSTAINABILITY STUDIES <i/> GIS &amp; CARTOGRAPHY <i/> SPATIAL RESEARCH</p>
           </div>
           <div className="v3-hero-art"><FieldGraphic/><span className="v3-hero-art-label">FIELD STUDY / 001</span></div>
-          <div className="v3-hero-bottom"><span>01 — GEOGRAPHY</span><span>02 — INSTITUTIONAL ARCHITECTURE</span><span>03 — DIGITAL SYSTEMS</span><span>04 — RESEARCH & STRATEGY</span></div>
+          <div className="v3-hero-bottom"><span>01 — GEOGRAPHIC ANALYSIS</span><span>02 — GIS &amp; CARTOGRAPHY</span><span>03 — SUSTAINABILITY</span><span>04 — EVIDENCE &amp; RESEARCH</span></div>
         </section>
 
         <section className="v3-work" id="work" aria-labelledby="v3-work-title">
-          <div className="v3-section-head"><div><p className="v3-kicker">01 / SELECTED WORK</p><h2 id="v3-work-title">Built to <em>make a difference.</em></h2></div><span className="v3-count">09 SELECTED PROJECTS</span></div>
+          <div className="v3-section-head"><div><p className="v3-kicker">01 / SPATIAL WORK &amp; RESEARCH</p><h2 id="v3-work-title">Place, data &amp; <em>evidence.</em></h2></div><span className="v3-count">10 SELECTED WORKS</span></div>
           <div className="v3-featured-grid">{projects.slice(0,3).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
-          <div className="v3-supporting-head"><span>MORE SYSTEMS &amp; RESEARCH</span><span>04 — 09</span></div>
-          <div className="v3-supporting-grid">{projects.slice(3).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <div className="v3-supporting-head"><span>INSTITUTIONAL &amp; DIGITAL SYSTEMS</span><span>04 — 07</span></div>
+          <div className="v3-supporting-grid">{projects.slice(3,7).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
+          <div className="v3-supporting-head v3-supporting-head--digital"><span>DIGITAL PRODUCT &amp; CLIENT EXPERIENCE WORK</span><span>08 — 10</span></div>
+          <div className="v3-digital-grid">{projects.slice(7).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
         </section>
 
         <section className="v3-atlas" aria-labelledby="v3-atlas-title">
@@ -90,8 +94,9 @@ export default function PortfolioHome() {
         </section>
 
         <section className="v3-practice" id="about" aria-label="Practice areas">
-          <div className="v3-practice-label"><p className="v3-kicker">03 / PRACTICE</p><span>One perspective.<br/>Multiple disciplines.</span></div>
-          <div className="v3-practice-items"><span>Geography & spatial intelligence</span><span>Institutional architecture</span><span>Digital product & systems</span><span>Research, strategy & evaluation</span></div>
+          <div className="v3-practice-label"><p className="v3-kicker">03 / PROFESSIONAL PRACTICE</p><span>From spatial data<br/>to useful decisions.</span><p className="v3-practice-note">My work connects geographic methods, sustainability questions and evidence-led systems. I am building toward analyst and research roles where these disciplines meet.</p></div>
+          <div className="v3-practice-items"><span>GIS &amp; spatial data preparation</span><span>Geography &amp; sustainability research</span><span>Spatial evidence &amp; quality control</span><span>Research, monitoring &amp; evaluation</span></div>
+          <div className="v3-skills-panel"><div><small>GIS METHODS &amp; TOOLS</small><p>ArcGIS · Georeferencing · Digitising · Contours · GPS · AutoCAD · Shapefiles</p></div><div><small>PROFESSIONAL ROLE TARGETS</small><p>GIS Analyst · Geospatial Data Analyst · Sustainability / ESG Research Analyst · Research &amp; M&amp;E Analyst</p></div><div><small>WORKING PRINCIPLE</small><p>Every map and analysis should state its source, date, scale, coordinate reference and limitations.</p></div></div>
         </section>
 
         <section className="v3-contact" id="contact">
@@ -100,7 +105,7 @@ export default function PortfolioHome() {
         </section>
       </main>
 
-      <footer className="v3-footer"><Link className="v3-brand" href="/"><span>ZN</span><small>ZULQARNAIN YUSUF NADABO</small></Link><span>GEOGRAPHER · INSTITUTIONAL SYSTEMS ARCHITECT</span><a href="#top">BACK TO TOP ↑</a></footer>
+      <footer className="v3-footer"><Link className="v3-brand" href="/"><span>ZN</span><small>ZULQARNAIN YUSUF NADABO</small></Link><span>GEOGRAPHY · GIS · SUSTAINABILITY · SPATIAL RESEARCH</span><a href="#top">BACK TO TOP ↑</a></footer>
     </div>
   );
 }
