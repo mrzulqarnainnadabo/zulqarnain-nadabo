@@ -3,6 +3,20 @@ import path from "node:path";
 
 const out = path.resolve("out");
 const siteUrl = "https://zulqarnain-nadabo.vercel.app";
+const exportBasePath = "/zulqarnain-nadabo";
+
+function canonicalForProduction(value) {
+  try {
+    const url = new URL(value);
+    let pathname = url.pathname;
+    if (pathname === exportBasePath || pathname === \`\${exportBasePath}/\`) pathname = "";
+    else if (pathname.startsWith(\`\${exportBasePath}/\`)) pathname = pathname.slice(exportBasePath.length);
+    pathname = pathname.replace(/\/$/, "");
+    return \`\${url.origin}\${pathname}\`;
+  } catch {
+    return "";
+  }
+}
 const routes = [
   "",
   "/atlas",
@@ -56,7 +70,7 @@ for (const route of routes) {
   if (!description) fail(`${route || "/"} has no meta description`);
   else if (seenDescriptions.has(description)) fail(`Duplicate meta description on ${route || "/"}`);
   else seenDescriptions.add(description);
-  if (canonical !== `${siteUrl}${route}`) fail(`${route || "/"} has incorrect or missing canonical: ${canonical || "none"}`);
+  if (canonicalForProduction(canonical) !== `${siteUrl}${route}`) fail(`${route || "/"} has incorrect or missing canonical: ${canonical || "none"}`);
   if (h1Count !== 1) fail(`${route || "/"} has ${h1Count} H1 elements; expected exactly one`);
 
   const robotsTags = html.match(/<meta\b[^>]*\bname="(?:robots|googlebot)"[^>]*>/gi) || [];
@@ -72,7 +86,7 @@ for (const route of routes) {
 
   if (route === "") {
     for (const workRoute of routes.filter((item) => item.startsWith("/work/"))) {
-      if (!html.includes(`href="${workRoute}"`)) fail(`Homepage does not internally link to ${workRoute}`);
+      if (!new RegExp(`href="${exportBasePath}${workRoute}/?"`).test(html)) fail(`Homepage does not internally link to ${workRoute}`);
     }
   }
 
