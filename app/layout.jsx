@@ -2,8 +2,8 @@ import './globals.css';
 import './portfolio.css';
 import './visual-system.css';
 const url = 'https://zulqarnain-nadabo.vercel.app';
-const title = 'Zulqarnain Yusuf Nadabo | Geographer & Institutional Systems Architect';
-const description = 'Geographer and institutional systems architect working across spatial intelligence, institutional design, research and digital systems. Explore selected work and the Living Atlas.';
+const title = 'Zulqarnain Yusuf Nadabo | Institutional Architect, Research & Digital Systems';
+const description = 'Institutional architect working across governance, research and strategy, operating models and digital systems. Explore institutional architecture, public-interest intelligence, sustainability research and digital products.';
 const personId = `${url}/#person`;
 
 const structuredData = {
@@ -14,8 +14,8 @@ const structuredData = {
       '@id': personId,
       name: 'Zulqarnain Yusuf Nadabo',
       url: url,
-      jobTitle: 'Geographer and Institutional Systems Architect',
-      description: 'Geographer and institutional systems architect working across place, institutions, evidence and technology.',
+      jobTitle: 'Institutional Architect',
+      description: 'Institutional architect and geographer serving as National President of ISEYC and Managing Director of Hubil Group. His work connects governance, research and strategy, spatial evidence and digital systems to practical institutional design.',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NG',
@@ -27,15 +27,18 @@ const structuredData = {
       ],
       knowsAbout: [
         'Institutional architecture',
-        'Systems architecture',
-        'Institutional design',
-        'Spatial intelligence',
-        'Geospatial research',
+        'Governance design',
+        'Research and strategy',
+        'Policy analysis',
+        'Operating models',
+        'Programme design',
+        'Digital transformation',
+        'Data and intelligence systems',
+        'Sustainability research',
         'Geographic information systems',
-        'Sustainability studies',
+        'Spatial analysis',
         'Artificial intelligence evaluation',
         'Research methodology',
-        'Digital systems',
       ],
       affiliation: [
         { '@type': 'Organization', name: 'Initiative for Sustainable Evolution for Youth and Community (ISEYC)' },

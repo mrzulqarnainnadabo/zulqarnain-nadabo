@@ -1,26 +1,65 @@
 # Zulqarnain Yusuf Nadabo — Professional Platform
 
-A personal portfolio presenting work across geography, spatial intelligence, institutional architecture, research and digital systems.
+A concise professional portfolio focused on **institutional architecture, research and strategy, operating models and digital systems**. Geography and sustainability are applied foundations—not limits on the work.
 
-This is a professional profile, not an ISEYC or Hubil corporate website. Case studies distinguish completed interface work, active development, pilots and research proposals. Private institutional workspaces, staff records and credentials are not published.
+This is a personal professional profile, not an ISEYC or Hubil corporate website. It shows selected work, explains each system's purpose and makes maturity and limitations visible.
+
+## Selected work
+
+1. **ISEYC institutional architecture** — governance, departments, programmes, roles and operating logic.
+2. **NDEO / Civic Intelligence** — ISEYC's shared public-interest evidence foundation, connected to Civic Mandate Nigeria and Civic Brain.
+3. **Hubil FirstLine** — a structured business diagnostic and human-reviewed delivery pathway.
+4. **Nigeria's CNG transition** — national spatial research, with Kaduna as a regional case study.
+5. **SIGMA-GEO** — a synthetic prototype for testing geospatial evidence integrity.
+6. **Living Atlas** — an interactive spatial research interface.
+7. **Applied GIS methods** — georeferencing, digitising, spatial data preparation and cartography.
+
+## NDEO: one system, three clear responsibilities
+
+- **Civic Mandate Nigeria** owns community submissions, human review and published community records.
+- **NDEO — Nigeria Development & Evidence Observatory** owns the public evidence catalogue, observations, geographic context, source provenance and approved briefs.
+- **Civic Brain** retrieves and interprets evidence, identifies gaps and prepares drafts for human review.
+
+The shared flow is: community concern → published record → evidence retrieval → grounded analysis → human review → documented response.
+
+NDEO is an early-stage national pilot, not a national statistics office or a complete national evidence system. A listed source is not proof that its data have been integrated. Public claims retain their source, period, geography and limitations.
 
 ## Public experience
 
-- **Homepage** — professional positioning, selected case studies, practice areas and contact links.
-- **Living Atlas** — `/atlas`; a MapLibre-based global map with globe and flat projections, curated places, deliberate place search, coordinates, scale and independently labelled imagery layers.
-- **Case studies** — `/work/[slug]`; ISEYC institutional architecture, civic intelligence, Hubil FirstLine, MMB Class, Living Atlas and SIGMA-GEO.
-- **Research integrity** — concepts and prototypes are labelled by their actual maturity. SIGMA-GEO is a research scaffold, not a completed or validated benchmark.
+- Homepage with seven selected works and a clear professional proposition.
+- Living Atlas at `/atlas`.
+- Case studies at `/work/[slug]`.
+- Research and delivery maturity clearly labelled.
 
 ## Technology and map sources
 
 - Next.js 15 App Router and React 18.
-- MapLibre GL JS 5.6.2, loaded on demand from a public CDN.
-- OpenStreetMap standard raster tiles for reference cartography, with an OpenStreetMap France HOT tile fallback.
-- EOxCloudless historical Sentinel-2 mosaic, labelled by its 2016 vintage and source limitations.
-- NASA GIBS Terra MODIS corrected-reflectance imagery with a selectable date constrained to the verified availability window.
-- No paid map API or map API key is required.
+- MapLibre GL JS 5.6.2, loaded on demand.
+- OpenStreetMap reference cartography.
+- EOxCloudless historical Sentinel-2 mosaic, labelled with its 2016 vintage.
+- NASA GIBS Terra MODIS corrected-reflectance imagery, within its verified availability window.
+- No paid map API key required.
 
-The former terrain layer was removed because its public tile endpoint could not be verified reliably. The interface must not advertise unsupported terrain or imply that a basemap is an authoritative boundary dataset.
+A basemap is not an authoritative administrative boundary or ground survey. Source date, resolution, coverage and licence vary by dataset.
+
+## Important files
+
+- `components/PortfolioHome.jsx` — homepage and selected-work hierarchy.
+- `components/ProjectVisual.jsx` — original system diagrams.
+- `lib/portfolio-work.js` — case-study content, roles, stages and limitations.
+- `components/AtlasExplorer.jsx` — interactive map.
+- `docs/DESIGN-SYSTEM.md` — visual and interaction standards.
+- `docs/LIVING-ATLAS-DATA-PROVENANCE.md` — map-source register.
+- `docs/CLAIMS-TO-VERIFY.md` — claims requiring documentary evidence.
+- `docs/CAREER-POSITIONING.md` — target roles and professional evidence plan.
+
+## Professional boundaries
+
+- Private ISEYC workspaces, staff records and credentials are not published.
+- NDEO coverage is not described as complete or continuously refreshed.
+- Hubil FirstLine's live Notion writes depend on deployment configuration and have not been independently verified here.
+- SIGMA-GEO is a prototype: no external AI model results, comparative rankings or validated benchmark claims are published.
+- No client outcomes, revenue, impact metrics, qualifications or partnerships are invented.
 
 ## Run locally
 
@@ -30,35 +69,4 @@ npm run dev
 npm run build
 ```
 
-## Important files
-
-- `components/PortfolioHome.jsx` — public homepage.
-- `components/ProjectVisual.jsx` — original project diagrams shared by homepage and case studies.
-- `lib/portfolio-work.js` — public case-study content, roles, stages and limitations.
-- `app/work/[slug]/page.jsx` — case-study route and metadata.
-- `components/AtlasExplorer.jsx` — interactive map and layer controls.
-- `components/atlas.css` — Atlas-specific composition and responsive rules.
-- `app/visual-system.css` — active editorial portfolio visual system.
-- `docs/DESIGN-SYSTEM.md` — visual and interaction standards.
-- `docs/LIVING-ATLAS-DATA-PROVENANCE.md` — map-source register and limitations.
-- `docs/CLAIMS-TO-VERIFY.md` — editorial control for claims requiring documentary evidence.
-
-## Geographic integrity
-
-- A basemap is not a cadastral survey or authoritative administrative boundary.
-- Historical satellite mosaics are not current observations or ground truth.
-- Source date, resolution, coverage and licence vary by dataset.
-- No population estimate, settlement boundary, infrastructure inventory or research finding is fabricated.
-- Visitor geolocation is optional and requested only after an explicit action. The site does not save visitor coordinates.
-- Map attribution and source limitations remain visible.
-
-## Professional and institutional boundaries
-
-- ISEYC is presented as an institutional architecture case study; the portfolio does not expose private IDCC operations or staff records.
-- Hubil FirstLine is described from its public repository. Live Notion writes depend on deployment configuration and have not been independently verified here.
-- SIGMA-GEO is presented as a proposed evaluation method. No benchmark results, model rankings or validated scientific findings are claimed.
-- No client outcomes, revenue, impact metrics, qualifications or partnerships are invented.
-
-## Release discipline
-
-A successful build is not treated as proof of live map availability. Release verification includes real production route checks, map-container dimensions, tile responses, mobile overflow, browser errors and accessibility scans.
+A successful build is not proof of production readiness. Release checks include real route tests, mobile layout, map tile responses, browser errors and accessibility.
