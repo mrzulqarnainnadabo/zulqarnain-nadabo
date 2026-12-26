@@ -354,3 +354,69 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
  .v3-featured-grid .v3-project:first-child .v3-project-art,.v3-featured-grid .v3-project:first-child .v3-project-meta,.v3-featured-grid .v3-project:first-child h3,.v3-featured-grid .v3-project:first-child>p,.v3-featured-grid .v3-project:first-child .v3-project-role { grid-column:auto; grid-row:auto; }
  .v3-featured-grid .v3-project-art,.v3-supporting-grid .v3-project-art,.v3-digital-grid .v3-project-art { aspect-ratio:1.42; }
 }
+
+/* Focused mobile and case-study refinements */
+.v3-project-art { border-radius:2px; }
+.case-v3-art svg { object-fit:contain; }
+.case-v3-hero { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); }
+.case-v3-copy h1 { text-wrap:balance; }
+.case-v3-details details[open] summary span { transform:rotate(45deg); }
+.case-v3-details summary span { transition:transform .2s ease; }
+@media (max-width: 900px) {
+  .v3-hero { min-height:0; grid-template-columns:minmax(0,1fr) minmax(280px,.9fr); padding-top:64px; }
+  .v3-hero h1 { font-size:clamp(3.6rem,8vw,6rem); }
+  .case-v3-hero { grid-template-columns:1fr; }
+}
+@media (max-width: 640px) {
+  .v3-header { min-height:68px; padding:12px 18px; align-items:flex-start; gap:12px; flex-direction:column; }
+  .v3-header nav { width:100%; justify-content:space-between; gap:12px; font-size:.72rem; }
+  .v3-brand small { font-size:.49rem; }
+  .v3-hero { display:flex; flex-direction:column; align-items:stretch; gap:26px; padding:48px 18px 0; }
+  .v3-hero-copy { padding-bottom:0; }
+  .v3-kicker { flex-wrap:wrap; font-size:.55rem; letter-spacing:.08em; }
+  .v3-hero h1 { margin:24px 0 18px; font-size:clamp(3.35rem,15vw,5.1rem); line-height:.9; }
+  .v3-intro { max-width:38ch; font-size:.94rem; }
+  .v3-hero-links { flex-wrap:wrap; gap:18px; margin-top:24px; font-size:.74rem; }
+  .v3-hero-art { width:100%; aspect-ratio:1.1; max-height:none; }
+  .v3-hero-bottom { grid-template-columns:1fr 1fr; margin-top:24px; }
+  .v3-hero-bottom span { padding:12px 8px 12px 0; font-size:.52rem; line-height:1.5; }
+  .v3-hero-bottom span:nth-child(3) { border-left:0; padding-left:0; border-top:1px solid var(--v3-rule); }
+  .v3-hero-bottom span:nth-child(4) { border-top:1px solid var(--v3-rule); }
+  .v3-work { padding:46px 18px 64px; }
+  .v3-section-head { align-items:flex-start; flex-direction:column; gap:12px; margin-bottom:24px; }
+  .v3-section-head h2 { font-size:clamp(2.6rem,12vw,3.8rem); }
+  .v3-count { padding:0; }
+  .v3-featured-grid,.v3-supporting-grid { grid-template-columns:1fr; gap:32px; }
+  .v3-project,.v3-project:nth-child(n) { grid-column:1/-1; }
+  .v3-project-art { aspect-ratio:1.35; }
+  .v3-project-meta { flex-direction:column; gap:6px; font-size:.52rem; }
+  .v3-project h3 { font-size:1.35rem; }
+  .v3-project p { font-size:.86rem; line-height:1.6; }
+  .v3-supporting-head { margin-top:42px; font-size:.55rem; }
+  .v3-atlas { padding:46px 18px; }
+  .v3-section-head--light { align-items:flex-start; }
+  .v3-practice { padding:48px 18px; }
+  .v3-practice-items,.v3-skills-panel { grid-template-columns:1fr; }
+  .v3-contact { padding:48px 18px; grid-template-columns:1fr; gap:28px; }
+  .v3-footer { padding:20px 18px; flex-wrap:wrap; gap:14px; }
+  .v3-footer>span { width:100%; order:3; font-size:.52rem; }
+  .case-v3-hero { padding:38px 18px 28px; gap:24px; }
+  .case-v3-back { margin-bottom:26px; }
+  .case-v3-copy h1 { font-size:clamp(2.8rem,12vw,4.2rem); }
+  .case-v3-summary { font-size:.88rem; }
+  .case-v3-art { aspect-ratio:1.25; }
+  .case-v3-contribution { padding:16px 18px; flex-direction:column; gap:7px; }
+  .case-v3-flow { padding:38px 18px 42px; }
+  .case-v3-flow>div { grid-template-columns:1fr 1fr; }
+  .case-v3-flow>div>div { min-height:88px; padding:14px 10px 14px 0; }
+  .case-v3-flow>div>div+div { padding-left:12px; }
+  .case-v3-flow>div>div:nth-child(3) { border-left:0; padding-left:0; border-top:1px solid var(--v3-rule); }
+  .case-v3-flow>div>div:nth-child(4) { border-top:1px solid var(--v3-rule); }
+  .case-v3-details,.case-v3-references { padding-left:18px; padding-right:18px; }
+  .case-v3-notes article { grid-template-columns:24px minmax(0,1fr); gap:10px; }
+  .case-v3-notes p,.case-v3-notes li,.case-v3-limits li { font-size:.84rem; }
+  .case-v3-references { grid-template-columns:1fr; gap:20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-project-art svg,.case-v3-details summary span { transition:none; }
+}
