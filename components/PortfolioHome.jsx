@@ -2,6 +2,7 @@ import Link from "next/link";
 import { work } from "@/lib/portfolio-work";
 import AtlasExplorer from "@/components/AtlasExplorer";
 import ProjectVisual from "@/components/ProjectVisual";
+import MotionReveal from "@/components/MotionReveal";
 
 const projects = [
   { slug: "iseyc", number: "01", category: "INSTITUTIONAL ARCHITECTURE", title: "ISEYC — designing an institution that works", summary: "Governance, departments, programmes, people and evidence brought into one coherent operating model.", stage: "INSTITUTIONAL SYSTEM · IN DEVELOPMENT" },
@@ -14,32 +15,23 @@ const projects = [
 ];
 
 function FieldGraphic() {
-  return (
-    <svg className="v3-field-graphic" viewBox="0 0 760 700" role="img" aria-label="Institutional architecture diagram linking mandate, governance, programmes, operations, evidence and outcomes">
-      <defs><linearGradient id="archFade" x1="0" x2="1"><stop offset="0" stopColor="#315BFF"/><stop offset="1" stopColor="#F05A36"/></linearGradient></defs>
-      <rect x="42" y="42" width="676" height="616" fill="#e7e5dc" stroke="#c7c8be"/>
-      <g stroke="#202629" strokeOpacity=".12">{Array.from({length:11},(_,i)=><path key={i} d={`M${80+i*60} 42V658`}/>)}{Array.from({length:10},(_,i)=><path key={i} d={`M42 ${90+i*58}H718`}/>)}</g>
-      <rect x="235" y="82" width="290" height="68" fill="#202629"/>
-      <text x="380" y="111" fill="#F2F0E8" fontSize="12" textAnchor="middle" fontFamily="monospace" letterSpacing="2">MANDATE / PURPOSE</text>
-      <text x="380" y="132" fill="#F2F0E8" fontSize="10" textAnchor="middle" fontFamily="monospace">WHY THE INSTITUTION EXISTS</text>
-      <path d="M380 150V195" stroke="#F05A36" strokeWidth="2"/>
-      <rect x="165" y="195" width="430" height="82" fill="#315BFF"/>
-      <text x="380" y="226" fill="white" fontSize="13" textAnchor="middle" fontFamily="monospace" letterSpacing="2">GOVERNANCE &amp; STRATEGY</text>
-      <text x="380" y="249" fill="#E6EBFF" fontSize="10" textAnchor="middle" fontFamily="monospace">AUTHORITY · PRIORITIES · ACCOUNTABILITY</text>
-      <path d="M380 277V318M155 318H605M155 318V350M380 318V350M605 318V350" fill="none" stroke="url(#archFade)" strokeWidth="2"/>
-      {[[75,"PROGRAMMES"],[300,"OPERATIONS"],[525,"PARTNERSHIPS"]].map(([x,label])=><g key={label}><rect x={x} y="350" width="160" height="95" fill="#F2F0E8" stroke="#aeb5ae"/><text x={x+80} y="387" fill="#202629" fontSize="11" textAnchor="middle" fontFamily="monospace">{label}</text><path d={`M${x+25} 407H${x+135}`} stroke="#F05A36" strokeWidth="2"/><text x={x+80} y="428" fill="#69736d" fontSize="9" textAnchor="middle" fontFamily="monospace">PEOPLE · PROCESS</text></g>)}
-      <path d="M155 445V493H605V445M380 445V493V525" fill="none" stroke="#315BFF" strokeWidth="1.8"/>
-      <rect x="165" y="525" width="430" height="78" fill="#F05A36"/>
-      <text x="380" y="556" fill="white" fontSize="13" textAnchor="middle" fontFamily="monospace" letterSpacing="2">EVIDENCE → LEARNING → OUTCOMES</text>
-      <text x="380" y="580" fill="#FFF0E9" fontSize="10" textAnchor="middle" fontFamily="monospace">MEASURE · REVIEW · IMPROVE</text>
-      <g fill="#202629" fontFamily="monospace" fontSize="10" letterSpacing="1.2"><text x="62" y="30">INSTITUTIONAL SYSTEM / 001</text><text x="535" y="640">DESIGN LOGIC</text></g>
-    </svg>
-  );
+  const stages = [["PURPOSE","Why it exists","#202629"],["GOVERNANCE","Who decides","#315BFF"],["DELIVERY","Who does what","#F05A36"],["EVIDENCE","What changes","#202629"]];
+  return <svg className="v3-field-graphic" viewBox="0 0 760 360" role="img" aria-label="Four connected parts of institutional design: purpose, governance, delivery and evidence">
+    <defs><linearGradient id="fieldLine" x1="0" x2="1"><stop offset="0" stopColor="#315BFF"/><stop offset="1" stopColor="#F05A36"/></linearGradient></defs>
+    <rect width="760" height="360" fill="#e7e5dc"/>
+    <g stroke="#202629" strokeOpacity=".09">{Array.from({length:13},(_,i)=><path key={i} d={`M${i*64} 0V360`}/>)}{Array.from({length:7},(_,i)=><path key={i} d={`M0 ${i*60}H760`}/>)}</g>
+    <text x="28" y="34" fill="#59625f" fontSize="11" fontFamily="monospace" letterSpacing="2">A SYSTEM, MADE LEGIBLE</text>
+    <path className="v3-flow-line" d="M105 166H654" stroke="url(#fieldLine)" strokeWidth="3" fill="none"/>
+    {stages.map(([title,note,color],i)=>{const x=28+i*183;return <g key={title}><rect x={x} y="94" width="155" height="144" rx="3" fill={color}/><circle cx={x+22} cy="118" r="5" fill="#fff" opacity=".85"/><text x={x+18} y="163" fill="#fff" fontSize="13" fontFamily="monospace" letterSpacing="1">{title}</text><text x={x+18} y="190" fill="#fff" opacity=".82" fontSize="11">{note}</text><text x={x+18} y="218" fill="#fff" opacity=".72" fontSize="9" fontFamily="monospace">{["INTENT","ACCOUNTABILITY","ACTION","LEARNING"][i]}</text></g>})}
+    <g className="v3-flow-pulse">{[105,288,471,654].map((x)=><circle key={x} cx={x} cy="166" r="7" fill="#fff" stroke="#F05A36" strokeWidth="3"/>)}</g>
+    <text x="28" y="291" fill="#59625f" fontSize="10" fontFamily="monospace" letterSpacing="1.2">DESIGN THE LOGIC BEFORE THE INTERFACE</text>
+    <text x="732" y="331" fill="#59625f" fontSize="9" textAnchor="end" fontFamily="monospace">INSTITUTIONAL ARCHITECTURE / 001</text>
+  </svg>;
 }
 function ProjectCard({ project }) {
   const item = work.find((entry) => entry.slug === project.slug);
   return (
-    <article className={`v3-project v3-project--${project.slug}`}>
+    <MotionReveal className={`v3-project-reveal v3-project--${project.slug}`} delay={Number(project.number) * 65}><article className={`v3-project v3-project--${project.slug}`}>
       <Link href={`/work/${project.slug}`} className="v3-project-art">
         <span className="sr-only">Open {project.title} case study</span><ProjectVisual slug={project.slug} />
         <span className="v3-project-open" aria-hidden="true">↗</span>
@@ -48,7 +40,7 @@ function ProjectCard({ project }) {
       <h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3>
       <p>{project.summary}</p>
       {item?.links?.[0] && <span className="v3-project-role">{item.role}</span>}
-    </article>
+    </article></MotionReveal>
   );
 }
 
@@ -63,9 +55,9 @@ export default function PortfolioHome() {
       <main id="main">
         <section className="v3-hero" aria-labelledby="v3-title">
           <div className="v3-hero-copy">
-            <p className="v3-kicker"><span>INSTITUTIONAL ARCHITECTURE</span><i/> RESEARCH · STRATEGY · DIGITAL SYSTEMS</p>
-            <h1 id="v3-title">Complex ideas.<br/><em>Working systems.</em></h1>
-            <p className="v3-intro">I design institutions, operating models and digital systems—and use research, strategy and evidence to make complex work understandable, coordinated and actionable.</p>
+            <p className="v3-kicker"><span>INSTITUTIONAL ARCHITECTURE</span><i/> FROM PURPOSE TO DELIVERY</p>
+            <h1 id="v3-title">Make complex work<br/><em>make sense.</em></h1>
+            <p className="v3-intro">I help institutions turn their purpose into clear governance, coordinated programmes, usable evidence and digital tools.</p><p className="v3-hero-proof">National President, ISEYC <i/> Managing Director, Hubil Group</p>
             <div className="v3-hero-links"><a href="#work">Explore selected work <span>↘</span></a><a href="https://www.linkedin.com/in/amb-zulqarnain-yusuf-9b04b0124/" target="_blank" rel="noreferrer">Professional profile <span>↗</span></a></div>
             <p className="v3-hero-credential">INSTITUTIONAL DESIGN <i/> RESEARCH &amp; STRATEGY <i/> DIGITAL SYSTEMS</p>
           </div>
@@ -74,7 +66,7 @@ export default function PortfolioHome() {
         </section>
 
         <section className="v3-work" id="work" aria-labelledby="v3-work-title">
-          <div className="v3-section-head"><div><p className="v3-kicker">01 / SELECTED SYSTEMS &amp; RESEARCH</p><h2 id="v3-work-title">From complexity to <em>clarity.</em></h2></div><span className="v3-count">07 SELECTED WORKS</span></div>
+          <div className="v3-section-head"><div><p className="v3-kicker">01 / SELECTED SYSTEMS &amp; RESEARCH</p><h2 id="v3-work-title">Work you can <em>understand.</em></h2><p className="v3-section-intro">Explore the challenge, the system I designed and the evidence behind each project.</p></div><span className="v3-count">07 SELECTED WORKS</span></div>
           <div className="v3-featured-grid">{projects.slice(0,4).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
           <div className="v3-supporting-head"><span>RESEARCH &amp; SPATIAL INTELLIGENCE</span><span>05 — 07</span></div>
           <div className="v3-supporting-grid">{projects.slice(4,7).map((project)=><ProjectCard key={project.slug} project={project}/>)}</div>
