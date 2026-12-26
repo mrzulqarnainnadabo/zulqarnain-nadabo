@@ -375,7 +375,7 @@ body { background: var(--v3-paper); color: var(--v3-ink); }
   .v3-hero { display:flex; flex-direction:column; align-items:stretch; gap:26px; padding:48px 18px 0; }
   .v3-hero-copy { padding-bottom:0; }
   .v3-kicker { flex-wrap:wrap; font-size:.55rem; letter-spacing:.08em; }
-  .v3-hero h1 { margin:24px 0 18px; font-size:clamp(3.35rem,15vw,5.1rem); line-height:.9; }
+  .v3-hero h1 { margin:24px 0 18px; font-size:clamp(2.45rem,11.8vw,4.7rem); line-height:.92; }
   .v3-intro { max-width:38ch; font-size:.94rem; }
   .v3-hero-links { flex-wrap:wrap; gap:18px; margin-top:24px; font-size:.74rem; }
   .v3-hero-art { width:100%; aspect-ratio:1.55; max-height:240px; }
