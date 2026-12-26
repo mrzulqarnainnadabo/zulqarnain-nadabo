@@ -1,14 +1,14 @@
 # Zulqarnain Yusuf Nadabo — Professional Platform
 
-A personal portfolio positioning Zulqarnain Yusuf Nadabo around geography, GIS, sustainability and spatial intelligence, with institutional and digital-systems work as supporting evidence.
+A personal portfolio positioning Zulqarnain Yusuf Nadabo around institutional architecture, research and strategy, operating models and digital systems, with geography and sustainability as important research foundations.
 
 This is a professional profile, not an ISEYC or Hubil corporate website. Case studies distinguish completed interface work, active development, pilots and research proposals. Private institutional workspaces, staff records and credentials are not published.
 
 ## Public experience
 
-- **Homepage** — GIS- and sustainability-first positioning, spatial case studies, methods, role targets and contact links.
+- **Homepage** — institutional architecture, research and strategy, operating models, selected case studies and contact links.
 - **Living Atlas** — `/atlas`; a MapLibre-based global map with globe and flat projections, curated places, deliberate place search, coordinates, scale and independently labelled imagery layers.
-- **Case studies** — `/work/[slug]`; GIS workflow capability profile, Living Atlas, SIGMA-GEO evaluation, civic intelligence, ISEYC, Hubil FirstLine, MMB Class and selected digital-product work.
+- **Case studies** — `/work/[slug]`; ISEYC institutional architecture, Civic Intelligence, Hubil FirstLine, Kaduna CNG transition research, MMB Learning Portal, SIGMA-GEO, Living Atlas, GIS workflow capability and selected digital-product work.
 - **Research integrity** — concepts and prototypes are labelled by their actual maturity. SIGMA-GEO's companion `Sigma-Geo-Eval` repository contains a 12-case synthetic prototype and deterministic tests; no external AI model results or validated benchmark claims are published.
 
 ## Technology and map sources
