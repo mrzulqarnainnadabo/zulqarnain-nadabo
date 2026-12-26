@@ -31,7 +31,7 @@ function FieldGraphic() {
 function ProjectCard({ project }) {
   const item = work.find((entry) => entry.slug === project.slug);
   return (
-    <MotionReveal className={`v3-project-reveal v3-project--${project.slug}`} delay={Number(project.number) * 65}><article className={`v3-project v3-project--${project.slug}`}>
+    <MotionReveal className={`v3-project v3-project--${project.slug}`} delay={Number(project.number) * 65}>
       <Link href={`/work/${project.slug}`} className="v3-project-art">
         <span className="sr-only">Open {project.title} case study</span><ProjectVisual slug={project.slug} />
         <span className="v3-project-open" aria-hidden="true">↗</span>
